@@ -3579,203 +3579,6 @@
     "rawReviewRequests": [],
     "readyForReviewAt": null
   },
-  "mautic/developer-documentation-new#951": {
-    "docsUpdatedAt": "2026-11-30T12:02:34Z",
-    "codeUpdatedAt": "2026-11-26T11:35:40Z",
-    "rawDocsReviews": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-18T20:06:15Z",
-        "body": "",
-        "commit_id": "890b2a4db434bc5409665b93ca7f75078a44340b"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-18T20:06:19Z",
-        "body": "",
-        "commit_id": "890b2a4db434bc5409665b93ca7f75078a44340b"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-11-26T11:37:43Z",
-        "body": "Just one fix, approved",
-        "commit_id": "890b2a4db434bc5409665b93ca7f75078a44340b"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-26T11:38:45Z",
-        "body": "",
-        "commit_id": "890b2a4db434bc5409665b93ca7f75078a44340b"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-26T11:41:12Z",
-        "body": "",
-        "commit_id": "c2035f0e132c5115ade3497bd6c03f25042b604a"
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-11-27T15:47:52Z",
-        "body": "",
-        "commit_id": "36ecf18c0552f82d6de02af5cf7ae03459fae1fb"
-      }
-    ],
-    "rawDocsComments": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-26T11:41:16Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/951#pullrequestreview-6073479872)\n\n<!-- promptless-comment-body:v1:72d72083-be94-4cdd-9cdc-4a0d768a4028 -->\n\nThanks for the approval! I've applied the one fix you suggested on `protip.rst` and updated the PR description to match. Nothing else on the PR changed.\n\n<!-- promptless-comment:v1:72d72083-be94-4cdd-9cdc-4a0d768a4028 -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-26T11:45:58Z",
-        "body": "<!-- promptless:ci-status -->\nThe `build` check failed on commit c2035f0, and this suggestion didn't cause it, so the PR is unchanged.\n\nThe **Check links** step failed because community.mautic.org is returning `500` server errors for two links on the docs home page (`docs/index.rst`, line 48):\n\n* `https://community.mautic.org/processes/roadmap`\n* `https://community.mautic.org/assemblies/product-team`\n\nThese links come from the 8.0 base branch. This PR only changes `protip.rst` and `emails.rst`. The check should pass when the site is back up and someone re-runs it with **Re-run jobs**. Until then, other PRs that check links against 8.0 fail the same way."
-      }
-    ],
-    "rawCodeComments": [
-      {
-        "user": {
-          "login": "coderabbitai[bot]"
-        },
-        "created_at": "2026-11-18T20:02:42Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18261?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: 110b61b7e282bc4418eac737c6690909b3de1fd0\n> - Latest commit, not reviewed: 6ca274f5bea04dab5de3cf2611db9983b6410639\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe change updates Sass and Bootstrap typography utilities and removes several legacy compatibility rules. It also replaces legacy font-weight, color, and truncation classes across templates in shared and feature bundles. The page-header wrapper now accepts a configurable class value, and related markup and a test expectation were updated.\n\n**Suggested labels:** `refactoring`, `user-interface`, `automated-tests`, `assets`, `campaigns`, `channels`, `marketing-messages`, `configuration`, `email`, `dynamic-content`, `forms`, `contacts`, `companies`, `custom-fields`, `segments`, `import-export`, `landing-pages`, `reports`, `dashboard`, `points-scoring`, `stages`, `sms`, `webhooks`, `roles`, `projects`, `marketplace`, `plugin`, `focus-items`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"110b61b7e282bc4418eac737c6690909b3de1fd0\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p3\",\"manual\":false} -->\n**Change:** Refactor\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · previous review <code>110b6</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `110b6`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"110b61b7e282bc4418eac737c6690909b3de1fd0\",\"coveredCommitId\":\"110b61b7e282bc4418eac737c6690909b3de1fd0\",\"kind\":\"reviewed\"} -->\n\nThis change swaps custom typography classes for Bootstrap utilities, with small expected visual differences. The earlier contrast concern was addressed and no open defects remain. The main residual uncertainty is that verification is only manual and visual.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18261)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-18T20:07:08Z",
-        "body": "### Promptless documentation updates\n\n- [Update typography classes in code samples for Bootstrap 5 utilities (8.0)](https://app.gopromptless.ai/suggestions/2252dbb0-15b6-4ca1-8324-e408d8ad2478?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) updates the ProTip and A/B test bar chart code samples in the 8.0 developer docs to the Bootstrap 5 typography classes. [Docs PR](https://github.com/mautic/developer-documentation-new/pull/951)"
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-11-26T10:46:51Z",
-        "body": "Hi @andersonjeccel,\r\n\r\nPromptless created a PR based on the changes in this PR. Can you please review the contents and see if they're align with your changes? TIA! ✨ \r\n\r\nhttps://github.com/mautic/developer-documentation-new/pull/951"
-      }
-    ],
-    "rawCodeReviews": [
-      {
-        "user": {
-          "login": "coderabbitai[bot]"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-18T20:10:28Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n**Actionable comments posted: 1**\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=f982fffb-a621-4a73-8e2a-e7fbe1765082 attempt=f1534780-4cf6-4696-8315-dd8360185609 batch=1/1 -->",
-        "commit_id": "3995280c2bf20da55202cc76f40c45042094bcf7"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-18T20:28:09Z",
-        "body": "",
-        "commit_id": "2c842626e90dd04ea258a7d2e4931b207160af1b"
-      },
-      {
-        "user": {
-          "login": "coderabbitai[bot]"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-18T20:32:22Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n**Actionable comments posted: 1**\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=1f6a6cb5-d507-49bb-9cf8-f63e38327f52 attempt=585cf7b0-f149-4a53-a4e5-de95633c914c batch=1/1 -->",
-        "commit_id": "2c842626e90dd04ea258a7d2e4931b207160af1b"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-18T20:42:18Z",
-        "body": "",
-        "commit_id": "94c03957093cd68e994e3b5a8a2b70ad59546e56"
-      },
-      {
-        "user": {
-          "login": "coderabbitai[bot]"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-18T23:00:54Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n**Actionable comments posted: 1**\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=e1e481a3-56ee-4986-a786-31efd8aa45b7 attempt=01f53dcb-aaa2-4248-92a7-53fc05b8f895 batch=1/1 -->",
-        "commit_id": "3d689fb9e5116f59d432bea9e234318cdb9a1ba9"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-19T02:54:41Z",
-        "body": "",
-        "commit_id": "110b61b7e282bc4418eac737c6690909b3de1fd0"
-      },
-      {
-        "user": {
-          "login": "vukovicpredrag"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-11-25T13:53:27Z",
-        "body": "Looks good. Searched the branch for every removed class and found no leftovers.",
-        "commit_id": "6ca274f5bea04dab5de3cf2611db9983b6410639"
-      }
-    ],
-    "rawReviewRequests": [
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-26T07:35:05Z",
-        "requested_reviewer": null,
-        "requested_team": {
-          "slug": "education-team-leaders"
-        }
-      },
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-26T07:35:05Z",
-        "requested_reviewer": {
-          "login": "adiati98"
-        },
-        "requested_team": null
-      },
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-26T07:35:05Z",
-        "requested_reviewer": {
-          "login": "favour-chibueze"
-        },
-        "requested_team": null
-      }
-    ],
-    "readyForReviewAt": "2026-11-26T07:35:04Z"
-  },
   "mautic/developer-documentation-new#950": {
     "docsUpdatedAt": "2026-11-18T10:26:59Z",
     "codeUpdatedAt": "2026-11-18T10:29:01Z",
@@ -8047,7 +7850,7 @@
     "readyForReviewAt": null
   },
   "mautic/developer-documentation-new#896": {
-    "docsUpdatedAt": "2026-11-17T13:42:46Z",
+    "docsUpdatedAt": "2026-11-30T12:18:34Z",
     "codeUpdatedAt": "2026-11-17T10:36:08Z",
     "rawDocsReviews": [
       {
@@ -9549,7 +9352,7 @@
     "readyForReviewAt": "2026-11-05T11:55:50Z"
   },
   "mautic/developer-documentation-new#847": {
-    "docsUpdatedAt": "2026-11-20T08:09:12Z",
+    "docsUpdatedAt": "2026-11-30T12:18:33Z",
     "codeUpdatedAt": "2026-11-20T08:09:56Z",
     "rawDocsReviews": [
       {
@@ -13400,7 +13203,7 @@
     "readyForReviewAt": null
   },
   "mautic/developer-documentation-new#774": {
-    "docsUpdatedAt": "2026-10-13T07:49:59Z",
+    "docsUpdatedAt": "2026-11-30T12:18:19Z",
     "codeUpdatedAt": null,
     "rawDocsReviews": [
       {
@@ -29108,7 +28911,7 @@
   },
   "mautic/user-documentation#1134": {
     "docsUpdatedAt": "2026-11-12T06:24:24Z",
-    "codeUpdatedAt": "2026-11-12T06:23:34Z",
+    "codeUpdatedAt": "2026-11-30T12:15:34Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -29259,6 +29062,13 @@
         },
         "created_at": "2026-11-12T06:23:34Z",
         "body": "Hi @andersonjeccel,\r\n\r\nPromptless created a PR based on the changes in this PR. Can you please review the contents and see if they're align with your changes? TIA! ✨ \r\n\r\nhttps://github.com/mautic/user-documentation/pull/1134"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-11-30T12:15:34Z",
+        "body": "Hey @andersonjeccel,\r\n\r\nA friendly reminder here. Can you please review the docs PR for the changes in this PR? Thanks!\r\n\r\nhttps://github.com/mautic/user-documentation/pull/1134"
       }
     ],
     "rawCodeReviews": [
