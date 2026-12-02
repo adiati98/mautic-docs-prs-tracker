@@ -1,6 +1,6 @@
 {
   "mautic/developer-documentation-new#995": {
-    "docsUpdatedAt": "2026-12-02T15:49:39Z",
+    "docsUpdatedAt": "2026-12-02T16:03:19Z",
     "codeUpdatedAt": "2026-12-02T15:59:17Z",
     "rawDocsReviews": [
       {
@@ -390,7 +390,7 @@
   },
   "mautic/developer-documentation-new#992": {
     "docsUpdatedAt": "2026-11-26T17:20:38Z",
-    "codeUpdatedAt": "2026-12-02T16:05:08Z",
+    "codeUpdatedAt": "2026-12-02T16:07:59Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -467,7 +467,7 @@
   },
   "mautic/developer-documentation-new#991": {
     "docsUpdatedAt": "2026-11-26T17:20:02Z",
-    "codeUpdatedAt": "2026-12-02T16:05:02Z",
+    "codeUpdatedAt": "2026-12-02T16:07:38Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -521,7 +521,7 @@
           "login": "coderabbitai[bot]"
         },
         "created_at": "2026-11-26T16:59:36Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18405?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: 430806397cbd0d08d021283174146d395262c497\n> - Latest commit, not reviewed: 82ff893b1cbcd1b8c77ff8546ac72d04351482c1\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nClient and company lifecycle subscribers now use generic core entity events. They retrieve entities with `getEntity()` and check their type before continuing existing handling. The client and company models no longer define custom lifecycle dispatch overrides. Client lifecycle event classes and company pre-save, post-save, pre-delete, and post-delete event classes were removed. Tests and upgrade notes were updated.\n\n**Suggested labels:** `refactoring`, `bc-break`, `automated-tests`, `plugin`, `companies`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"430806397cbd0d08d021283174146d395262c497\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Refactor\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · previous review <code>43080</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `43080`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"430806397cbd0d08d021283174146d395262c497\",\"coveredCommitId\":\"430806397cbd0d08d021283174146d395262c497\",\"kind\":\"reviewed\"} -->\n\nThis change moves client and company lifecycle handling to generic entity events and keeps the existing behavior. No merge-blocking risk was identified.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18405)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18405?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: 430806397cbd0d08d021283174146d395262c497\n> - Latest commit, not reviewed: 9a71cfad7f551e9a22099c76360a08324f76cb07\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nClient and company lifecycle subscribers now use generic core entity events. They retrieve entities with `getEntity()` and check their type before continuing existing handling. The client and company models no longer define custom lifecycle dispatch overrides. Client lifecycle event classes and company pre-save, post-save, pre-delete, and post-delete event classes were removed. Tests and upgrade notes were updated.\n\n**Suggested labels:** `refactoring`, `bc-break`, `automated-tests`, `plugin`, `companies`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"430806397cbd0d08d021283174146d395262c497\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Refactor\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · previous review <code>43080</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `43080`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"430806397cbd0d08d021283174146d395262c497\",\"coveredCommitId\":\"430806397cbd0d08d021283174146d395262c497\",\"kind\":\"reviewed\"} -->\n\nThis change moves client and company lifecycle handling to generic entity events and keeps the existing behavior. No merge-blocking risk was identified.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18405)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
       },
       {
         "user": {
@@ -26889,342 +26889,6 @@
       }
     ]
   },
-  "mautic/user-documentation#1208": {
-    "docsUpdatedAt": "2026-12-02T16:06:54Z",
-    "codeUpdatedAt": "2026-11-26T11:38:57Z",
-    "rawDocsReviews": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-15T10:54:57Z",
-        "body": "",
-        "commit_id": "2352c595fc6c72a306303f2218325f5207465242"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-15T10:54:59Z",
-        "body": "",
-        "commit_id": "2352c595fc6c72a306303f2218325f5207465242"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-11-26T14:59:48Z",
-        "body": "Clear and accurate",
-        "commit_id": "3446708966fe2bbe6e43dc85310dd0472ced10ec"
-      }
-    ],
-    "rawDocsComments": [
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-12-02T16:02:47Z",
-        "body": "@promptless-for-oss please update this branch with the base branch"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-02T16:05:41Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1208#issuecomment-7351355089)\n\n<!-- promptless-comment-body:v1:6f887950-29c8-4871-86cf-deffad1e068c -->\n\nGot it - I'm updating this branch with its base branch now. I'll reply here once it's done.\n\n<!-- promptless-comment:v1:6f887950-29c8-4871-86cf-deffad1e068c -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-02T16:07:22Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1208#issuecomment-7351355089)\n\n<!-- promptless-comment-body:v1:fae2c199-5431-4a21-aeff-b0781172eeb5 -->\n\nDone - I merged the latest `8.0` into this branch. There were no conflicts, and the PR still changes only `docs/segments/manage_segments.rst`, `docs/search/search_operators.rst`, and the updated `segment_contacts_stat_cards.png` screenshot.\n\n<!-- promptless-comment:v1:fae2c199-5431-4a21-aeff-b0781172eeb5 -->"
-      }
-    ],
-    "rawDocsReviewComments": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-15T10:54:57Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:420b9828-41cb-45dd-80dd-62d0e2a29cda -->\n\n- [\\_segment\\_stats.html.twig:32–38 · 896ec8a](<https://github.com/mautic/mautic/blob/896ec8a0aa81db4a5867bf1fd6e48839dfa3ff94/app/bundles/LeadBundle/Resources/views/List/_segment_stats.html.twig#L32-L38>) — The Segment view adds a Manually removed contacts card that links to the segment_source:manually_removed search.\n- [messages.ini:1162–1163 · 896ec8a](<https://github.com/mautic/mautic/blob/896ec8a0aa81db4a5867bf1fd6e48839dfa3ff94/app/bundles/LeadBundle/Translations/en_US/messages.ini#L1162-L1163>) — Manually removed Contacts left the Segment outside its filters and stay out even when they match them.\n- [LeadListRepository.php:346–362 · 896ec8a](<https://github.com/mautic/mautic/blob/896ec8a0aa81db4a5867bf1fd6e48839dfa3ff94/app/bundles/LeadBundle/Entity/LeadListRepository.php#L346-L362>) — The other counts exclude manually removed Contacts, which the new card counts separately.\n\n<!-- promptless-comment:v1:420b9828-41cb-45dd-80dd-62d0e2a29cda -->",
-        "thread": 4578074773
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-15T10:54:59Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:4f2a9054-1dbd-416d-a4e1-7da8c8cbf87a -->\n\n- [LeadRepository.php:867–897 · 896ec8a](<https://github.com/mautic/mautic/blob/896ec8a0aa81db4a5867bf1fd6e48839dfa3ff94/app/bundles/LeadBundle/Entity/LeadRepository.php#L867-L897>) — segment_source accepts manually_removed and then returns the Segment's manually removed Contacts.\n- [LeadRepository.php:842 · 896ec8a](<https://github.com/mautic/mautic/blob/896ec8a0aa81db4a5867bf1fd6e48839dfa3ff94/app/bundles/LeadBundle/Entity/LeadRepository.php#L842>) — A segment search on its own excludes manually removed Contacts.\n\n<!-- promptless-comment:v1:4f2a9054-1dbd-416d-a4e1-7da8c8cbf87a -->",
-        "thread": 4578074885
-      }
-    ],
-    "rawCodeComments": [
-      {
-        "user": {
-          "login": "coderabbitai[bot]"
-        },
-        "created_at": "2026-11-15T10:44:55Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18214?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: 007283d7d7ec5fc054dc76e23dd2fa13fc02ab13\n> - Latest commit, not reviewed: d6505b499cf2dc385f0641874d0dd61de584721b\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nSegment statistics now include a count of manually removed contacts and display it in a card linked to a source-filtered contact index. Segment source searches recognize manually removed contacts. Functional tests cover the count, card link, and search results.\n\n**Suggested labels:** `feature`, `segments`, `contacts`, `user-interface`, `translations`, `automated-tests`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"007283d7d7ec5fc054dc76e23dd2fa13fc02ab13\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · previous review <code>00728</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `00728`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"007283d7d7ec5fc054dc76e23dd2fa13fc02ab13\",\"coveredCommitId\":\"007283d7d7ec5fc054dc76e23dd2fa13fc02ab13\",\"kind\":\"reviewed\"} -->\n\nThis change adds a card showing manually removed contacts for a segment, a link to a filtered contact list, and search support for those contacts. It includes functional tests. No merge-blocking risk was identified.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18214)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-15T10:56:40Z",
-        "body": "### Promptless documentation updates\n\n- [Document the Manually removed contacts Segment card and segment_source:manually_removed (7.3)](https://app.gopromptless.ai/suggestions/898f69aa-fd88-4b30-91ef-6bdff632f59e?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) describes the new **Manually removed contacts** card and the `segment_source:manually_removed` search value in the 7.3 user docs, with an updated stat-cards screenshot. [Docs PR](https://github.com/mautic/user-documentation/pull/1207)\n- [Document the Manually removed contacts Segment card and segment_source:manually_removed (8.0)](https://app.gopromptless.ai/suggestions/a4da55c9-924d-4dbd-be23-53c8cf344e1a?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) makes the same change in the 8.0 user docs. [Docs PR](https://github.com/mautic/user-documentation/pull/1208)\n"
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-11-26T10:48:18Z",
-        "body": "Hi @andersonjeccel,\r\n\r\nPromptless created a PR based on the changes in this PR. Can you please review the contents and see if they're align with your changes? TIA! ✨ \r\n\r\nhttps://github.com/mautic/user-documentation/pull/1207"
-      }
-    ],
-    "rawCodeReviews": [
-      {
-        "user": {
-          "login": "vukovicpredrag"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-18T15:52:38Z",
-        "body": "",
-        "commit_id": "d5db55d9f3206c4a59fc3f131115824e566e26e1"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-18T16:17:55Z",
-        "body": "",
-        "commit_id": "dcac8ce9a4fe8c566eac5b125f8b6b2231710e40"
-      },
-      {
-        "user": {
-          "login": "vukovicpredrag"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-11-24T14:59:30Z",
-        "body": "Looks good",
-        "commit_id": "d6505b499cf2dc385f0641874d0dd61de584721b"
-      },
-      {
-        "user": {
-          "login": "vukovicpredrag"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-11-25T13:48:05Z",
-        "body": "Nothing changed since my approval. The e2e failure is in `EmailScheduleCest`, which this PR doesn't touch, so a re-run should clear it.",
-        "commit_id": "54f33e1fcc97921b8f673153a413bb6a7bca6f3e"
-      }
-    ],
-    "rawReviewRequests": [
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-25T21:04:46Z",
-        "requested_reviewer": null,
-        "requested_team": {
-          "slug": "education-team-leaders"
-        }
-      },
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-25T21:04:46Z",
-        "requested_reviewer": {
-          "login": "adiati98"
-        },
-        "requested_team": null
-      },
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-25T21:04:46Z",
-        "requested_reviewer": {
-          "login": "favour-chibueze"
-        },
-        "requested_team": null
-      }
-    ],
-    "readyForReviewAt": "2026-11-25T21:04:45Z"
-  },
-  "mautic/user-documentation#1207": {
-    "docsUpdatedAt": "2026-12-02T16:07:17Z",
-    "codeUpdatedAt": "2026-11-26T11:38:57Z",
-    "rawDocsReviews": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-15T10:54:48Z",
-        "body": "",
-        "commit_id": "e3a55a0b6e3b5c0c3a71a4058683d5992bedcca9"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-15T10:54:50Z",
-        "body": "",
-        "commit_id": "e3a55a0b6e3b5c0c3a71a4058683d5992bedcca9"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-11-26T11:39:42Z",
-        "body": "nice",
-        "commit_id": "726645f64d5c4b8dbc169e469aab141e155b0dfe"
-      }
-    ],
-    "rawDocsComments": [
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-12-02T16:02:41Z",
-        "body": "@promptless-for-oss please update this branch with the base branch"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-02T16:05:41Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1207#issuecomment-7351352483)\n\n<!-- promptless-comment-body:v1:33c142e1-c9f9-4d3f-9740-1bef2833e680 -->\n\nGot it - I'm updating this branch with its base branch now. I'll reply here once it's done.\n\n<!-- promptless-comment:v1:33c142e1-c9f9-4d3f-9740-1bef2833e680 -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-02T16:07:17Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1207#issuecomment-7351352483)\n\n<!-- promptless-comment-body:v1:5558bc12-2923-4f4b-b37b-9431787aebb9 -->\n\nDone - I merged the latest `7.3` into this branch. There were no conflicts, and the PR still changes only `docs/segments/manage_segments.rst`, `docs/search/search_operators.rst`, and the updated `segment_contacts_stat_cards.png` screenshot.\n\n<!-- promptless-comment:v1:5558bc12-2923-4f4b-b37b-9431787aebb9 -->"
-      }
-    ],
-    "rawDocsReviewComments": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-15T10:54:48Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:1e3ca94d-06cf-4876-8ef6-289849bfd2da -->\n\n- [\\_segment\\_stats.html.twig:32–38 · 896ec8a](<https://github.com/mautic/mautic/blob/896ec8a0aa81db4a5867bf1fd6e48839dfa3ff94/app/bundles/LeadBundle/Resources/views/List/_segment_stats.html.twig#L32-L38>) — The Segment view adds a Manually removed contacts card that links to the segment_source:manually_removed search.\n- [messages.ini:1162–1163 · 896ec8a](<https://github.com/mautic/mautic/blob/896ec8a0aa81db4a5867bf1fd6e48839dfa3ff94/app/bundles/LeadBundle/Translations/en_US/messages.ini#L1162-L1163>) — Manually removed Contacts left the Segment outside its filters and stay out even when they match them.\n- [LeadListRepository.php:346–362 · 896ec8a](<https://github.com/mautic/mautic/blob/896ec8a0aa81db4a5867bf1fd6e48839dfa3ff94/app/bundles/LeadBundle/Entity/LeadListRepository.php#L346-L362>) — The other counts exclude manually removed Contacts, which the new card counts separately.\n\n<!-- promptless-comment:v1:1e3ca94d-06cf-4876-8ef6-289849bfd2da -->",
-        "thread": 4578074332
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-15T10:54:51Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:b9754cbd-6005-435d-8e92-2e157af91926 -->\n\n- [LeadRepository.php:867–897 · 896ec8a](<https://github.com/mautic/mautic/blob/896ec8a0aa81db4a5867bf1fd6e48839dfa3ff94/app/bundles/LeadBundle/Entity/LeadRepository.php#L867-L897>) — segment_source accepts manually_removed and then returns the Segment's manually removed Contacts.\n- [LeadRepository.php:842 · 896ec8a](<https://github.com/mautic/mautic/blob/896ec8a0aa81db4a5867bf1fd6e48839dfa3ff94/app/bundles/LeadBundle/Entity/LeadRepository.php#L842>) — A segment search on its own excludes manually removed Contacts.\n\n<!-- promptless-comment:v1:b9754cbd-6005-435d-8e92-2e157af91926 -->",
-        "thread": 4578074477
-      }
-    ],
-    "rawCodeComments": [
-      {
-        "user": {
-          "login": "coderabbitai[bot]"
-        },
-        "created_at": "2026-11-15T10:44:55Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18214?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: 007283d7d7ec5fc054dc76e23dd2fa13fc02ab13\n> - Latest commit, not reviewed: d6505b499cf2dc385f0641874d0dd61de584721b\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nSegment statistics now include a count of manually removed contacts and display it in a card linked to a source-filtered contact index. Segment source searches recognize manually removed contacts. Functional tests cover the count, card link, and search results.\n\n**Suggested labels:** `feature`, `segments`, `contacts`, `user-interface`, `translations`, `automated-tests`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"007283d7d7ec5fc054dc76e23dd2fa13fc02ab13\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · previous review <code>00728</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `00728`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"007283d7d7ec5fc054dc76e23dd2fa13fc02ab13\",\"coveredCommitId\":\"007283d7d7ec5fc054dc76e23dd2fa13fc02ab13\",\"kind\":\"reviewed\"} -->\n\nThis change adds a card showing manually removed contacts for a segment, a link to a filtered contact list, and search support for those contacts. It includes functional tests. No merge-blocking risk was identified.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18214)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-15T10:56:40Z",
-        "body": "### Promptless documentation updates\n\n- [Document the Manually removed contacts Segment card and segment_source:manually_removed (7.3)](https://app.gopromptless.ai/suggestions/898f69aa-fd88-4b30-91ef-6bdff632f59e?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) describes the new **Manually removed contacts** card and the `segment_source:manually_removed` search value in the 7.3 user docs, with an updated stat-cards screenshot. [Docs PR](https://github.com/mautic/user-documentation/pull/1207)\n- [Document the Manually removed contacts Segment card and segment_source:manually_removed (8.0)](https://app.gopromptless.ai/suggestions/a4da55c9-924d-4dbd-be23-53c8cf344e1a?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) makes the same change in the 8.0 user docs. [Docs PR](https://github.com/mautic/user-documentation/pull/1208)\n"
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-11-26T10:48:18Z",
-        "body": "Hi @andersonjeccel,\r\n\r\nPromptless created a PR based on the changes in this PR. Can you please review the contents and see if they're align with your changes? TIA! ✨ \r\n\r\nhttps://github.com/mautic/user-documentation/pull/1207"
-      }
-    ],
-    "rawCodeReviews": [
-      {
-        "user": {
-          "login": "vukovicpredrag"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-18T15:52:38Z",
-        "body": "",
-        "commit_id": "d5db55d9f3206c4a59fc3f131115824e566e26e1"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-18T16:17:55Z",
-        "body": "",
-        "commit_id": "dcac8ce9a4fe8c566eac5b125f8b6b2231710e40"
-      },
-      {
-        "user": {
-          "login": "vukovicpredrag"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-11-24T14:59:30Z",
-        "body": "Looks good",
-        "commit_id": "d6505b499cf2dc385f0641874d0dd61de584721b"
-      },
-      {
-        "user": {
-          "login": "vukovicpredrag"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-11-25T13:48:05Z",
-        "body": "Nothing changed since my approval. The e2e failure is in `EmailScheduleCest`, which this PR doesn't touch, so a re-run should clear it.",
-        "commit_id": "54f33e1fcc97921b8f673153a413bb6a7bca6f3e"
-      }
-    ],
-    "rawReviewRequests": [
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-25T21:04:48Z",
-        "requested_reviewer": null,
-        "requested_team": {
-          "slug": "education-team-leaders"
-        }
-      },
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-25T21:04:49Z",
-        "requested_reviewer": {
-          "login": "adiati98"
-        },
-        "requested_team": null
-      },
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-25T21:04:49Z",
-        "requested_reviewer": {
-          "login": "favour-chibueze"
-        },
-        "requested_team": null
-      }
-    ],
-    "readyForReviewAt": "2026-11-25T21:04:48Z"
-  },
   "mautic/user-documentation#1205": {
     "docsUpdatedAt": "2026-11-30T15:00:10Z",
     "codeUpdatedAt": "2026-11-30T16:02:36Z",
@@ -27981,7 +27645,7 @@
     "rawDocsReviewComments": []
   },
   "mautic/user-documentation#1191": {
-    "docsUpdatedAt": "2026-11-26T11:41:48Z",
+    "docsUpdatedAt": "2026-12-02T16:59:53Z",
     "codeUpdatedAt": "2026-11-26T11:39:55Z",
     "rawDocsReviews": [
       {
@@ -28001,6 +27665,33 @@
         "submitted_at": "2026-11-26T11:41:48Z",
         "body": "correct",
         "commit_id": "9dd06fb9f46af1f970f777975a62e4cdb73e4c5e"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-02T16:41:58Z",
+        "body": "",
+        "commit_id": "9dd06fb9f46af1f970f777975a62e4cdb73e4c5e"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-02T16:51:08Z",
+        "body": "",
+        "commit_id": "9dd06fb9f46af1f970f777975a62e4cdb73e4c5e"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-02T17:00:35Z",
+        "body": "",
+        "commit_id": "6dc948a4e15dc139ca3cbf67f0de4d395a2b2697"
       }
     ],
     "rawDocsComments": [
@@ -28010,6 +27701,40 @@
         },
         "created_at": "2026-11-12T19:22:20Z",
         "body": "I noticed that some CI checks failed for this PR. I'm investigating whether the failures are caused by this suggestion. If they're unrelated or pre-existing, I'll leave this suggestion unchanged and create a separate suggestion if a standalone docs fix is needed."
+      }
+    ],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-11-12T19:20:59Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:71aa54b6-36ae-4606-8f16-ed668263d64d -->\n\n- [StageController.php:104–108 · 0633401](<https://github.com/mautic/mautic/blob/0633401d25b2e4688fc29d33c023ee4b25bdabcf/app/bundles/StageBundle/Controller/StageController.php#L104-L108>) — Mautic loads the funnel's Stages only on a full page load and only for Users who can view other Users' Contacts.\n- [list.html.twig:1–26 · 0633401](<https://github.com/mautic/mautic/blob/0633401d25b2e4688fc29d33c023ee4b25bdabcf/app/bundles/StageBundle/Resources/views/Stage/list.html.twig#L1-L26>) — The funnel renders only on a full load of the Stages list and only when there are at least two Stages to show.\n- [7.charts.js:370–390 · 0633401](<https://github.com/mautic/mautic/blob/0633401d25b2e4688fc29d33c023ee4b25bdabcf/app/bundles/CoreBundle/Assets/js/7.charts.js#L370-L390>) — Each band shows its Contact count, and from the second band a percentage of the previous band's current count.\n- [7.charts.js:416–421 · 0633401](<https://github.com/mautic/mautic/blob/0633401d25b2e4688fc29d33c023ee4b25bdabcf/app/bundles/CoreBundle/Assets/js/7.charts.js#L416-L421>) — Hovering over a band shows a tooltip with the Stage name and Contact count.\n- [StageRepository.php:46–61 · 2f17818](<https://github.com/mautic/mautic/blob/2f178185f619a7b07c030b7852a6406333d6855f/app/bundles/StageBundle/Entity/StageRepository.php#L46-L61>) — The funnel shows Stages that are published and within their activation dates, ordered by ascending weight, regardless of list filters.\n- [StageRepositoryTest.php:41–66 · 2f17818](<https://github.com/mautic/mautic/blob/2f178185f619a7b07c030b7852a6406333d6855f/app/bundles/StageBundle/Tests/Entity/StageRepositoryTest.php#L41-L66>) — A Stage with a future activation date or a past deactivation date doesn't appear in the funnel.\n\n<!-- promptless-comment:v1:71aa54b6-36ae-4606-8f16-ed668263d64d -->",
+        "thread": 4555223517
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-12-02T16:41:58Z",
+        "body": "@promptless-for-oss as the title mentioned that this section is about 'viewing' the funnel, it make more sense to add a screenshot here from Mautic 7.x instance to capture what we're talking about here.",
+        "thread": 4772942173
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-02T16:51:08Z",
+        "body": "<!-- promptless-comment-body:v1:c0352671-27e6-4311-aceb-e04fb43a7ba6 -->\n\nThanks, @adiati98. I'm capturing a screenshot of the Stages funnel from a Mautic 7.x instance and will add it to this section. I'll follow up here once it's in.\n\n<!-- promptless-comment:v1:c0352671-27e6-4311-aceb-e04fb43a7ba6 -->",
+        "thread": 4772942173
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-02T17:00:35Z",
+        "body": "<!-- promptless-comment-body:v1:52221fec-ac44-485a-a482-6cc54bbee095 -->\n\nThanks, @adiati98! I've added a screenshot of the Stages funnel right after the section's opening paragraph (`docs/stages/images/stages_funnel.png`). I took it from a local Mautic 7.x instance running the `7.x` branch, which includes mautic/mautic#18190. It has five sample Stages, so it shows the funnel between the Stages title and the search box, with each band's Contact count and its percentage of the previous band.\n\n<!-- promptless-comment:v1:52221fec-ac44-485a-a482-6cc54bbee095 -->",
+        "thread": 4772942173
       }
     ],
     "rawCodeComments": [
@@ -28213,17 +27938,7 @@
         "requested_team": null
       }
     ],
-    "readyForReviewAt": "2026-11-25T20:50:47Z",
-    "rawDocsReviewComments": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-12T19:20:59Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:71aa54b6-36ae-4606-8f16-ed668263d64d -->\n\n- [StageController.php:104–108 · 0633401](<https://github.com/mautic/mautic/blob/0633401d25b2e4688fc29d33c023ee4b25bdabcf/app/bundles/StageBundle/Controller/StageController.php#L104-L108>) — Mautic loads the funnel's Stages only on a full page load and only for Users who can view other Users' Contacts.\n- [list.html.twig:1–26 · 0633401](<https://github.com/mautic/mautic/blob/0633401d25b2e4688fc29d33c023ee4b25bdabcf/app/bundles/StageBundle/Resources/views/Stage/list.html.twig#L1-L26>) — The funnel renders only on a full load of the Stages list and only when there are at least two Stages to show.\n- [7.charts.js:370–390 · 0633401](<https://github.com/mautic/mautic/blob/0633401d25b2e4688fc29d33c023ee4b25bdabcf/app/bundles/CoreBundle/Assets/js/7.charts.js#L370-L390>) — Each band shows its Contact count, and from the second band a percentage of the previous band's current count.\n- [7.charts.js:416–421 · 0633401](<https://github.com/mautic/mautic/blob/0633401d25b2e4688fc29d33c023ee4b25bdabcf/app/bundles/CoreBundle/Assets/js/7.charts.js#L416-L421>) — Hovering over a band shows a tooltip with the Stage name and Contact count.\n- [StageRepository.php:46–61 · 2f17818](<https://github.com/mautic/mautic/blob/2f178185f619a7b07c030b7852a6406333d6855f/app/bundles/StageBundle/Entity/StageRepository.php#L46-L61>) — The funnel shows Stages that are published and within their activation dates, ordered by ascending weight, regardless of list filters.\n- [StageRepositoryTest.php:41–66 · 2f17818](<https://github.com/mautic/mautic/blob/2f178185f619a7b07c030b7852a6406333d6855f/app/bundles/StageBundle/Tests/Entity/StageRepositoryTest.php#L41-L66>) — A Stage with a future activation date or a past deactivation date doesn't appear in the funnel.\n\n<!-- promptless-comment:v1:71aa54b6-36ae-4606-8f16-ed668263d64d -->",
-        "thread": 4555223517
-      }
-    ]
+    "readyForReviewAt": "2026-11-25T20:50:47Z"
   },
   "mautic/user-documentation#1190": {
     "docsUpdatedAt": "2026-11-30T11:51:28Z",
@@ -36727,7 +36442,7 @@
     ]
   },
   "mautic/user-documentation#1079": {
-    "docsUpdatedAt": "2026-12-02T16:07:01Z",
+    "docsUpdatedAt": "2026-12-02T17:06:16Z",
     "codeUpdatedAt": "2026-12-02T16:00:37Z",
     "rawDocsReviews": [
       {
@@ -36755,7 +36470,16 @@
         "state": "APPROVED",
         "submitted_at": "2026-11-30T14:18:56Z",
         "body": "",
-        "commit_id": "51a2df75bc5d754e6a4d93286490678d6b7bc1eb"
+        "commit_id": "b23ab9d7e4a65a7effb0bfa171415166d90354e0"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-12-02T16:34:26Z",
+        "body": "",
+        "commit_id": "b23ab9d7e4a65a7effb0bfa171415166d90354e0"
       }
     ],
     "rawDocsComments": [
@@ -36807,6 +36531,34 @@
         },
         "created_at": "2026-12-02T16:09:25Z",
         "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1079#issuecomment-7351395092)\n\n<!-- promptless-comment-body:v1:9982d6ab-b487-4d9d-b9b5-d0a195878e4e -->\n\nFixed - GitHub no longer shows this branch as out of date. The earlier update went through, but another PR was merged into `7.3` a few seconds later, so the branch fell behind again. I've merged the latest `7.3` into it with no conflicts. The 8.0 version of this change is in #1258, which I've also updated.\n\n<!-- promptless-comment:v1:9982d6ab-b487-4d9d-b9b5-d0a195878e4e -->"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-12-02T16:42:18Z",
+        "body": "@promptless-for-oss please update this branch with the base branch"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-02T16:54:00Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1079#issuecomment-7352338729)\n\n<!-- promptless-comment-body:v1:88b74e6d-3a65-4d02-a90a-d520b385d8d9 -->\n\nThanks. I'm updating this branch with the base branch now and will follow up here once it's done.\n\n<!-- promptless-comment:v1:88b74e6d-3a65-4d02-a90a-d520b385d8d9 -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-02T16:55:39Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1079#issuecomment-7352338729)\n\n<!-- promptless-comment-body:v1:9c53349b-d00e-4e51-8856-db8ea9a6feb8 -->\n\nDone - I merged the latest `7.3` into this branch. There were no conflicts, and the PR still only changes the login step in `how_to_install_mautic.rst` and the login screenshot.\n\n<!-- promptless-comment:v1:9c53349b-d00e-4e51-8856-db8ea9a6feb8 -->"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-12-02T17:06:16Z",
+        "body": "@promptless-for-oss can you push an empty commit to trigger the CI here?"
       }
     ],
     "rawDocsReviewComments": [
@@ -51418,7 +51170,7 @@
     ]
   },
   "mautic/user-documentation#1258": {
-    "docsUpdatedAt": "2026-12-02T16:05:28Z",
+    "docsUpdatedAt": "2026-12-02T16:42:04Z",
     "codeUpdatedAt": "2026-12-02T16:00:37Z",
     "rawDocsReviews": [
       {
@@ -51445,6 +51197,34 @@
         },
         "created_at": "2026-12-02T16:08:19Z",
         "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1258#issuecomment-7351420387)\n\n<!-- promptless-comment-body:v1:40445f1e-284a-4ee8-abaf-3564a25f5a1d -->\n\nGot it - I'm updating this branch with its base branch now. I'll reply here once it's done.\n\n<!-- promptless-comment:v1:40445f1e-284a-4ee8-abaf-3564a25f5a1d -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-02T16:09:27Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1258#issuecomment-7351420387)\n\n<!-- promptless-comment-body:v1:c1213f89-7f65-4281-9d6d-8621df4b06ad -->\n\nDone - I merged the latest `8.0` into this branch with no conflicts, and it's no longer behind the base branch. The suggested changes are the same as before.\n\n<!-- promptless-comment:v1:c1213f89-7f65-4281-9d6d-8621df4b06ad -->"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-12-02T16:35:17Z",
+        "body": "@promptless-for-oss please update this branch with the base branch"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-02T16:40:06Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1258#issuecomment-7352163605)\n\n<!-- promptless-comment-body:v1:a5748f70-3a12-489b-902a-a993f6a9f5c9 -->\n\nThanks, @adiati98. I'm updating this branch with the latest `8.0` base branch now and will reply here when it's done.\n\n<!-- promptless-comment:v1:a5748f70-3a12-489b-902a-a993f6a9f5c9 -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-02T16:42:04Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1258#issuecomment-7352163605)\n\n<!-- promptless-comment-body:v1:c6bd9134-016a-4b4c-be2f-2bdd6f654c8b -->\n\n@adiati98 I've updated this branch with the latest `8.0`. There were no conflicts. The new commits on `8.0` (from #1208) don't touch the files this PR changes, so the PR's changes are the same as before: the updated login screenshot and login step in `docs/getting_started/how_to_install_mautic.rst`.\n\n<!-- promptless-comment:v1:c6bd9134-016a-4b4c-be2f-2bdd6f654c8b -->"
       }
     ],
     "rawDocsReviewComments": [
