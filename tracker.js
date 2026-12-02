@@ -231,6 +231,21 @@ async function fetchIssueComments(repo, number) {
 	}
 }
 
+// Inline review comments: the ones on a line of the changed files. The
+// issue comments endpoint doesn't return them, and a review only carries its
+// own summary text, often empty. Used by the privacy project page to see who
+// replied in which review thread.
+async function fetchReviewComments(repo, number) {
+	try {
+		return await fetchAllPages(
+			`https://api.github.com/repos/${repo}/pulls/${number}/comments`,
+		)
+	} catch (e) {
+		console.error(`Error fetching review comments for ${repo}#${number}:`, e.message)
+		return null
+	}
+}
+
 // Live PR objects only show *currently pending* review requests — GitHub
 // clears requested_reviewers/requested_teams the moment the request is
 // fulfilled or removed. To detect a review request that already happened
@@ -317,6 +332,18 @@ function cacheKey(repo, number) {
 // author, state, and timestamp (review bodies are never scanned).
 function slimComment(c) {
 	return { user: { login: c.user.login }, created_at: c.created_at, body: c.body }
+}
+
+// An inline review comment also needs its thread. GitHub points every reply
+// at the thread's first comment through in_reply_to_id, so the thread id is
+// that value, or the comment's own id when it starts the thread.
+function slimReviewComment(c) {
+	return {
+		user: { login: c.user.login },
+		created_at: c.created_at,
+		body: c.body,
+		thread: c.in_reply_to_id ?? c.id,
+	}
 }
 
 function slimReview(r) {
@@ -1935,6 +1962,7 @@ async function main() {
 		let rawCodeComments
 		let rawCodeReviews
 		let rawReviewRequests
+		let rawDocsReviewComments
 		let readyForReviewAt
 
 		if (cacheHit(cached, pr.updated_at, codeUpdatedAt)) {
@@ -1942,17 +1970,32 @@ async function main() {
 			// Older cache entries predate these fields.
 			rawReviewRequests = cached.rawReviewRequests || []
 			readyForReviewAt = cached.readyForReviewAt || null
+			rawDocsReviewComments = cached.rawDocsReviewComments
+			// Entries saved before inline review comments were kept: fetch just
+			// that one list, instead of refetching the whole PR. If it fails,
+			// run without it and try again next time.
+			if (rawDocsReviewComments === undefined) {
+				const dReviewComments = await fetchReviewComments(pr.sourceRepo, pr.number)
+				if (dReviewComments === null) {
+					rawDocsReviewComments = []
+					fetchFailures++
+				} else {
+					rawDocsReviewComments = dReviewComments.map(slimReviewComment)
+					cached.rawDocsReviewComments = rawDocsReviewComments
+				}
+			}
 			cacheHits++
 		} else {
 			const dReviews = await fetchPRReviews(pr.sourceRepo, pr.number)
 			const dComments = await fetchIssueComments(pr.sourceRepo, pr.number)
+			const dReviewComments = await fetchReviewComments(pr.sourceRepo, pr.number)
 			const dEvents = await fetchIssueEvents(pr.sourceRepo, pr.number)
 			const cComments = appPRNumber
 				? await fetchIssueComments(appPRRepo, appPRNumber)
 				: []
 			const cReviews = appPRNumber ? await fetchPRReviews(appPRRepo, appPRNumber) : []
 
-			// If any of the five fetches failed (null), don't trust this run's
+			// If any of the six fetches failed (null), don't trust this run's
 			// data for the PR: fall back to the previous cache entry if we have
 			// one (stale but correct), and DON'T overwrite it — so a transient
 			// error never poisons the cache with an empty result. Next run
@@ -1962,6 +2005,7 @@ async function main() {
 			if (
 				dReviews === null ||
 				dComments === null ||
+				dReviewComments === null ||
 				dEvents === null ||
 				cComments === null ||
 				cReviews === null
@@ -1971,9 +2015,11 @@ async function main() {
 					;({ rawDocsReviews, rawDocsComments, rawCodeComments, rawCodeReviews } = cached)
 					rawReviewRequests = cached.rawReviewRequests || []
 					readyForReviewAt = cached.readyForReviewAt || null
+					rawDocsReviewComments = cached.rawDocsReviewComments || []
 				} else {
 					rawDocsReviews = []
 					rawDocsComments = []
+					rawDocsReviewComments = []
 					rawCodeComments = []
 					rawCodeReviews = []
 					rawReviewRequests = []
@@ -1988,12 +2034,14 @@ async function main() {
 				rawCodeComments = cComments.map(slimComment)
 				rawCodeReviews = cReviews.map(slimReview)
 				rawReviewRequests = slimReviewRequests(dEvents)
+				rawDocsReviewComments = dReviewComments.map(slimReviewComment)
 				readyForReviewAt = extractReadyForReviewDate(dEvents)
 				cache[key] = {
 					docsUpdatedAt: pr.updated_at,
 					codeUpdatedAt,
 					rawDocsReviews,
 					rawDocsComments,
+					rawDocsReviewComments,
 					rawCodeComments,
 					rawCodeReviews,
 					rawReviewRequests,
@@ -2606,8 +2654,25 @@ async function main() {
 			// included, so the resolver can ignore them itself). Used by
 			// resolvePrivacyProject to tell if someone is waiting on an approver.
 			privacyActivity: [
-				...rawDocsReviews.map((r) => ({ kind: "review", login: r.user.login, date: r.submitted_at })),
-				...rawDocsComments.map((c) => ({ kind: "comment", login: c.user.login, date: c.created_at })),
+				...rawDocsReviews.map((r) => ({
+					kind: "review",
+					login: r.user.login,
+					date: r.submitted_at,
+					body: r.body,
+				})),
+				...rawDocsComments.map((c) => ({
+					kind: "comment",
+					login: c.user.login,
+					date: c.created_at,
+					body: c.body,
+				})),
+				...rawDocsReviewComments.map((c) => ({
+					kind: "inline",
+					login: c.user.login,
+					date: c.created_at,
+					body: c.body,
+					thread: c.thread,
+				})),
 				...rawReviewRequests
 					.filter((e) => e.requested_reviewer)
 					.map((e) => ({
@@ -3691,11 +3756,16 @@ function resolveSiblingReminders(prData) {
 // label. "Updated after approval" means the PR's current commit is not the
 // one the latest contributor approval was given on.
 //
-// "Waiting on" is per approver: after an approver's own last activity on the
-// PR (their approval, or a later comment or review of theirs), someone else
-// left a comment or review, or asked them for a review again. Bots never
-// count as "someone" (Promptless included), but a review request does count
-// whoever made it. Answering, or approving again, clears it.
+// "Waiting on" is per approver. It looks at what happened after the
+// approver's own last activity on the PR (their approval, or a later comment,
+// review, or inline comment of theirs). Only things meant for the approver
+// count:
+// - a review request sent to them (whoever sent it, bots included),
+// - a comment or review text that @-mentions them,
+// - a reply in an inline review thread they wrote in (started or replied).
+// Any other comment, like a reply to Promptless or CodeRabbit, is not for the
+// approver, so it never counts. Bots never count as the one waiting, except
+// for a review request. Answering, or approving again, clears it.
 //
 // The same change is often documented on more than one branch (for example
 // 7.3 and 8.0), but only the code branch's docs PR is listed. So the copies
@@ -3711,11 +3781,13 @@ function privacyWaitingOn(pr, approverLogins, via = null) {
 		)
 		const since = latestDate(own.map((e) => new Date(e.date)))
 		if (!since) continue
+		const myThreads = new Set(own.filter((e) => e.kind === "inline").map((e) => e.thread))
 		const actors = pr.privacyActivity
 			.filter((e) => {
 				if (new Date(e.date) <= since || e.login.toLowerCase() === me) return false
 				if (e.kind === "request") return e.target.toLowerCase() === me
-				return !isBotLogin(e.login)
+				if (isBotLogin(e.login)) return false
+				return mentions(e.body, approver) || (e.kind === "inline" && myThreads.has(e.thread))
 			})
 			.map((e) => e.login)
 		if (actors.length > 0) waiting.push({ approver, actors: [...new Set(actors)], via })
@@ -6169,8 +6241,8 @@ function generatePrivacyHTML(prData, { now }) {
 		return html
 	}
 
-	// "👀 X is waiting on you": someone commented or asked for a re-review
-	// after the approval. The page is read by the code PR's author, so an
+	// "👀 X is waiting on you": after the approval, someone asked for a
+	// re-review, tagged the approver, or replied in their review thread. The page is read by the code PR's author, so an
 	// approver who is that author is "you"; a different approver is named.
 	const waitingMarks = (pr) => {
 		const pp = pr.privacyProject
@@ -6350,7 +6422,7 @@ ${pageNavHtml("privacy")}
       <li><b>Waiting for review</b>: nobody in the project has approved this docs PR yet.</li>
       <li><b>Updated after approval</b>: the docs PR changed after it was approved. Please take another look, and approve again if it's still correct.</li>
       <li><b>Approved, waiting to merge</b>: one of you approved it, or the Education Team added the <code>${escapeHtml(CONTENT_APPROVED_LABEL)}</code> label once you approved to keep the record in case it gets dismissed. It stays here until it's merged.</li>
-      <li><b>👀 X is waiting on you</b>: after an approval, someone left a comment or asked for a re-review. Please reply, or approve again. It goes away once you do. Bots don't count. If the request is on another copy of the docs PR (a backport or another branch), the label names that PR and its branch.</li>
+      <li><b>👀 X is waiting on you</b>: after an approval, someone asked for a re-review, tagged you, or replied in a review thread you wrote in. Please reply, or approve again. It goes away once you do. Bots don't count. If the request is on another copy of the docs PR (a backport or another branch), the label names that PR and its branch.</li>
       <li><b>Draft</b>: the code PR is not merged yet, so the docs can still change.</li>
       <li>Each name below lists the docs PRs for <b>that person's code PRs</b>. Click your name to jump to the docs for your own code. A docs PR the other person reviewed still shows under the code PR's author, with their name on the "Approved by" tag.</li>
       <li>Check a box to track your progress. It saves in <b>your own browser</b> only. The page updates on a schedule, not right away.</li>
