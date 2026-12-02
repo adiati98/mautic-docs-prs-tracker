@@ -168,6 +168,7 @@
     background:color-mix(in srgb, var(--manual) 10%, var(--surface));
     color:color-mix(in srgb, var(--manual) 72%, var(--ink));
   }
+  .copy{margin-top:4px;font-size:12px;color:var(--ink-3)}
   .none{color:var(--ink-3)}
 
   .section-head{margin:34px 0 14px}
@@ -272,7 +273,7 @@
 
   <header class="top">
     <h1>Mautic privacy project docs reviews</h1>
-    <span class="updated" data-updated-iso="2026-12-02T15:10:19.364Z">Updated Wed, Dec 2, 3:10 PM</span>
+    <span class="updated" data-updated-iso="2026-12-02T15:35:56.242Z">Updated Wed, Dec 2, 3:35 PM</span>
     <a class="nav-link" href="tracker-report.html">📊 Dashboard</a>
     <a class="nav-link" href="tracker-reminders.html">📋 Author reminders</a>
     <a class="nav-link" href="tracker-guide.html">📖 Guidelines</a>
@@ -289,7 +290,7 @@
       <li><b>Waiting for review</b>: nobody in the project has approved this docs PR yet.</li>
       <li><b>Updated after approval</b>: the docs PR changed after it was approved. Please take another look, and approve again if it's still correct.</li>
       <li><b>Approved, waiting to merge</b>: one of you approved it, or the Education Team added the <code>content-approved</code> label once you approved to keep the record in case it gets dismissed. It stays here until it's merged.</li>
-      <li><b>👀 X is waiting on you</b>: after an approval, someone left a comment or asked for a re-review. Please reply, or approve again. It goes away once you do. Bots don't count. If the request is on another copy of the docs PR (a backport or another branch), the label names that PR and its branch.</li>
+      <li><b>👀 X is waiting on you</b>: after an approval, someone asked for a re-review, tagged you, or replied in a review thread you wrote in. Please reply, or approve again. It goes away once you do. Bots don't count. If the comment is on another copy of the docs PR (a backport or another branch), that copy gets its own row, marked "Copy of #…".</li>
       <li><b>Draft</b>: the code PR is not merged yet, so the docs can still change.</li>
       <li>Each name below lists the docs PRs for <b>that person's code PRs</b>. Click your name to jump to the docs for your own code. A docs PR the other person reviewed still shows under the code PR's author, with their name on the "Approved by" tag.</li>
       <li>Check a box to track your progress. It saves in <b>your own browser</b> only. The page updates on a schedule, not right away.</li>
@@ -298,12 +299,12 @@
     <p>Use <b>Review changes → Approve → Submit review</b> on the PR. An approval written only in a comment does not count.</p>
   </div>
 
-  <div class="toc"><a href="#person-andersonjeccel">@andersonjeccel <span class="tc">35</span></a><a href="#person-vukovicpredrag">@vukovicpredrag <span class="tc">22</span></a></div>
+  <div class="toc"><a href="#person-andersonjeccel">@andersonjeccel <span class="tc">34</span></a><a href="#person-vukovicpredrag">@vukovicpredrag <span class="tc">23</span></a></div>
 
   <section class="author-group" id="person-andersonjeccel">
     <div class="author-head">
       <h3><a href="https://github.com/andersonjeccel" target="_blank" rel="noopener noreferrer">@andersonjeccel</a></h3>
-      <span class="author-progress">0/35 checked</span>
+      <span class="author-progress">0/34 checked</span>
     </div>
     <p class="person-lede">Docs PRs for code PRs written by <b>@andersonjeccel</b>. The "Approved by" tag shows who reviewed each one.</p>
     <div class="status-group">
@@ -422,7 +423,7 @@
       </table>
     </div>
     <div class="status-group">
-      <h4 class="status-head">Updated after approval <span class="repo-count">3</span></h4>
+      <h4 class="status-head">Updated after approval <span class="repo-count">5</span></h4>
       <h5 class="repo-head">developer-documentation <span class="repo-count">3</span></h5>
       <table>
         <thead><tr><th scope="col"><span class="sr-only">Done</span></th><th scope="col">Docs PR</th><th scope="col">Code PR</th><th scope="col">Status</th></tr></thead>
@@ -446,9 +447,26 @@
           <td data-label="Status"><span class="marks"><span class="tag approved">Approved by andersonjeccel</span></span></td>
         </tr></tbody>
       </table>
+      <h5 class="repo-head">user-documentation <span class="repo-count">2</span></h5>
+      <table>
+        <thead><tr><th scope="col"><span class="sr-only">Done</span></th><th scope="col">Docs PR</th><th scope="col">Code PR</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+        <tr data-key="privacy:mautic/user-documentation#1137" data-status="1|1|0">
+          <td class="chk"><input type="checkbox" aria-label="Mark user-documentation #1137: docs: Document the Preference Center quick filter on the Segments list as done"></td>
+          <td data-label="Docs PR"><a href="https://github.com/mautic/user-documentation/pull/1137" target="_blank" rel="noopener noreferrer">user-documentation #1137</a> docs: Document the Preference Center quick filter on the Segments list</td>
+          <td data-label="Code PR"><a href="https://github.com/mautic/mautic/pull/18071" target="_blank" rel="noopener noreferrer">mautic/mautic #18071</a></td>
+          <td data-label="Status"><span class="marks"><span class="tag approved">Approved by andersonjeccel</span></span></td>
+        </tr>
+        <tr data-key="privacy:mautic/user-documentation#1141" data-status="1|1|0">
+          <td class="chk"><input type="checkbox" aria-label="Mark user-documentation #1141: docs: Document Event type quick filters on the Webhooks list as done"></td>
+          <td data-label="Docs PR"><a href="https://github.com/mautic/user-documentation/pull/1141" target="_blank" rel="noopener noreferrer">user-documentation #1141</a> docs: Document Event type quick filters on the Webhooks list</td>
+          <td data-label="Code PR"><a href="https://github.com/mautic/mautic/pull/18074" target="_blank" rel="noopener noreferrer">mautic/mautic #18074</a></td>
+          <td data-label="Status"><span class="marks"><span class="tag approved">Approved by andersonjeccel</span></span></td>
+        </tr></tbody>
+      </table>
     </div>
     <div class="status-group">
-      <h4 class="status-head">Approved, waiting to merge <span class="repo-count">15</span></h4>
+      <h4 class="status-head">Approved, waiting to merge <span class="repo-count">12</span></h4>
       <h5 class="repo-head">developer-documentation <span class="repo-count">2</span></h5>
       <table>
         <thead><tr><th scope="col"><span class="sr-only">Done</span></th><th scope="col">Docs PR</th><th scope="col">Code PR</th><th scope="col">Status</th></tr></thead>
@@ -466,16 +484,10 @@
           <td data-label="Status"><span class="marks"><span class="tag approved">Approved by andersonjeccel</span></span></td>
         </tr></tbody>
       </table>
-      <h5 class="repo-head">user-documentation <span class="repo-count">13</span></h5>
+      <h5 class="repo-head">user-documentation <span class="repo-count">10</span></h5>
       <table>
         <thead><tr><th scope="col"><span class="sr-only">Done</span></th><th scope="col">Docs PR</th><th scope="col">Code PR</th><th scope="col">Status</th></tr></thead>
         <tbody>
-        <tr data-key="privacy:mautic/user-documentation#1138" data-status="1|0|2">
-          <td class="chk"><input type="checkbox" aria-label="Mark user-documentation #1138: docs: Document Segment type and Email type quick filters as done"></td>
-          <td data-label="Docs PR"><a href="https://github.com/mautic/user-documentation/pull/1138" target="_blank" rel="noopener noreferrer">user-documentation #1138</a> docs: Document Segment type and Email type quick filters</td>
-          <td data-label="Code PR"><a href="https://github.com/mautic/mautic/pull/18073" target="_blank" rel="noopener noreferrer">mautic/mautic #18073</a></td>
-          <td data-label="Status"><span class="marks"><span class="tag approved">Approved by andersonjeccel</span><span class="mark respond"><span>👀 adiati98 is waiting on you, here and in <a href="https://github.com/mautic/user-documentation/pull/1198" target="_blank" rel="noopener noreferrer">#1198</a> (8.0)</span></span></span></td>
-        </tr>
         <tr data-key="privacy:mautic/user-documentation#870" data-status="1|0|0">
           <td class="chk"><input type="checkbox" aria-label="Mark user-documentation #870: docs: Document the Send tests to me bulk action for Emails (7.3) as done"></td>
           <td data-label="Docs PR"><a href="https://github.com/mautic/user-documentation/pull/870" target="_blank" rel="noopener noreferrer">user-documentation #870</a> docs: Document the Send tests to me bulk action for Emails (7.3)</td>
@@ -504,18 +516,6 @@
           <td class="chk"><input type="checkbox" aria-label="Mark user-documentation #1136: docs: Document Origin quick filters for Custom Fields as done"></td>
           <td data-label="Docs PR"><a href="https://github.com/mautic/user-documentation/pull/1136" target="_blank" rel="noopener noreferrer">user-documentation #1136</a> docs: Document Origin quick filters for Custom Fields</td>
           <td data-label="Code PR"><a href="https://github.com/mautic/mautic/pull/18072" target="_blank" rel="noopener noreferrer">mautic/mautic #18072</a></td>
-          <td data-label="Status"><span class="marks"><span class="tag approved">Approved by andersonjeccel</span></span></td>
-        </tr>
-        <tr data-key="privacy:mautic/user-documentation#1137" data-status="1|0|0">
-          <td class="chk"><input type="checkbox" aria-label="Mark user-documentation #1137: docs: Document the Preference Center quick filter on the Segments list as done"></td>
-          <td data-label="Docs PR"><a href="https://github.com/mautic/user-documentation/pull/1137" target="_blank" rel="noopener noreferrer">user-documentation #1137</a> docs: Document the Preference Center quick filter on the Segments list</td>
-          <td data-label="Code PR"><a href="https://github.com/mautic/mautic/pull/18071" target="_blank" rel="noopener noreferrer">mautic/mautic #18071</a></td>
-          <td data-label="Status"><span class="marks"><span class="tag approved">Approved by andersonjeccel</span></span></td>
-        </tr>
-        <tr data-key="privacy:mautic/user-documentation#1141" data-status="1|0|0">
-          <td class="chk"><input type="checkbox" aria-label="Mark user-documentation #1141: docs: Document Event type quick filters on the Webhooks list as done"></td>
-          <td data-label="Docs PR"><a href="https://github.com/mautic/user-documentation/pull/1141" target="_blank" rel="noopener noreferrer">user-documentation #1141</a> docs: Document Event type quick filters on the Webhooks list</td>
-          <td data-label="Code PR"><a href="https://github.com/mautic/mautic/pull/18074" target="_blank" rel="noopener noreferrer">mautic/mautic #18074</a></td>
           <td data-label="Status"><span class="marks"><span class="tag approved">Approved by andersonjeccel</span></span></td>
         </tr>
         <tr data-key="privacy:mautic/user-documentation#1143" data-status="1|0|0">
@@ -554,7 +554,7 @@
   <section class="author-group" id="person-vukovicpredrag">
     <div class="author-head">
       <h3><a href="https://github.com/vukovicpredrag" target="_blank" rel="noopener noreferrer">@vukovicpredrag</a></h3>
-      <span class="author-progress">0/22 checked</span>
+      <span class="author-progress">0/23 checked</span>
     </div>
     <p class="person-lede">Docs PRs for code PRs written by <b>@vukovicpredrag</b>. The "Approved by" tag shows who reviewed each one.</p>
     <div class="status-group">
@@ -685,16 +685,16 @@
       </table>
     </div>
     <div class="status-group">
-      <h4 class="status-head">Updated after approval <span class="repo-count">3</span></h4>
-      <h5 class="repo-head">user-documentation <span class="repo-count">3</span></h5>
+      <h4 class="status-head">Updated after approval <span class="repo-count">4</span></h4>
+      <h5 class="repo-head">user-documentation <span class="repo-count">4</span></h5>
       <table>
         <thead><tr><th scope="col"><span class="sr-only">Done</span></th><th scope="col">Docs PR</th><th scope="col">Code PR</th><th scope="col">Status</th></tr></thead>
         <tbody>
-        <tr data-key="privacy:mautic/user-documentation#1062" data-status="1|1|1">
-          <td class="chk"><input type="checkbox" aria-label="Mark user-documentation #1062: docs: Document Form submissions from visitors Mautic doesn&#039;t track (7.3) as done"></td>
-          <td data-label="Docs PR"><a href="https://github.com/mautic/user-documentation/pull/1062" target="_blank" rel="noopener noreferrer">user-documentation #1062</a> docs: Document Form submissions from visitors Mautic doesn&#039;t track (7.3)</td>
+        <tr data-key="privacy:mautic/user-documentation#1063" data-status="1|1|1">
+          <td class="chk"><input type="checkbox" aria-label="Mark user-documentation #1063: docs: Document Form submissions from visitors Mautic doesn&#039;t track (8.0) as done"></td>
+          <td data-label="Docs PR"><a href="https://github.com/mautic/user-documentation/pull/1063" target="_blank" rel="noopener noreferrer">user-documentation #1063</a> docs: Document Form submissions from visitors Mautic doesn&#039;t track (8.0)<div class="copy">Copy of <a href="https://github.com/mautic/user-documentation/pull/1062" target="_blank" rel="noopener noreferrer">#1062</a> (7.3)</div></td>
           <td data-label="Code PR"><a href="https://github.com/mautic/mautic/pull/17868" target="_blank" rel="noopener noreferrer">mautic/mautic #17868</a></td>
-          <td data-label="Status"><span class="marks"><span class="tag approved">Approved by vukovicpredrag</span><span class="mark respond"><span>👀 adiati98 is waiting on you in <a href="https://github.com/mautic/user-documentation/pull/1063" target="_blank" rel="noopener noreferrer">#1063</a> (8.0)</span></span></span></td>
+          <td data-label="Status"><span class="marks"><span class="mark respond"><span>👀 adiati98 is waiting on you</span></span></span></td>
         </tr>
         <tr data-key="privacy:mautic/user-documentation#1072" data-status="1|1|1">
           <td class="chk"><input type="checkbox" aria-label="Mark user-documentation #1072: docs: Document how Campaign import handles event references as done"></td>
@@ -702,11 +702,17 @@
           <td data-label="Code PR"><a href="https://github.com/mautic/mautic/pull/17928" target="_blank" rel="noopener noreferrer">mautic/mautic #17928</a></td>
           <td data-label="Status"><span class="marks"><span class="tag approved">Approved by vukovicpredrag</span><span class="mark respond"><span>👀 adiati98 is waiting on you</span></span></span></td>
         </tr>
-        <tr data-key="privacy:mautic/user-documentation#1104" data-status="1|1|1">
+        <tr data-key="privacy:mautic/user-documentation#1062" data-status="1|1|0">
+          <td class="chk"><input type="checkbox" aria-label="Mark user-documentation #1062: docs: Document Form submissions from visitors Mautic doesn&#039;t track (7.3) as done"></td>
+          <td data-label="Docs PR"><a href="https://github.com/mautic/user-documentation/pull/1062" target="_blank" rel="noopener noreferrer">user-documentation #1062</a> docs: Document Form submissions from visitors Mautic doesn&#039;t track (7.3)</td>
+          <td data-label="Code PR"><a href="https://github.com/mautic/mautic/pull/17868" target="_blank" rel="noopener noreferrer">mautic/mautic #17868</a></td>
+          <td data-label="Status"><span class="marks"><span class="tag approved">Approved by vukovicpredrag</span></span></td>
+        </tr>
+        <tr data-key="privacy:mautic/user-documentation#1104" data-status="1|1|0">
           <td class="chk"><input type="checkbox" aria-label="Mark user-documentation #1104: docs: Document the Contact tracking choice in the Preference Center (7.3) as done"></td>
           <td data-label="Docs PR"><a href="https://github.com/mautic/user-documentation/pull/1104" target="_blank" rel="noopener noreferrer">user-documentation #1104</a> docs: Document the Contact tracking choice in the Preference Center (7.3)</td>
           <td data-label="Code PR"><a href="https://github.com/mautic/mautic/pull/18009" target="_blank" rel="noopener noreferrer">mautic/mautic #18009</a></td>
-          <td data-label="Status"><span class="marks"><span class="tag approved">Approved by andersonjeccel</span><span class="mark respond"><span>👀 adiati98 is waiting on @andersonjeccel</span></span></span></td>
+          <td data-label="Status"><span class="marks"><span class="tag approved">Approved by andersonjeccel</span></span></td>
         </tr></tbody>
       </table>
     </div>
@@ -717,7 +723,7 @@
   </section>
   </main>
   <footer>
-    <div>Generated on <span data-updated-iso="2026-12-02T15:10:19.364Z">Wed, Dec 2, 3:10 PM</span> · 57 docs PRs</div>
+    <div>Generated on <span data-updated-iso="2026-12-02T15:35:56.242Z">Wed, Dec 2, 3:35 PM</span> · 57 docs PRs</div>
     <div>Made with 🫶 by <a href="https://github.com/adiati98" target="_blank" rel="noopener noreferrer">Ayu Adiati</a> ✨</div>
   </footer>
 </div>
