@@ -44,10 +44,8 @@ const BACKPORT_LABEL = process.env.BACKPORT_LABEL || "needs-backport"
 const NEEDS_REBASE_LABEL = process.env.NEEDS_REBASE_LABEL || "needs-rebase"
 // Temporary Mautic privacy project (about 6 months, from 2026-11). These
 // contributors review the Promptless docs PRs for code PRs they wrote, and
-// can review each other's. Their docs PRs get the label below, so they can
-// track them in their own GitHub project. Empty the list to turn it all off.
+// can review each other's. Empty the list to turn it all off.
 const PRIVACY_PROJECT_LOGINS = ["vukovicpredrag", "andersonjeccel"]
-const PRIVACY_PROJECT_LABEL = "privacy-project"
 
 const CONTENT_APPROVED_LABEL =
 	process.env.CONTENT_APPROVED_LABEL || "content-approved"
@@ -3003,7 +3001,7 @@ function statusSignature(pr) {
 		pr.operatorReviewDone,
 		pr.pingEverSent,
 		pr.remindedViaSibling ? `${pr.remindedViaSibling.repoShort}#${pr.remindedViaSibling.number}` : null,
-		pr.privacyProject ? [pr.privacyProject.login, pr.privacyProject.labeled] : null,
+		pr.privacyProject ? pr.privacyProject.login : null,
 	])
 }
 
@@ -3407,8 +3405,6 @@ function chipsFor(pr) {
 	// merged, un-milestoned PR proceed straight into the remind chain below
 	// while still surfacing this as its own outstanding task.
 	if (pr.missingMilestoneFlag) chips.push({ cls: "setup", text: "Add milestone" })
-	const privacy = privacyLabelChip(pr)
-	if (privacy) chips.push(privacy)
 	// Once a PR has gone quiet for 30+ days, "send a follow-up" / "escalate"
 	// / "remind them" stops being an honest next step — it's not a fresh
 	// nudge anymore, it's a stale situation that needs a human decision, not
@@ -3831,7 +3827,6 @@ function resolvePrivacyProject(prData) {
 		).sort((a, b) => a.number - b.number)
 		pr.privacyProject = {
 			login: pr.appPRAuthor,
-			labeled: pr.labelNames.includes(PRIVACY_PROJECT_LABEL),
 			approverLogins,
 			approvedByLabel: pr.hasContentApprovedLabel,
 			// Waiting on this PR only.
@@ -3847,16 +3842,6 @@ function resolvePrivacyProject(prData) {
 			),
 		}
 	}
-}
-
-// Report-only chip: the label is the Education Team's task, so it never
-// shows on the privacy page itself.
-function privacyLabelChip(pr) {
-	if (!pr.privacyProject) return null
-	const label = escapeHtml(PRIVACY_PROJECT_LABEL)
-	return pr.privacyProject.labeled
-		? { cls: "muted", text: `✅ ${label} label added` }
-		: { cls: "setup", text: `Add ${label} label for ${escapeHtml(pr.privacyProject.login)}` }
 }
 
 // Redirects attention to the parent instead of asking the same question
@@ -4071,8 +4056,6 @@ function waitingChipsFor(pr) {
 	if (handback) chips.push(handback)
 	const reminded = remindedOpenChip(pr)
 	if (reminded) chips.push(reminded)
-	const privacy = privacyLabelChip(pr)
-	if (privacy) chips.push(privacy)
 	if (pr.reviewPendingFlag) {
 		chips.push({ cls: "act", text: "Review this docs PR — code PR merged" })
 	}
@@ -4167,7 +4150,6 @@ function renderMonitoringRow(pr) {
 		backportChildrenChip(pr),
 		backportToChip(pr),
 		remindedOpenChip(pr),
-		privacyLabelChip(pr),
 		...approvalChips(pr),
 	].filter(Boolean)
 	const overlayChips = overlayChipObjs
@@ -6207,11 +6189,11 @@ ${bodyHtml}
 
 // Temporary Mautic privacy project page (see PRIVACY_PROJECT_LOGINS and
 // resolvePrivacyProject). Shared with the contributors themselves, so it
-// speaks to them and never shows the Education Team's label task. Grouped by
+// speaks to them and has no label task. Grouped by
 // code PR author, then "Waiting for review" / "Updated after approval" /
 // "Approved, waiting to merge",
 // then docs repo. When the project ends, delete this function, its call in
-// main(), resolvePrivacyProject and privacyLabelChip, its PAGE_NAV entry, the
+// main(), resolvePrivacyProject, its PAGE_NAV entry, the
 // report's count line, and the page's lines in the workflow.
 function generatePrivacyHTML(prData, { now }) {
 	// One row per project docs PR, plus one row per copy of it (another
