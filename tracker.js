@@ -3769,9 +3769,10 @@ function resolveSiblingReminders(prData) {
 //
 // The same change is often documented on more than one branch (for example
 // 7.3 and 8.0), but only the code branch's docs PR is listed. So the copies
-// on other branches are checked too, and the label names the copy it came
-// from. An approver who never touched a copy is not asked about it.
-function privacyWaitingOn(pr, approverLogins, via = null) {
+// on other branches are checked too. A copy where someone is waiting gets its
+// own row, so the label always sits on the PR where the comment is. An
+// approver who never touched a copy is not asked about it.
+function privacyWaitingOn(pr, approverLogins) {
 	const isBotLogin = (login) => login.endsWith("[bot]") || BOTS.includes(login)
 	const waiting = []
 	for (const approver of approverLogins) {
@@ -3782,15 +3783,13 @@ function privacyWaitingOn(pr, approverLogins, via = null) {
 		const since = latestDate(own.map((e) => new Date(e.date)))
 		if (!since) continue
 		const myThreads = new Set(own.filter((e) => e.kind === "inline").map((e) => e.thread))
-		const actors = pr.privacyActivity
-			.filter((e) => {
-				if (new Date(e.date) <= since || e.login.toLowerCase() === me) return false
-				if (e.kind === "request") return e.target.toLowerCase() === me
-				if (isBotLogin(e.login)) return false
-				return mentions(e.body, approver) || (e.kind === "inline" && myThreads.has(e.thread))
-			})
-			.map((e) => e.login)
-		if (actors.length > 0) waiting.push({ approver, actors: [...new Set(actors)], via })
+		const events = pr.privacyActivity.filter((e) => {
+			if (new Date(e.date) <= since || e.login.toLowerCase() === me) return false
+			if (e.kind === "request") return e.target.toLowerCase() === me
+			if (isBotLogin(e.login)) return false
+			return mentions(e.body, approver) || (e.kind === "inline" && myThreads.has(e.thread))
+		})
+		if (events.length > 0) waiting.push({ approver, actors: [...new Set(events.map((e) => e.login))] })
 	}
 	return waiting
 }
@@ -3824,26 +3823,24 @@ function resolvePrivacyProject(prData) {
 			(best, r) => (!best || new Date(r.date) > new Date(best.date) ? r : best),
 			null,
 		)
+		const copies = Array.from(
+			new Set([
+				...(copiesByKey.get(codeBranchGroupKey(pr)) || []),
+				...(copiesByKey.get(cacheKey(pr.sourceRepo, pr.number)) || []),
+			]),
+		).sort((a, b) => a.number - b.number)
 		pr.privacyProject = {
 			login: pr.appPRAuthor,
 			labeled: pr.labelNames.includes(PRIVACY_PROJECT_LABEL),
 			approverLogins,
 			approvedByLabel: pr.hasContentApprovedLabel,
-			waitingOn: [
-				...privacyWaitingOn(pr, approverLogins),
-				...Array.from(
-					new Set([
-						...(copiesByKey.get(codeBranchGroupKey(pr)) || []),
-						...(copiesByKey.get(cacheKey(pr.sourceRepo, pr.number)) || []),
-					]),
-				).flatMap((copy) =>
-					privacyWaitingOn(copy, approverLogins, {
-						number: copy.number,
-						url: copy.url,
-						branch: copy.baseBranch,
-					}),
-				),
-			],
+			// Waiting on this PR only.
+			waitingOn: privacyWaitingOn(pr, approverLogins),
+			// Copies where someone is waiting. Each one gets its own row on the
+			// privacy page, so the reader opens the PR where the comment is.
+			copyWaits: copies
+				.map((copy) => ({ pr: copy, waitingOn: privacyWaitingOn(copy, approverLogins) }))
+				.filter((c) => c.waitingOn.length > 0),
 			approved: approverLogins.length > 0 || pr.hasContentApprovedLabel,
 			updatedAfterApproval: Boolean(
 				latest && latest.commitId && pr.headSha && latest.commitId !== pr.headSha,
@@ -5949,6 +5946,7 @@ const SUBPAGE_CSS = `  :root{
     background:color-mix(in srgb, var(--manual) 10%, var(--surface));
     color:color-mix(in srgb, var(--manual) 72%, var(--ink));
   }
+  .copy{margin-top:4px;font-size:12px;color:var(--ink-3)}
   .none{color:var(--ink-3)}
 
   .section-head{margin:34px 0 14px}
@@ -6216,103 +6214,94 @@ ${bodyHtml}
 // main(), resolvePrivacyProject and privacyLabelChip, its PAGE_NAV entry, the
 // report's count line, and the page's lines in the workflow.
 function generatePrivacyHTML(prData, { now }) {
-	const projectPRs = prData.filter((p) => p.privacyProject)
+	// One row per project docs PR, plus one row per copy of it (another
+	// branch, or a backport) where someone is waiting. A copy row shares the
+	// project PR's approval state, so it lands in the same status group.
 	const byPerson = new Map()
 	for (const login of PRIVACY_PROJECT_LOGINS) byPerson.set(login.toLowerCase(), { login, prs: [] })
-	for (const pr of projectPRs) {
-		const key = pr.privacyProject.login.toLowerCase()
-		if (!byPerson.has(key)) byPerson.set(key, { login: pr.privacyProject.login, prs: [] })
-		byPerson.get(key).prs.push(pr)
+	for (const pr of prData.filter((p) => p.privacyProject)) {
+		const pp = pr.privacyProject
+		const key = pp.login.toLowerCase()
+		if (!byPerson.has(key)) byPerson.set(key, { login: pp.login, prs: [] })
+		byPerson.get(key).prs.push(
+			{ pr, pp, waitingOn: pp.waitingOn, copyOf: null },
+			...pp.copyWaits.map((c) => ({ pr: c.pr, pp, waitingOn: c.waitingOn, copyOf: pr })),
+		)
 	}
 	const people = [...byPerson.values()].sort((a, b) =>
 		a.login.toLowerCase().localeCompare(b.login.toLowerCase()),
 	)
+	const rowCount = people.reduce((n, p) => n + p.prs.length, 0)
 
-	const statusTags = (pr) => {
-		const pp = pr.privacyProject
+	// A copy row skips the "Approved by" tags: the approval is on the
+	// project PR, and its "Copy of" note says which one.
+	const statusTags = (row) => {
+		const { pp } = row
 		if (!pp.approved) return `<span class="mark review">Needs review</span>`
+		if (row.copyOf) return waitingMarks(row)
 		let html = pp.approverLogins
 			.map((l) => `<span class="tag approved">Approved by ${escapeHtml(l)}</span>`)
 			.join("")
 		if (pp.approvedByLabel && pp.approverLogins.length === 0) {
 			html += `<span class="tag approved">Approved (${escapeHtml(CONTENT_APPROVED_LABEL)} label)</span>`
 		}
-		html += waitingMarks(pr)
+		html += waitingMarks(row)
 		return html
 	}
 
 	// "👀 X is waiting on you": after the approval, someone asked for a
-	// re-review, tagged the approver, or replied in their review thread. The page is read by the code PR's author, so an
-	// approver who is that author is "you"; a different approver is named.
-	const waitingMarks = (pr) => {
-		const pp = pr.privacyProject
-		// One label per approver, even when the waiting is on several PRs.
-		const byApprover = new Map()
-		for (const { approver, actors, via } of pp.waitingOn) {
-			const key = approver.toLowerCase()
-			if (!byApprover.has(key)) byApprover.set(key, { approver, actors: [], vias: [], here: false })
-			const entry = byApprover.get(key)
-			entry.actors.push(...actors.filter((a) => !entry.actors.includes(a)))
-			if (via) entry.vias.push(via)
-			else entry.here = true
-		}
-		return [...byApprover.values()]
-			.map(({ approver, actors, vias, here }) => {
+	// re-review, tagged the approver, or replied in their review thread, on
+	// this row's PR. The page is read by the code PR's author, so an approver
+	// who is that author is "you"; a different approver is named.
+	const waitingMarks = ({ pp, waitingOn }) =>
+		waitingOn
+			.map(({ approver, actors }) => {
 				const names = actors.map(escapeHtml)
 				const who =
 					names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0]
 				const verb = names.length > 1 ? "are" : "is"
 				const target = approver.toLowerCase() === pp.login.toLowerCase() ? "you" : `@${escapeHtml(approver)}`
-				// Say which PR the request is on when it is not this row's PR.
-				const links = vias.map((v) => {
-					const branch = v.branch ? ` (${escapeHtml(v.branch)})` : ""
-					return `<a href="${v.url}" target="_blank" rel="noopener noreferrer">#${v.number}</a>${branch}`
-				})
-				const where = links.length
-					? `${here ? ", here and in " : " in "}${
-							links.length > 1 ? `${links.slice(0, -1).join(", ")} and ${links[links.length - 1]}` : links[0]
-						}`
-					: ""
-				// The inner span keeps the text as one flex item, so the spaces around
-				// the PR links are not dropped (.mark is an inline-flex box).
-				return `<span class="mark respond"><span>👀 ${who} ${verb} waiting on ${target}${where}</span></span>`
+				return `<span class="mark respond"><span>👀 ${who} ${verb} waiting on ${target}</span></span>`
 			})
 			.join("")
-	}
 
-	const renderRow = (pr) => {
-		const pp = pr.privacyProject
+	const renderRow = (row) => {
+		const { pr, pp, copyOf } = row
 		const key = `privacy:${cacheKey(pr.sourceRepo, pr.number)}`
 		// A tick resets when the row's state moves on (approved, updated).
-		const status = `${pp.approved ? 1 : 0}|${pp.updatedAfterApproval ? 1 : 0}|${pp.waitingOn.length}`
+		const status = `${pp.approved ? 1 : 0}|${pp.updatedAfterApproval ? 1 : 0}|${row.waitingOn.length}`
 		const rowLabel = `${pr.repoShort} #${pr.number}: ${pr.title}`
 		const draft = pr.isDraft ? ` <span class="tag back">Draft</span>` : ""
+		const branch = copyOf?.baseBranch ? ` (${escapeHtml(copyOf.baseBranch)})` : ""
+		const copyNote = copyOf
+			? `<div class="copy">Copy of <a href="${copyOf.url}" target="_blank" rel="noopener noreferrer">#${copyOf.number}</a>${branch}</div>`
+			: ""
 		return `
         <tr data-key="${escapeHtml(key)}" data-status="${status}">
           <td class="chk"><input type="checkbox" aria-label="Mark ${escapeHtml(rowLabel)} as done"></td>
-          <td data-label="Docs PR"><a href="${pr.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(pr.repoShort)} #${pr.number}</a> ${escapeHtml(pr.title)}${draft}</td>
+          <td data-label="Docs PR"><a href="${pr.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(pr.repoShort)} #${pr.number}</a> ${escapeHtml(pr.title)}${draft}${copyNote}</td>
           <td data-label="Code PR">${codePRLink(pr)}</td>
-          <td data-label="Status"><span class="marks">${statusTags(pr)}</span></td>
+          <td data-label="Status"><span class="marks">${statusTags(row)}</span></td>
         </tr>`
 	}
 
-	const renderRepoTables = (prs) => {
-		const repos = [...new Set(prs.map((p) => p.repoShort))].sort()
+	const renderRepoTables = (rows) => {
+		const repos = [...new Set(rows.map((r) => r.pr.repoShort))].sort()
 		return repos
 			.map((repo) => {
 				// Someone is waiting on an approver: list those first.
-				const rows = prs
-					.filter((p) => p.repoShort === repo)
+				const repoRows = rows
+					.filter((r) => r.pr.repoShort === repo)
 					.sort(
 						(a, b) =>
-							Number(b.privacyProject.waitingOn.length > 0) -
-								Number(a.privacyProject.waitingOn.length > 0) || a.number - b.number,
+							Number(b.waitingOn.length > 0) - Number(a.waitingOn.length > 0) ||
+							a.pr.number - b.pr.number,
 					)
 				return `
-      <h5 class="repo-head">${escapeHtml(repo)} <span class="repo-count">${rows.length}</span></h5>
+      <h5 class="repo-head">${escapeHtml(repo)} <span class="repo-count">${repoRows.length}</span></h5>
       <table>
         <thead><tr><th scope="col"><span class="sr-only">Done</span></th><th scope="col">Docs PR</th><th scope="col">Code PR</th><th scope="col">Status</th></tr></thead>
-        <tbody>${rows.map(renderRow).join("")}</tbody>
+        <tbody>${repoRows.map(renderRow).join("")}</tbody>
       </table>`
 			})
 			.join("")
@@ -6335,11 +6324,9 @@ function generatePrivacyHTML(prData, { now }) {
     <div class="empty">No open docs PRs for your code PRs right now.</div>
   </section>`
 		}
-		const waiting = prs.filter((p) => !p.privacyProject.approved)
-		const updated = prs.filter((p) => p.privacyProject.approved && p.privacyProject.updatedAfterApproval)
-		const approved = prs.filter(
-			(p) => p.privacyProject.approved && !p.privacyProject.updatedAfterApproval,
-		)
+		const waiting = prs.filter((r) => !r.pp.approved)
+		const updated = prs.filter((r) => r.pp.approved && r.pp.updatedAfterApproval)
+		const approved = prs.filter((r) => r.pp.approved && !r.pp.updatedAfterApproval)
 		return `
   <section class="author-group" id="${anchor}">
     <div class="author-head">
@@ -6422,7 +6409,7 @@ ${pageNavHtml("privacy")}
       <li><b>Waiting for review</b>: nobody in the project has approved this docs PR yet.</li>
       <li><b>Updated after approval</b>: the docs PR changed after it was approved. Please take another look, and approve again if it's still correct.</li>
       <li><b>Approved, waiting to merge</b>: one of you approved it, or the Education Team added the <code>${escapeHtml(CONTENT_APPROVED_LABEL)}</code> label once you approved to keep the record in case it gets dismissed. It stays here until it's merged.</li>
-      <li><b>👀 X is waiting on you</b>: after an approval, someone asked for a re-review, tagged you, or replied in a review thread you wrote in. Please reply, or approve again. It goes away once you do. Bots don't count. If the request is on another copy of the docs PR (a backport or another branch), the label names that PR and its branch.</li>
+      <li><b>👀 X is waiting on you</b>: after an approval, someone asked for a re-review, tagged you, or replied in a review thread you wrote in. Please reply, or approve again. It goes away once you do. Bots don't count. If the comment is on another copy of the docs PR (a backport or another branch), that copy gets its own row, marked "Copy of #…".</li>
       <li><b>Draft</b>: the code PR is not merged yet, so the docs can still change.</li>
       <li>Each name below lists the docs PRs for <b>that person's code PRs</b>. Click your name to jump to the docs for your own code. A docs PR the other person reviewed still shows under the code PR's author, with their name on the "Approved by" tag.</li>
       <li>Check a box to track your progress. It saves in <b>your own browser</b> only. The page updates on a schedule, not right away.</li>
@@ -6434,7 +6421,7 @@ ${toc}
 ${people.map(renderPerson).join("")}
   </main>
   <footer>
-    <div>Generated on <span data-updated-iso="${now.toISOString()}">${formatUpdated(now)}</span> · ${projectPRs.length} docs PR${projectPRs.length === 1 ? "" : "s"}</div>
+    <div>Generated on <span data-updated-iso="${now.toISOString()}">${formatUpdated(now)}</span> · ${rowCount} docs PR${rowCount === 1 ? "" : "s"}</div>
     <div>Made with 🫶 by <a href="https://github.com/adiati98" target="_blank" rel="noopener noreferrer">Ayu Adiati</a> ✨</div>
   </footer>
 </div>
