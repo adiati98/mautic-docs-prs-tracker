@@ -48400,7 +48400,7 @@
   },
   "mautic/user-documentation#1272": {
     "docsUpdatedAt": "2026-12-04T13:44:54Z",
-    "codeUpdatedAt": "2026-12-04T14:07:24Z",
+    "codeUpdatedAt": "2026-12-04T15:05:42Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -48454,7 +48454,7 @@
           "login": "coderabbitai[bot]"
         },
         "created_at": "2026-12-04T13:02:26Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18492?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe pull request adds an optional form-submission retention period and applies it during maintenance cleanup. The cleanup counts eligible submissions in dry-run mode and otherwise deletes them in batches, along with their uploaded files. It preserves form submission statistics and contacts. The cleanup command documentation states that its `--days-old` and `--gdpr` options do not set this retention period.\n\n**Assessment against linked issues**\n\n| Objective | Addressed | Explanation |\n|:---|:---|:---|\n| Add configurable retention-based maintenance cleanup, including dry-run counts, batched deletion, uploaded-file cleanup, preserved statistics and contacts, and audit reporting [`#18477`] | ✅ | |\n\n**Possibly related issues**\n\n- `mautic/mautic#17738` — The pull request adds configurable maintenance cleanup for old form submissions and their uploaded files.\n\n**Suggested labels:** `feature`, `forms`, `configuration`, `user-interface`, `translations`, `automated-tests`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"fc72d18f0f93975b584b852c1b8958b33553b42e\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-normal-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Moderate</strong> · up to <code>fc72d</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🟡 Moderate** · up to `fc72d`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"fc72d18f0f93975b584b852c1b8958b33553b42e\",\"coveredCommitId\":\"fc72d18f0f93975b584b852c1b8958b33553b42e\",\"kind\":\"reviewed\"} -->\n\nIf cleanup is interrupted after deleting a form's uploaded file but before removing the submission, and a new upload reuses that filename, a later cleanup can delete the new upload. Store the claimed filename before deleting the file, and review the audit-logging concern before merging.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n|  Check name |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :--------- | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Pr Template | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). Checked against the four points: 1. Template table rows are present: \"Bug fix?\", \"New feature/enhancement?\", \"Deprec… |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). Checked against the four points: 1. Template table rows are present: \"Bug fix?\", \"New feature/enhancement?\", \"Deprecations?\", \"BC breaks?\", and \"Automated tests included?\". 2. Each of the five rows has exactly one answer. Bug fix ❌, New feature ✔️, Deprecations ❌, BC breaks ❌, Automated tests ✔️. None is left as the placeholder \"✔️❌\" or empty. 3. A \"## Description\" heading is followed by text that explains the retention setting, the cleanup behavior, the shared batch deletion, and the file rename. 4. A \"### 📋 Steps to test this PR:\" heading is followed by step 1 (the Codespaces step from the template) and steps 2–9 with concrete test actions. The second step is filled in. The PR is not a merge-up PR, so the exemption does not apply. The check passes.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18492)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18492?cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review in progress by coderabbit.ai -->\n\n> [!NOTE]\n> <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-dark.gif\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"><img width=\"491\" alt=\"CodeRabbit ASCII loading animation\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"></picture>\n> \n> Currently processing new changes in this PR. This may take a few minutes, please wait...\n\n<!-- end of auto-generated comment: review in progress by coderabbit.ai -->\n\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe pull request adds an optional form-submission retention period and applies it during maintenance cleanup. The cleanup counts eligible submissions in dry-run mode and otherwise deletes them in batches, along with their uploaded files. It preserves form submission statistics and contacts. The cleanup command documentation states that its `--days-old` and `--gdpr` options do not set this retention period.\n\n**Assessment against linked issues**\n\n| Objective | Addressed | Explanation |\n|:---|:---|:---|\n| Add configurable retention-based maintenance cleanup, including dry-run counts, batched deletion, uploaded-file cleanup, preserved statistics and contacts, and audit reporting [`#18477`] | ✅ | |\n\n**Possibly related issues**\n\n- `mautic/mautic#17738` — The pull request adds configurable maintenance cleanup for old form submissions and their uploaded files.\n\n**Suggested labels:** `feature`, `forms`, `configuration`, `user-interface`, `translations`, `automated-tests`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"9cdac1c9357dc636c58037321100be12665a31ee\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-normal-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Moderate</strong> · previous review <code>9cdac</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🟡 Moderate** · up to `9cdac`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"9cdac1c9357dc636c58037321100be12665a31ee\",\"coveredCommitId\":\"9cdac1c9357dc636c58037321100be12665a31ee\",\"kind\":\"reviewed\"} -->\n\nThe new retention cleanup can delete a newer uploaded file if an interrupted run leaves a stale stored file name behind, which requires an uploaded file to have gone missing first. Clear the stored names of missing files before merging. The earlier concern about audit logging after a later failure also remains open.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n|  Check name |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :--------- | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Pr Template | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The PR description meets all four points of the \"PR template\" check. The repository template is `.github/PULL_REQUEST_TEMPLATE.md`. Its table rows and \"Steps to test this PR\" heading match the templat… |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR description meets all four points of the \"PR template\" check. The repository template is `.github/PULL_REQUEST_TEMPLATE.md`. Its table rows and \"Steps to test this PR\" heading match the template. 1. Template table rows: the description has \"Bug fix?\", \"New feature/enhancement?\", \"Deprecations?\", \"BC breaks?\" and \"Automated tests included?\". 2. Each of the five rows has one answer, not the placeholder: Bug fix ❌, New feature/enhancement ✔️, Deprecations ❌, BC breaks ❌, Automated tests included ✔️. 3. \"## Description\" is followed by text that explains the change. It covers the new retention setting, the cleanup behavior, the defaults, and the shared batch deletion and file lock. 4. \"### 📋 Steps to test this PR:\" is followed by nine steps. Step 1 is the template's Codespaces step, and step 2 is filled in with a real test action. The check does not require any other test. The PR is not a merge-up PR, so the exemption does not apply.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18492)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
       },
       {
         "user": {
@@ -48572,6 +48572,105 @@
         "submitted_at": "2026-12-04T14:07:19Z",
         "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n## Actionable comments\n\n<details>\n<summary><sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/major-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/major.svg\" /><img width=\"72\" height=\"16\" alt=\"Major\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/major.svg\" /></picture></sub> 1</summary>\n<br>\n\n<dl><dd>\n<ol>\n<li><!-- actionable-inline:d427091f8d625b85457a722eba368dc953b48a0b28e26bfe1758d7efbb0f2e84 --><a href=\"https://github.com/mautic/mautic/blob/fc72d18f0f93975b584b852c1b8958b33553b42e/app/bundles/FormBundle/Helper/SubmissionFileRemover.php#L150-L152\">Persist the claimed filename before deleting the claimed file.</a></li>\n</ol>\n</dd></dl>\n</details>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=31e4b1e4-20f1-4ac0-a3f0-84830a8a5140 attempt=47125c0a-9af3-4c49-a665-fa39317eedc4 batch=1/1 -->",
         "commit_id": "fc72d18f0f93975b584b852c1b8958b33553b42e"
+      },
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T14:09:26Z",
+        "body": "",
+        "commit_id": "fc72d18f0f93975b584b852c1b8958b33553b42e"
+      },
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "state": "CHANGES_REQUESTED",
+        "submitted_at": "2026-12-04T14:23:29Z",
+        "body": "Not there yet",
+        "commit_id": "fc72d18f0f93975b584b852c1b8958b33553b42e"
+      },
+      {
+        "user": {
+          "login": "vukovicpredrag"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T14:51:53Z",
+        "body": "",
+        "commit_id": "ba4b54b5640f0e05d5a065e6af3d522c000313c3"
+      },
+      {
+        "user": {
+          "login": "vukovicpredrag"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T14:51:56Z",
+        "body": "",
+        "commit_id": "ba4b54b5640f0e05d5a065e6af3d522c000313c3"
+      },
+      {
+        "user": {
+          "login": "vukovicpredrag"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T14:51:59Z",
+        "body": "",
+        "commit_id": "ba4b54b5640f0e05d5a065e6af3d522c000313c3"
+      },
+      {
+        "user": {
+          "login": "vukovicpredrag"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T14:52:01Z",
+        "body": "",
+        "commit_id": "ba4b54b5640f0e05d5a065e6af3d522c000313c3"
+      },
+      {
+        "user": {
+          "login": "vukovicpredrag"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T14:53:43Z",
+        "body": "",
+        "commit_id": "9cdac1c9357dc636c58037321100be12665a31ee"
+      },
+      {
+        "user": {
+          "login": "vukovicpredrag"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T14:53:46Z",
+        "body": "",
+        "commit_id": "9cdac1c9357dc636c58037321100be12665a31ee"
+      },
+      {
+        "user": {
+          "login": "vukovicpredrag"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T14:53:49Z",
+        "body": "",
+        "commit_id": "9cdac1c9357dc636c58037321100be12665a31ee"
+      },
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T15:01:53Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n## Actionable comments\n\n<details>\n<summary><sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/major-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/major.svg\" /><img width=\"72\" height=\"16\" alt=\"Major\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/major.svg\" /></picture></sub> 1</summary>\n<br>\n\n<dl><dd>\n<ol>\n<li><!-- actionable-inline:5f7e7850b3134b83c99038bb48f059a85ce5f6d413dce4e6c1558fac2f32866a --><a href=\"https://github.com/mautic/mautic/blob/9cdac1c9357dc636c58037321100be12665a31ee/app/bundles/FormBundle/Helper/SubmissionFileRemover.php#L155-L156\">Missing files keep stored names that new uploads can reuse.</a></li>\n</ol>\n</dd></dl>\n</details>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=7afe3522-8886-4e19-91ce-94720ba8998f attempt=57ab7942-272d-4219-8309-e4f46418d7f6 batch=1/1 -->",
+        "commit_id": "9cdac1c9357dc636c58037321100be12665a31ee"
+      },
+      {
+        "user": {
+          "login": "vukovicpredrag"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T15:04:07Z",
+        "body": "",
+        "commit_id": "161f796189b95715e156f3f5cab7bebf94431578"
       }
     ],
     "rawReviewRequests": [],
