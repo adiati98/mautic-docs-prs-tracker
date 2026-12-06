@@ -21674,7 +21674,7 @@
   },
   "mautic/developer-documentation-new#527": {
     "docsUpdatedAt": "2026-11-11T19:20:42Z",
-    "codeUpdatedAt": "2026-07-26T21:27:24Z",
+    "codeUpdatedAt": "2026-12-06T00:12:51Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -21827,6 +21827,72 @@
         "body": "Cleaned up this branch: after this PR moved to 7.3, an automated sync merged the old 7.2 branch into it, which brought in unrelated 7.2 commits and changes to `.all-contributorsrc` and `README.md`, and caused the conflict with 7.3. We removed that one merge commit. Nothing else changed: the PR again changes only its own two files, and it no longer conflicts with 7.3."
       }
     ],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-06-13T09:09:58Z",
+        "body": "Added form style-only Theme documentation based on [PR #16257](https://github.com/mautic/mautic/pull/16257) which modifies `ThemeHelper.php` to allow importing themes with only a form style override file (`html/MauticFormBundle/Builder/_style.html.twig` or `style.html.twig`) without requiring `html/message.html.twig` or `html/form.html.twig`.\n\nSource: https://github.com/mautic/mautic/pull/16257",
+        "thread": 3407733726
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-06-18T13:57:05Z",
+        "body": "I think we can use note admonition here for the exception, rather than inside parantheses for more clarity. Also, capitalize 'form'.\n\n",
+        "thread": 3436347995
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-06-18T13:57:25Z",
+        "body": "We don't use parantheses. Use dash instead if necessary. Also, follow our style guide for the indentations and blank lines.\n\n```suggestion\n    .. note::\n       \n       **Form style-only Themes:** If a Theme declares the ``form`` feature and includes a Form style override file (``html/MauticFormBundle/Builder/_style.html.twig`` or ``html/MauticFormBundle/Builder/style.html.twig``), ``html/form.html.twig`` and ``html/message.html.twig`` aren't required. This lets you create lightweight Themes that only customize Form styling without full template files. See :ref:`themes/forms:Customizing Forms` for more on Form style overrides.\n```",
+        "thread": 3436350268
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-06-18T14:15:27Z",
+        "body": "Address the vale warning: [Google.Colons] ': A' should be in lowercase.",
+        "thread": 3436481283
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-06-18T14:38:35Z",
+        "body": "There are a few things here:\n\n- These whole things aren't rendered on the page. It's because the indentations are incorrect.\n- The links aren't rendered because they're incorrect. We can use `:ref:` to reference them to the sections in this page.\n- We might be able to use unordered list here for better read.\n- Use active instead of passive voice.\n\n\n```suggestion\n**features**\n    An array of strings that tells Mautic which features the Theme supports. Currently recognized values are:\n\n    * ``email`` - The Theme is compatible with the Email Builder. See :ref:`html/email.html.twig`.\n    * ``form`` - The Theme is compatible with the customizing Forms. See :ref:`html/form.html.twig`.\n    * ``page`` - The Theme is compatible with the Page Builder. See :ref:`html/page.html.twig`.\n\n    You must have a corresponding ``html/[feature].html.twig`` file for each feature supported. For example, if the Theme supports ``email``, then there should be a ``html/email.html.twig`` file. See :ref:`Twig files` for more information on each feature.\n\n    .. note::\n    \n       .. vale off\n\n       **Form style-only Themes:** If a Theme declares the ``form`` feature and includes a Form style override file such as``html/MauticFormBundle/Builder/_style.html.twig`` or ``html/MauticFormBundle/Builder/style.html.twig``, it doesn't require ``html/form.html.twig`` and ``html/message.html.twig``. This lets you create lightweight Themes that only customize Form styling without full template files. See :doc:`themes/forms` for more on Form style overrides.\n       \n       .. vale on\n```",
+        "thread": 3436646286
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-06-18T15:15:03Z",
+        "body": "The links aren't rendered. The format is incorrect.\n\n```suggestion\n    * ``email`` - The Theme is compatible with the Email Builder. See :ref:`html/email.html.twig`.\n    * ``form`` - The Theme is compatible with customizing Forms. See :ref:`html/form.html.twig`.\n    * ``page`` - The Theme is compatible with the Page Builder. See :ref:`html/page.html.twig`.\n```",
+        "thread": 3436925307
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-06-18T15:15:16Z",
+        "body": "```suggestion\n    You must have a corresponding ``html/[feature].html.twig`` file for each feature supported. For example, if the Theme supports ``email``, then there must be a ``html/email.html.twig`` file. See :ref:`Twig files` for more information on each feature.\n```",
+        "thread": 3436926661
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-06-18T15:17:04Z",
+        "body": "```suggestion\n       **Form style-only Themes:** If a Theme declares the ``form`` feature and includes a Form style override file such as ``html/MauticFormBundle/Builder/_style.html.twig`` or ``html/MauticFormBundle/Builder/style.html.twig``, it doesn't require ``html/form.html.twig`` and ``html/message.html.twig``. This lets you create lightweight Themes that only customize Form styling without full template files. See :doc:`/themes/forms` for more on Form style overrides.\n```",
+        "thread": 3436938483
+      }
+    ],
     "rawCodeComments": [
       {
         "user": {
@@ -21840,7 +21906,7 @@
           "login": "codecov[bot]"
         },
         "created_at": "2026-06-13T11:37:04Z",
-        "body": "## [Codecov](https://app.codecov.io/gh/mautic/mautic/pull/16257?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic) Report\n:white_check_mark: All modified and coverable lines are covered by tests.\n:white_check_mark: Project coverage is 70.75%. Comparing base ([`342b545`](https://app.codecov.io/gh/mautic/mautic/commit/342b545a4df4e7d7e61e020c0f5ddf86355180b0?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)) to head ([`f63da1a`](https://app.codecov.io/gh/mautic/mautic/commit/f63da1ab6e991373b0cee7ad296fa558c52efa4d?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)).\n\n<details><summary>Additional details and impacted files</summary>\n\n\n\n[![Impacted file tree graph](https://app.codecov.io/gh/mautic/mautic/pull/16257/graphs/tree.svg?width=650&height=150&src=pr&token=JJAV4AZFpm&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)](https://app.codecov.io/gh/mautic/mautic/pull/16257?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)\n\n```diff\n@@            Coverage Diff            @@\n##                7.x   #16257   +/-   ##\n=========================================\n  Coverage     70.74%   70.75%           \n- Complexity    38207    38212    +5     \n=========================================\n  Files          2477     2477           \n  Lines        143957   143968   +11     \n=========================================\n+ Hits         101847   101858   +11     \n  Misses        42110    42110           \n```\n\n| [Files with missing lines](https://app.codecov.io/gh/mautic/mautic/pull/16257?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic) | Coverage Δ | |\n|---|---|---|\n| [app/bundles/CoreBundle/Helper/ThemeHelper.php](https://app.codecov.io/gh/mautic/mautic/pull/16257?src=pr&el=tree&filepath=app%2Fbundles%2FCoreBundle%2FHelper%2FThemeHelper.php&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic#diff-YXBwL2J1bmRsZXMvQ29yZUJ1bmRsZS9IZWxwZXIvVGhlbWVIZWxwZXIucGhw) | `78.54% <100.00%> (+0.84%)` | :arrow_up: |\n</details>\n<details><summary> :rocket: New features to boost your workflow: </summary>\n\n- :snowflake: [Test Analytics](https://docs.codecov.com/docs/test-analytics): Detect flaky tests, report on failures, and find test suite problems.\n- :package: [JS Bundle Analysis](https://docs.codecov.com/docs/javascript-bundle-analysis): Save yourself from yourself by tracking and limiting bundle sizes in JS merges.\n</details>"
+        "body": "## [Codecov](https://app.codecov.io/gh/mautic/mautic/pull/16257?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic) Report\n:white_check_mark: All modified and coverable lines are covered by tests.\n:white_check_mark: Project coverage is 70.75%. Comparing base ([`342b545`](https://app.codecov.io/gh/mautic/mautic/commit/342b545a4df4e7d7e61e020c0f5ddf86355180b0?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)) to head ([`f63da1a`](https://app.codecov.io/gh/mautic/mautic/commit/f63da1ab6e991373b0cee7ad296fa558c52efa4d?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)).\n:warning: Report is 5959 commits behind head on 7.x.\n\n<details><summary>Additional details and impacted files</summary>\n\n\n\n[![Impacted file tree graph](https://app.codecov.io/gh/mautic/mautic/pull/16257/graphs/tree.svg?width=650&height=150&src=pr&token=JJAV4AZFpm&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)](https://app.codecov.io/gh/mautic/mautic/pull/16257?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)\n\n```diff\n@@            Coverage Diff            @@\n##                7.x   #16257   +/-   ##\n=========================================\n  Coverage     70.74%   70.75%           \n- Complexity    38207    38212    +5     \n=========================================\n  Files          2477     2477           \n  Lines        143957   143968   +11     \n=========================================\n+ Hits         101847   101858   +11     \n  Misses        42110    42110           \n```\n\n| [Files with missing lines](https://app.codecov.io/gh/mautic/mautic/pull/16257?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic) | Coverage Δ | |\n|---|---|---|\n| [app/bundles/CoreBundle/Helper/ThemeHelper.php](https://app.codecov.io/gh/mautic/mautic/pull/16257?src=pr&el=tree&filepath=app%2Fbundles%2FCoreBundle%2FHelper%2FThemeHelper.php&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic#diff-YXBwL2J1bmRsZXMvQ29yZUJ1bmRsZS9IZWxwZXIvVGhlbWVIZWxwZXIucGhw) | `78.54% <100.00%> (+0.84%)` | :arrow_up: |\n</details>\n<details><summary> :rocket: New features to boost your workflow: </summary>\n\n- :snowflake: [Test Analytics](https://docs.codecov.com/docs/test-analytics): Detect flaky tests, report on failures, and find test suite problems.\n- :package: [JS Bundle Analysis](https://docs.codecov.com/docs/javascript-bundle-analysis): Save yourself from yourself by tracking and limiting bundle sizes in JS merges.\n</details>"
       },
       {
         "user": {
@@ -21978,73 +22044,7 @@
         "requested_team": null
       }
     ],
-    "readyForReviewAt": null,
-    "rawDocsReviewComments": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-06-13T09:09:58Z",
-        "body": "Added form style-only Theme documentation based on [PR #16257](https://github.com/mautic/mautic/pull/16257) which modifies `ThemeHelper.php` to allow importing themes with only a form style override file (`html/MauticFormBundle/Builder/_style.html.twig` or `style.html.twig`) without requiring `html/message.html.twig` or `html/form.html.twig`.\n\nSource: https://github.com/mautic/mautic/pull/16257",
-        "thread": 3407733726
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-06-18T13:57:05Z",
-        "body": "I think we can use note admonition here for the exception, rather than inside parantheses for more clarity. Also, capitalize 'form'.\n\n",
-        "thread": 3436347995
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-06-18T13:57:25Z",
-        "body": "We don't use parantheses. Use dash instead if necessary. Also, follow our style guide for the indentations and blank lines.\n\n```suggestion\n    .. note::\n       \n       **Form style-only Themes:** If a Theme declares the ``form`` feature and includes a Form style override file (``html/MauticFormBundle/Builder/_style.html.twig`` or ``html/MauticFormBundle/Builder/style.html.twig``), ``html/form.html.twig`` and ``html/message.html.twig`` aren't required. This lets you create lightweight Themes that only customize Form styling without full template files. See :ref:`themes/forms:Customizing Forms` for more on Form style overrides.\n```",
-        "thread": 3436350268
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-06-18T14:15:27Z",
-        "body": "Address the vale warning: [Google.Colons] ': A' should be in lowercase.",
-        "thread": 3436481283
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-06-18T14:38:35Z",
-        "body": "There are a few things here:\n\n- These whole things aren't rendered on the page. It's because the indentations are incorrect.\n- The links aren't rendered because they're incorrect. We can use `:ref:` to reference them to the sections in this page.\n- We might be able to use unordered list here for better read.\n- Use active instead of passive voice.\n\n\n```suggestion\n**features**\n    An array of strings that tells Mautic which features the Theme supports. Currently recognized values are:\n\n    * ``email`` - The Theme is compatible with the Email Builder. See :ref:`html/email.html.twig`.\n    * ``form`` - The Theme is compatible with the customizing Forms. See :ref:`html/form.html.twig`.\n    * ``page`` - The Theme is compatible with the Page Builder. See :ref:`html/page.html.twig`.\n\n    You must have a corresponding ``html/[feature].html.twig`` file for each feature supported. For example, if the Theme supports ``email``, then there should be a ``html/email.html.twig`` file. See :ref:`Twig files` for more information on each feature.\n\n    .. note::\n    \n       .. vale off\n\n       **Form style-only Themes:** If a Theme declares the ``form`` feature and includes a Form style override file such as``html/MauticFormBundle/Builder/_style.html.twig`` or ``html/MauticFormBundle/Builder/style.html.twig``, it doesn't require ``html/form.html.twig`` and ``html/message.html.twig``. This lets you create lightweight Themes that only customize Form styling without full template files. See :doc:`themes/forms` for more on Form style overrides.\n       \n       .. vale on\n```",
-        "thread": 3436646286
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-06-18T15:15:03Z",
-        "body": "The links aren't rendered. The format is incorrect.\n\n```suggestion\n    * ``email`` - The Theme is compatible with the Email Builder. See :ref:`html/email.html.twig`.\n    * ``form`` - The Theme is compatible with customizing Forms. See :ref:`html/form.html.twig`.\n    * ``page`` - The Theme is compatible with the Page Builder. See :ref:`html/page.html.twig`.\n```",
-        "thread": 3436925307
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-06-18T15:15:16Z",
-        "body": "```suggestion\n    You must have a corresponding ``html/[feature].html.twig`` file for each feature supported. For example, if the Theme supports ``email``, then there must be a ``html/email.html.twig`` file. See :ref:`Twig files` for more information on each feature.\n```",
-        "thread": 3436926661
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-06-18T15:17:04Z",
-        "body": "```suggestion\n       **Form style-only Themes:** If a Theme declares the ``form`` feature and includes a Form style override file such as ``html/MauticFormBundle/Builder/_style.html.twig`` or ``html/MauticFormBundle/Builder/style.html.twig``, it doesn't require ``html/form.html.twig`` and ``html/message.html.twig``. This lets you create lightweight Themes that only customize Form styling without full template files. See :doc:`/themes/forms` for more on Form style overrides.\n```",
-        "thread": 3436938483
-      }
-    ]
+    "readyForReviewAt": null
   },
   "mautic/developer-documentation-new#521": {
     "docsUpdatedAt": "2026-09-19T05:26:01Z",
@@ -47123,7 +47123,7 @@
   },
   "mautic/user-documentation#1253": {
     "docsUpdatedAt": "2026-12-05T12:27:44Z",
-    "codeUpdatedAt": "2026-12-05T12:40:42Z",
+    "codeUpdatedAt": "2026-12-05T21:27:45Z",
     "rawDocsReviews": [
       {
         "user": {
