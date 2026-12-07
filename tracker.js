@@ -958,7 +958,11 @@ function tryExtractAppPR(text, sourceRepo) {
 	let match = text.match(/mautic\s+PR\s*#(\d+)/i)
 	if (match) return { repo: "mautic/mautic", number: match[1] }
 
-	match = text.match(/\[PR\s*#(\d+)\]/i)
+	// Only a bare "[PR #123]" counts. When a link target follows, the URL says
+	// which repo it is: a code repo link was already picked up above, and a
+	// docs repo link (developer-documentation PR 574 cites a review comment on
+	// docs PR 565) must not turn into a mautic/mautic number.
+	match = text.match(/\[PR\s*#(\d+)\](?!\()/i)
 	if (match) return { repo: "mautic/mautic", number: match[1] }
 
 	return null
