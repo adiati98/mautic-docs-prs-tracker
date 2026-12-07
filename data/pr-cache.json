@@ -3829,7 +3829,7 @@
   },
   "mautic/developer-documentation-new#955": {
     "docsUpdatedAt": "2026-11-24T15:37:37Z",
-    "codeUpdatedAt": "2026-12-07T14:07:12Z",
+    "codeUpdatedAt": "2026-12-07T14:13:19Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -3848,7 +3848,7 @@
           "login": "promptless-for-oss"
         },
         "created_at": "2026-11-19T18:41:28Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:07abd25b-0ca1-4c34-9c10-ca85bd0b410f -->\n\n- [DESIGN.md:239–241 · 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/DESIGN.md#L239-L241>) — Use the segmented control for two to four short options; use a toggle for yes or no and a select for more.\n- [AssetType.php · 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/app/bundles/AssetBundle/Form/Type/AssetType.php>) — Assets Storage Location and Campaign Fetch Interactions From settings use SegmentedControlType.\n- [mautic\\_form\\_layout.html.twig:63–85 · 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/app/bundles/CoreBundle/Resources/views/FormTheme/mautic_form_layout.html.twig#L63-L85>) — The form widget passes field attr options except class and tooltip, and the label, to the segmented control template.\n- [segmented-control.html.twig:1–12 · 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/app/bundles/CoreBundle/Resources/views/Components/segmented-control.html.twig#L1-L12>) — The template renders radio buttons with role radiogroup, defaults value to the first option, and translates labels.\n- [\\_segmented-control.scss:6 · 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/app/bundles/CoreBundle/Assets/css/app/scss/components/_segmented-control.scss#L6>) — The indicator slides in 0.35 seconds by default.\n- [3.components.js:29–59 · 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/app/bundles/CoreBundle/Assets/js/3.components.js#L29-L59>) — Mautic.initSegmentedControl positions the indicator and enables dragging, and onPageLoad calls it for loaded content.\n- [3.components.js:125–131 · 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/app/bundles/CoreBundle/Assets/js/3.components.js#L125-L131>) — Dragging to an option selects it and dispatches a bubbling change event.\n- [SegmentedControlType.php:27–43 · bd16932](<https://github.com/mautic/mautic/blob/bd16932136b60b89020ba54fbf4cfad8d0f7ab2e/app/bundles/CoreBundle/Form/Type/SegmentedControlType.php#L27-L43>) — SegmentedControlType adds only the draggable option, which defaults to true.\n- [mautic\\_form\\_layout.html.twig:68–79 · bd16932](<https://github.com/mautic/mautic/blob/bd16932136b60b89020ba54fbf4cfad8d0f7ab2e/app/bundles/CoreBundle/Resources/views/FormTheme/mautic_form_layout.html.twig#L68-L79>) — The form layout drops the field's class and tooltip attributes and passes only draggable, not size or icons.\n- [mautic\\_form\\_layout.html.twig:79–80 · 84f7703](<https://github.com/mautic/mautic/blob/84f7703cb8f3f5923544ea295901f576e65c9d0b/app/bundles/CoreBundle/Resources/views/FormTheme/mautic_form_layout.html.twig#L79-L80>) — The layout adds the field's class to the control's wrapper div, not to the radio buttons.\n- [mautic\\_form\\_layout.html.twig:64–80 · 84f7703](<https://github.com/mautic/mautic/blob/84f7703cb8f3f5923544ea295901f576e65c9d0b/app/bundles/CoreBundle/Resources/views/FormTheme/mautic_form_layout.html.twig#L64-L80>) — A readonly field keeps its radio buttons enabled, removes them from the Tab order, and adds a locked class.\n- [\\_segmented-control.scss:101–103 · 84f7703](<https://github.com/mautic/mautic/blob/84f7703cb8f3f5923544ea295901f576e65c9d0b/app/bundles/CoreBundle/Assets/css/app/scss/components/_segmented-control.scss#L101-L103>) — The locked class turns off pointer events, so clicking and dragging can't change a readonly control.\n- [BootstrapMarkupTest.php:141–166 · 84f7703](<https://github.com/mautic/mautic/blob/84f7703cb8f3f5923544ea295901f576e65c9d0b/app/bundles/CoreBundle/Tests/Unit/Twig/BootstrapMarkupTest.php#L141-L166>) — Readonly renders enabled inputs with tabindex -1; a disabled attribute disables every radio button.\n\n<!-- promptless-comment:v1:07abd25b-0ca1-4c34-9c10-ca85bd0b410f -->",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:07abd25b-0ca1-4c34-9c10-ca85bd0b410f -->\n\n- [DESIGN.md:239–241 · 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/DESIGN.md#L239-L241>) — Use the segmented control for two to four short options; use a toggle for yes or no and a select for more.\n- [AssetType.php · 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/app/bundles/AssetBundle/Form/Type/AssetType.php>) — Assets Storage Location and Campaign Fetch Interactions From settings use SegmentedControlType.\n- [mautic\\_form\\_layout.html.twig:63–85 �� 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/app/bundles/CoreBundle/Resources/views/FormTheme/mautic_form_layout.html.twig#L63-L85>) — The form widget passes field attr options except class and tooltip, and the label, to the segmented control template.\n- [segmented-control.html.twig:1–12 · 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/app/bundles/CoreBundle/Resources/views/Components/segmented-control.html.twig#L1-L12>) — The template renders radio buttons with role radiogroup, defaults value to the first option, and translates labels.\n- [\\_segmented-control.scss:6 · 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/app/bundles/CoreBundle/Assets/css/app/scss/components/_segmented-control.scss#L6>) — The indicator slides in 0.35 seconds by default.\n- [3.components.js:29–59 · 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/app/bundles/CoreBundle/Assets/js/3.components.js#L29-L59>) — Mautic.initSegmentedControl positions the indicator and enables dragging, and onPageLoad calls it for loaded content.\n- [3.components.js:125–131 · 38aea00](<https://github.com/mautic/mautic/blob/38aea006efb173862419b59127cbfff350b9b1af/app/bundles/CoreBundle/Assets/js/3.components.js#L125-L131>) — Dragging to an option selects it and dispatches a bubbling change event.\n- [SegmentedControlType.php:27–43 · bd16932](<https://github.com/mautic/mautic/blob/bd16932136b60b89020ba54fbf4cfad8d0f7ab2e/app/bundles/CoreBundle/Form/Type/SegmentedControlType.php#L27-L43>) — SegmentedControlType adds only the draggable option, which defaults to true.\n- [mautic\\_form\\_layout.html.twig:68–79 · bd16932](<https://github.com/mautic/mautic/blob/bd16932136b60b89020ba54fbf4cfad8d0f7ab2e/app/bundles/CoreBundle/Resources/views/FormTheme/mautic_form_layout.html.twig#L68-L79>) — The form layout drops the field's class and tooltip attributes and passes only draggable, not size or icons.\n- [mautic\\_form\\_layout.html.twig:79–80 · 84f7703](<https://github.com/mautic/mautic/blob/84f7703cb8f3f5923544ea295901f576e65c9d0b/app/bundles/CoreBundle/Resources/views/FormTheme/mautic_form_layout.html.twig#L79-L80>) — The layout adds the field's class to the control's wrapper div, not to the radio buttons.\n- [mautic\\_form\\_layout.html.twig:64–80 · 84f7703](<https://github.com/mautic/mautic/blob/84f7703cb8f3f5923544ea295901f576e65c9d0b/app/bundles/CoreBundle/Resources/views/FormTheme/mautic_form_layout.html.twig#L64-L80>) — A readonly field keeps its radio buttons enabled, removes them from the Tab order, and adds a locked class.\n- [\\_segmented-control.scss:101–103 · 84f7703](<https://github.com/mautic/mautic/blob/84f7703cb8f3f5923544ea295901f576e65c9d0b/app/bundles/CoreBundle/Assets/css/app/scss/components/_segmented-control.scss#L101-L103>) — The locked class turns off pointer events, so clicking and dragging can't change a readonly control.\n- [BootstrapMarkupTest.php:141–166 · 84f7703](<https://github.com/mautic/mautic/blob/84f7703cb8f3f5923544ea295901f576e65c9d0b/app/bundles/CoreBundle/Tests/Unit/Twig/BootstrapMarkupTest.php#L141-L166>) — Readonly renders enabled inputs with tabindex -1; a disabled attribute disables every radio button.\n\n<!-- promptless-comment:v1:07abd25b-0ca1-4c34-9c10-ca85bd0b410f -->",
         "thread": 4633393878
       }
     ],
@@ -3858,7 +3858,7 @@
           "login": "coderabbitai[bot]"
         },
         "created_at": "2026-11-19T18:34:15Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18293?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\n> - Latest commit, not reviewed: 6113cb5ae0dd4cf30d025c4ed9c3232f64ee1f69\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe change adds a segmented-control form type, template, styles, and client-side behavior. It replaces choice or button-group controls in several forms with the new type. It also updates radio-condition handling, lead-field selection, and functional test coverage. Design guidance describes when to use segmented controls and toggles.\n\n**Suggested labels:** `enhancement`, `user-interface`, `assets`, `campaigns`, `email`, `forms`, `webhooks`, `custom-fields`, `automated-tests`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-low-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Low</strong> · previous review <code>b7d63</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🔵 Low** · up to `b7d63`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\",\"coveredCommitId\":\"b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\",\"kind\":\"reviewed\"} -->\n\nThe segmented controls work for the common flows. A few edge cases remain. Per-choice attributes such as disabled are not honored. An unset email frequency time or webhook order can be saved as the first option. These are bounded and can be addressed in follow-up work.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n|  Check name |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :--------- | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Pr Template | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). The title is not a merge-up, so the check applies. 1. Template table: all five rows are present. \"Bug fix?\" ❌, \"New … |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). The title is not a merge-up, so the check applies. 1. Template table: all five rows are present. \"Bug fix?\" ❌, \"New feature/enhancement?\" ✔️, \"Deprecations?\" ❌, \"BC breaks?\" ❌, \"Automated tests included?\" ✔️. 2. Answers: each row has exactly one emoji. None is left as the placeholder \"✔️❌\" or empty. 3. \"## Description\" heading is followed by text that explains the change. It covers segmented controls for asset storage, custom fields, and campaign, email, form, and webhook settings, and how users select options. 4. \"### 📋 Steps to test this PR:\" heading is followed by step 1 (Codespaces, the template's first step) and steps 2–4. These cover Campaign Settings, drag selection, arrow keys, and save and reopen. Step 2 is not empty. All four points are met.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18293)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18293?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\n> - Latest commit, not reviewed: a7d51ad7ccea358227773127f1d0cdd4d22bcfdf\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe change adds a segmented-control form type, template, styles, and client-side behavior. It replaces choice or button-group controls in several forms with the new type. It also updates radio-condition handling, lead-field selection, and functional test coverage. Design guidance describes when to use segmented controls and toggles.\n\n**Suggested labels:** `enhancement`, `user-interface`, `assets`, `campaigns`, `email`, `forms`, `webhooks`, `custom-fields`, `automated-tests`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-low-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Low</strong> · previous review <code>b7d63</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🔵 Low** · up to `b7d63`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\",\"coveredCommitId\":\"b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\",\"kind\":\"reviewed\"} -->\n\nThe segmented controls work for the common flows. A few edge cases remain. Per-choice attributes such as disabled are not honored. An unset email frequency time or webhook order can be saved as the first option. These are bounded and can be addressed in follow-up work.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n|  Check name |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :--------- | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Pr Template | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). The title is not a merge-up, so the check applies. 1. Template table: all five rows are present. \"Bug fix?\" ❌, \"New … |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). The title is not a merge-up, so the check applies. 1. Template table: all five rows are present. \"Bug fix?\" ❌, \"New feature/enhancement?\" ✔️, \"Deprecations?\" ❌, \"BC breaks?\" ❌, \"Automated tests included?\" ✔️. 2. Answers: each row has exactly one emoji. None is left as the placeholder \"✔️❌\" or empty. 3. \"## Description\" heading is followed by text that explains the change. It covers segmented controls for asset storage, custom fields, and campaign, email, form, and webhook settings, and how users select options. 4. \"### 📋 Steps to test this PR:\" heading is followed by step 1 (Codespaces, the template's first step) and steps 2–4. These cover Campaign Settings, drag selection, arrow keys, and save and reopen. Step 2 is not empty. All four points are met.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18293)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
       },
       {
         "user": {
@@ -4119,7 +4119,7 @@
   },
   "mautic/developer-documentation-new#954": {
     "docsUpdatedAt": "2026-11-24T15:37:35Z",
-    "codeUpdatedAt": "2026-12-07T14:07:12Z",
+    "codeUpdatedAt": "2026-12-07T14:13:19Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -4148,7 +4148,7 @@
           "login": "coderabbitai[bot]"
         },
         "created_at": "2026-11-19T18:34:15Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18293?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\n> - Latest commit, not reviewed: 6113cb5ae0dd4cf30d025c4ed9c3232f64ee1f69\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe change adds a segmented-control form type, template, styles, and client-side behavior. It replaces choice or button-group controls in several forms with the new type. It also updates radio-condition handling, lead-field selection, and functional test coverage. Design guidance describes when to use segmented controls and toggles.\n\n**Suggested labels:** `enhancement`, `user-interface`, `assets`, `campaigns`, `email`, `forms`, `webhooks`, `custom-fields`, `automated-tests`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-low-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Low</strong> · previous review <code>b7d63</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🔵 Low** · up to `b7d63`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\",\"coveredCommitId\":\"b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\",\"kind\":\"reviewed\"} -->\n\nThe segmented controls work for the common flows. A few edge cases remain. Per-choice attributes such as disabled are not honored. An unset email frequency time or webhook order can be saved as the first option. These are bounded and can be addressed in follow-up work.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n|  Check name |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :--------- | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Pr Template | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). The title is not a merge-up, so the check applies. 1. Template table: all five rows are present. \"Bug fix?\" ❌, \"New … |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). The title is not a merge-up, so the check applies. 1. Template table: all five rows are present. \"Bug fix?\" ❌, \"New feature/enhancement?\" ✔️, \"Deprecations?\" ❌, \"BC breaks?\" ❌, \"Automated tests included?\" ✔️. 2. Answers: each row has exactly one emoji. None is left as the placeholder \"✔️❌\" or empty. 3. \"## Description\" heading is followed by text that explains the change. It covers segmented controls for asset storage, custom fields, and campaign, email, form, and webhook settings, and how users select options. 4. \"### 📋 Steps to test this PR:\" heading is followed by step 1 (Codespaces, the template's first step) and steps 2–4. These cover Campaign Settings, drag selection, arrow keys, and save and reopen. Step 2 is not empty. All four points are met.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18293)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18293?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\n> - Latest commit, not reviewed: a7d51ad7ccea358227773127f1d0cdd4d22bcfdf\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe change adds a segmented-control form type, template, styles, and client-side behavior. It replaces choice or button-group controls in several forms with the new type. It also updates radio-condition handling, lead-field selection, and functional test coverage. Design guidance describes when to use segmented controls and toggles.\n\n**Suggested labels:** `enhancement`, `user-interface`, `assets`, `campaigns`, `email`, `forms`, `webhooks`, `custom-fields`, `automated-tests`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-low-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Low</strong> · previous review <code>b7d63</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🔵 Low** · up to `b7d63`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\",\"coveredCommitId\":\"b7d63ddf65ffdc190cab3524cc3b9956d6fb6361\",\"kind\":\"reviewed\"} -->\n\nThe segmented controls work for the common flows. A few edge cases remain. Per-choice attributes such as disabled are not honored. An unset email frequency time or webhook order can be saved as the first option. These are bounded and can be addressed in follow-up work.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n|  Check name |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :--------- | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Pr Template | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). The title is not a merge-up, so the check applies. 1. Template table: all five rows are present. \"Bug fix?\" ❌, \"New … |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). The title is not a merge-up, so the check applies. 1. Template table: all five rows are present. \"Bug fix?\" ❌, \"New feature/enhancement?\" ✔️, \"Deprecations?\" ❌, \"BC breaks?\" ❌, \"Automated tests included?\" ✔️. 2. Answers: each row has exactly one emoji. None is left as the placeholder \"✔️❌\" or empty. 3. \"## Description\" heading is followed by text that explains the change. It covers segmented controls for asset storage, custom fields, and campaign, email, form, and webhook settings, and how users select options. 4. \"### 📋 Steps to test this PR:\" heading is followed by step 1 (Codespaces, the template's first step) and steps 2–4. These cover Campaign Settings, drag selection, arrow keys, and save and reopen. Step 2 is not empty. All four points are met.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18293)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
       },
       {
         "user": {
@@ -5840,7 +5840,7 @@
   },
   "mautic/developer-documentation-new#930": {
     "docsUpdatedAt": "2026-11-12T14:49:28Z",
-    "codeUpdatedAt": "2026-12-07T14:07:12Z",
+    "codeUpdatedAt": "2026-12-07T14:13:19Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -5886,7 +5886,7 @@
           "login": "coderabbitai[bot]"
         },
         "created_at": "2026-11-12T14:43:16Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18185?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: 0de2aebffa4293a9a6695b1982553892321d0786\n> - Latest commit, not reviewed: be9a8eb337603dcd6a74363f332b036508f5b478\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe change adds a shared tabs component with styling and JavaScript support, then migrates platform and plugin views to use it. Existing tab content and conditional visibility are generally retained. Lead tab interactions and count updates are adjusted to work with the migrated markup.\r\n\r\n**Changes: Shared tabs component**\r\n\r\n|Layer / File(s)|Summary|\r\n|:---|:---|\r\n|**Component rendering, styles, and tab behavior** <br> `app/bundles/CoreBundle/Resources/views/Components/tabs.html.twig`, `app/bundles/CoreBundle/Assets/css/app/scss/components/_navs.scss`, `app/bundles/CoreBundle/Assets/js/12.tabs.js`, `app/bundles/CoreBundle/Assets/js/1a.content.js`|Adds a shared component for line, contained, icon-only, and vertical tabs, with styling and optional labels, icons, tags, states, and attributes. Tab restoration and map click handling now support `data-bs-target` as well as `href`.|\r\n\r\n**Detail-view tab adoption**\r\n\r\n|Layer / File(s)|Summary|\r\n|:---|:---|\r\n|**Platform and plugin detail tabs** <br> `app/bundles/CampaignBundle/Resources/views/Campaign/details.html.twig`, `app/bundles/ChannelBundle/Resources/views/Message/details.html.twig`, `app/bundles/DynamicContentBundle/Resources/views/DynamicContent/details.html.twig`, `app/bundles/EmailBundle/Resources/views/Email/details.html.twig`, `app/bundles/MarketplaceBundle/Resources/views/Package/detail.html.twig`, `app/bundles/NotificationBundle/Resources/views/{MobileNotification,Notification}/details.html.twig`, `app/bundles/PageBundle/Resources/views/Page/details.html.twig`, `app/bundles/SmsBundle/Resources/views/Sms/details.html.twig`, `plugins/MauticFocusBundle/Resources/views/Focus/details.html.twig`, `plugins/MauticSocialBundle/Resources/views/Integration/*/Profile/view.html.twig`, `plugins/MauticSocialBundle/Resources/views/Monitoring/details.html.twig`, `app/bundles/{NotificationBundle,SmsBundle}/Tests/Functional/*`|Replaces manually rendered tab markup with shared tab definitions. Existing content and visibility conditions remain in place. Campaign and email date controls sit in their statistics menus. Translation functional tests now check for a button targeting `#translation-container`.|\r\n\r\n**Form and configuration tab adoption**\r\n\r\n|Layer / File(s)|Summary|\r\n|:---|:---|\r\n|**Form, builder, and configuration tabs** <br> `app/bundles/DynamicContentBundle/Resources/views/DynamicContent/form.html.twig`, `app/bundles/FormBundle/Resources/views/{Builder/field.html.twig,Builder/index.html.twig,Form/details.html.twig}`, `app/bundles/LeadBundle/Resources/views/List/form.html.twig`, `app/bundles/PageBundle/Resources/views/FormTheme/Config/_config_trackingconfig_widget.html.twig`, `app/bundles/PageBundle/Resources/views/Page/form.html.twig`, `app/bundles/PointBundle/Resources/views/Trigger/form.html.twig`, `app/bundles/ReportBundle/Resources/views/Report/form.html.twig`, `plugins/MauticTagManagerBundle/Resources/views/Tag/form.html.twig`|Moves existing form fields into tab definitions rendered by the shared component. Conditional tabs and error states are represented in the definitions. The form preview URL also has trailing whitespace removed.|\r\n\r\n**Lead and list tabs**\r\n\r\n|Layer / File(s)|Summary|\r\n|:---|:---|\r\n|**Lead views and tab interactions** <br> `app/bundles/LeadBundle/Assets/js/lead.js`, `app/bundles/LeadBundle/Resources/views/Company/company.html.twig`, `app/bundles/LeadBundle/Resources/views/Lead/{frequency.html.twig,lead.html.twig}`, `app/bundles/LeadBundle/Resources/views/List/details.html.twig`|Migrates lead and list tabs to the shared component. JavaScript tab selection supports Bootstrap target attributes, and count updates target count spans. Company tabs omit empty field groups. The places pane’s prior no-information message is removed; tag rendering retains its eight-tag threshold.|\n\n<!-- change_assessment_start -->\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n**Estimated code review effort:** 3 (Moderate) | ~25 minutes\n\n<!-- change_assessment_commit:\"0de2aebffa4293a9a6695b1982553892321d0786\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Refactor\n<!-- change_assessment_end -->\n\n### Possibly related issues\r\n\r\n- mautic/mautic#18184: This issue describes custom contact-page tabs that remain outside the shared component; the PR summary identifies it as a longer-term fix rather than addressing it here.\r\n- mautic/mautic#17939: This issue requests the shared tabs component on the Privacy centre configuration screen, which is not among the changed paths.\r\n\r\n**Suggested labels:** `user-interface`, `enhancement`, `bc-break`\r\n\r\n**Suggested reviewers:** `mabumusa1`, `hluchas`, `shinde-rahul`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-low-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Low</strong> · previous review <code>0de2a</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🔵 Low** · up to `0de2a`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"0de2aebffa4293a9a6695b1982553892321d0786\",\"coveredCommitId\":\"0de2aebffa4293a9a6695b1982553892321d0786\",\"kind\":\"reviewed\"} -->\n\nTab markup is standardized across the platform. Contained tabs may show the wrong tile background until the wrapper class is fixed. Plugin-supplied tabs on the Contact page still do not switch with the core tabs, a limitation the author documents and tracks for 8.x.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\r\n\r\n<details>\r\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\r\n<dl>\r\n<dd>\r\n<br>\r\n\r\n|         Check name         |                                             Status                                             | Explanation                                                                                                                                                                                               |\r\n| :------------------------ | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\r\n|      Description Check     | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped - CodeRabbit’s high-level summary is enabled.                                                                                                                                               |\r\n|         Title check        | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The title \"Use the tabs component across the platform\" matches the main change. The PR replaces hand-written tab markup in many Twig templates and JS files with the shared Components/tabs.html.twig co… |\r\n|     Linked Issues check    | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\r\n| Out of Scope Changes check | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\r\n\r\n<details>\r\n<summary><strong>Full details: Title check</strong></summary>\r\n<dl>\r\n<dd>\r\n<br>\r\n\r\n**Explanation**\r\n\r\nThe title \"Use the tabs component across the platform\" matches the main change. The PR replaces hand-written tab markup in many Twig templates and JS files with the shared Components/tabs.html.twig component, and deprecates Helper/nav_tabs and removes Helper/tabs. The title is concise and specific. The PR objectives note that some screens keep their own tabs for now, but the title still describes the primary intent.\r\n\r\n</dd>\r\n</dl>\r\n</details>\r\n\r\n</dd>\r\n</dl>\r\n</details>\r\n\r\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18185)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18185?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: 0de2aebffa4293a9a6695b1982553892321d0786\n> - Latest commit, not reviewed: 5f9b7e5baad4b2659a6bb7240f23bc79cb76e211\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe change adds a shared tabs component with styling and JavaScript support, then migrates platform and plugin views to use it. Existing tab content and conditional visibility are generally retained. Lead tab interactions and count updates are adjusted to work with the migrated markup.\r\n\r\n**Changes: Shared tabs component**\r\n\r\n|Layer / File(s)|Summary|\r\n|:---|:---|\r\n|**Component rendering, styles, and tab behavior** <br> `app/bundles/CoreBundle/Resources/views/Components/tabs.html.twig`, `app/bundles/CoreBundle/Assets/css/app/scss/components/_navs.scss`, `app/bundles/CoreBundle/Assets/js/12.tabs.js`, `app/bundles/CoreBundle/Assets/js/1a.content.js`|Adds a shared component for line, contained, icon-only, and vertical tabs, with styling and optional labels, icons, tags, states, and attributes. Tab restoration and map click handling now support `data-bs-target` as well as `href`.|\r\n\r\n**Detail-view tab adoption**\r\n\r\n|Layer / File(s)|Summary|\r\n|:---|:---|\r\n|**Platform and plugin detail tabs** <br> `app/bundles/CampaignBundle/Resources/views/Campaign/details.html.twig`, `app/bundles/ChannelBundle/Resources/views/Message/details.html.twig`, `app/bundles/DynamicContentBundle/Resources/views/DynamicContent/details.html.twig`, `app/bundles/EmailBundle/Resources/views/Email/details.html.twig`, `app/bundles/MarketplaceBundle/Resources/views/Package/detail.html.twig`, `app/bundles/NotificationBundle/Resources/views/{MobileNotification,Notification}/details.html.twig`, `app/bundles/PageBundle/Resources/views/Page/details.html.twig`, `app/bundles/SmsBundle/Resources/views/Sms/details.html.twig`, `plugins/MauticFocusBundle/Resources/views/Focus/details.html.twig`, `plugins/MauticSocialBundle/Resources/views/Integration/*/Profile/view.html.twig`, `plugins/MauticSocialBundle/Resources/views/Monitoring/details.html.twig`, `app/bundles/{NotificationBundle,SmsBundle}/Tests/Functional/*`|Replaces manually rendered tab markup with shared tab definitions. Existing content and visibility conditions remain in place. Campaign and email date controls sit in their statistics menus. Translation functional tests now check for a button targeting `#translation-container`.|\r\n\r\n**Form and configuration tab adoption**\r\n\r\n|Layer / File(s)|Summary|\r\n|:---|:---|\r\n|**Form, builder, and configuration tabs** <br> `app/bundles/DynamicContentBundle/Resources/views/DynamicContent/form.html.twig`, `app/bundles/FormBundle/Resources/views/{Builder/field.html.twig,Builder/index.html.twig,Form/details.html.twig}`, `app/bundles/LeadBundle/Resources/views/List/form.html.twig`, `app/bundles/PageBundle/Resources/views/FormTheme/Config/_config_trackingconfig_widget.html.twig`, `app/bundles/PageBundle/Resources/views/Page/form.html.twig`, `app/bundles/PointBundle/Resources/views/Trigger/form.html.twig`, `app/bundles/ReportBundle/Resources/views/Report/form.html.twig`, `plugins/MauticTagManagerBundle/Resources/views/Tag/form.html.twig`|Moves existing form fields into tab definitions rendered by the shared component. Conditional tabs and error states are represented in the definitions. The form preview URL also has trailing whitespace removed.|\r\n\r\n**Lead and list tabs**\r\n\r\n|Layer / File(s)|Summary|\r\n|:---|:---|\r\n|**Lead views and tab interactions** <br> `app/bundles/LeadBundle/Assets/js/lead.js`, `app/bundles/LeadBundle/Resources/views/Company/company.html.twig`, `app/bundles/LeadBundle/Resources/views/Lead/{frequency.html.twig,lead.html.twig}`, `app/bundles/LeadBundle/Resources/views/List/details.html.twig`|Migrates lead and list tabs to the shared component. JavaScript tab selection supports Bootstrap target attributes, and count updates target count spans. Company tabs omit empty field groups. The places pane’s prior no-information message is removed; tag rendering retains its eight-tag threshold.|\n\n<!-- change_assessment_start -->\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n**Estimated code review effort:** 3 (Moderate) | ~25 minutes\n\n<!-- change_assessment_commit:\"0de2aebffa4293a9a6695b1982553892321d0786\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Refactor\n<!-- change_assessment_end -->\n\n### Possibly related issues\r\n\r\n- mautic/mautic#18184: This issue describes custom contact-page tabs that remain outside the shared component; the PR summary identifies it as a longer-term fix rather than addressing it here.\r\n- mautic/mautic#17939: This issue requests the shared tabs component on the Privacy centre configuration screen, which is not among the changed paths.\r\n\r\n**Suggested labels:** `user-interface`, `enhancement`, `bc-break`\r\n\r\n**Suggested reviewers:** `mabumusa1`, `hluchas`, `shinde-rahul`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-low-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Low</strong> · previous review <code>0de2a</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🔵 Low** · up to `0de2a`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"0de2aebffa4293a9a6695b1982553892321d0786\",\"coveredCommitId\":\"0de2aebffa4293a9a6695b1982553892321d0786\",\"kind\":\"reviewed\"} -->\n\nTab markup is standardized across the platform. Contained tabs may show the wrong tile background until the wrapper class is fixed. Plugin-supplied tabs on the Contact page still do not switch with the core tabs, a limitation the author documents and tracks for 8.x.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\r\n\r\n<details>\r\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\r\n<dl>\r\n<dd>\r\n<br>\r\n\r\n|         Check name         |                                             Status                                             | Explanation                                                                                                                                                                                               |\r\n| :------------------------ | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\r\n|      Description Check     | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped - CodeRabbit’s high-level summary is enabled.                                                                                                                                               |\r\n|         Title check        | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The title \"Use the tabs component across the platform\" matches the main change. The PR replaces hand-written tab markup in many Twig templates and JS files with the shared Components/tabs.html.twig co… |\r\n|     Linked Issues check    | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\r\n| Out of Scope Changes check | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\r\n\r\n<details>\r\n<summary><strong>Full details: Title check</strong></summary>\r\n<dl>\r\n<dd>\r\n<br>\r\n\r\n**Explanation**\r\n\r\nThe title \"Use the tabs component across the platform\" matches the main change. The PR replaces hand-written tab markup in many Twig templates and JS files with the shared Components/tabs.html.twig component, and deprecates Helper/nav_tabs and removes Helper/tabs. The title is concise and specific. The PR objectives note that some screens keep their own tabs for now, but the title still describes the primary intent.\r\n\r\n</dd>\r\n</dl>\r\n</details>\r\n\r\n</dd>\r\n</dl>\r\n</details>\r\n\r\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18185)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
       },
       {
         "user": {
@@ -49618,7 +49618,7 @@
   },
   "mautic/user-documentation#1278": {
     "docsUpdatedAt": "2026-12-07T13:45:17Z",
-    "codeUpdatedAt": "2026-12-07T14:05:02Z",
+    "codeUpdatedAt": "2026-12-07T14:29:00Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -49655,7 +49655,7 @@
           "login": "coderabbitai[bot]"
         },
         "created_at": "2026-12-03T14:51:21Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18480?cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review in progress by coderabbit.ai -->\n\n> [!NOTE]\n> <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-dark.gif\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"><img width=\"491\" alt=\"CodeRabbit ASCII loading animation\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"></picture>\n> \n> Currently processing new changes in this PR. This may take a few minutes, please wait...\n\n<!-- end of auto-generated comment: review in progress by coderabbit.ai -->\n\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nCard components now support conditional content, image fitting, and responsive layout. The integration page now displays enabled and other groups, filters cards in the DOM, and updates groups after integration status changes.\n\n**Suggested labels:** `translations`, `sms`, `builder-grapesjs`, `focus-items`, `email-integrations`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"a1fd8ffc81b705e34f64001316bef841a14d1899\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-low-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Low</strong> · previous review <code>a1fd8</code> · assessed changes only</summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🔵 Low** · up to `a1fd8`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"a1fd8ffc81b705e34f64001316bef841a14d1899\",\"coveredCommitId\":\"a1fd8ffc81b705e34f64001316bef841a14d1899\",\"kind\":\"reviewed\",\"pathFiltersExcludedFiles\":true} -->\n\nPath filters excluded changed files. This rating applies only to the assessed changes.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n|  Check name |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :--------- | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Pr Template | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). Checks against the four points: 1. Template table present. It has the rows \"Bug fix?\", \"New feature/enhancement?\", \"… |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). Checks against the four points: 1. Template table present. It has the rows \"Bug fix?\", \"New feature/enhancement?\", \"Deprecations?\", \"BC breaks?\" and \"Automated tests included?\". 2. Each of the five rows has one answer: Bug fix ❌, New feature/enhancement ✔️, Deprecations ❌, BC breaks ❌, Automated tests included ✔️. No row keeps the \"✔️❌\" placeholder or is empty. 3. The \"## Description\" heading is followed by text that explains the change: the Plugins page lists enabled integrations first and moves cards on save without reload. 4. The \"Steps to test this PR\" heading is followed by four steps. Step 1 is the Codespaces step from the template. Step 2 (open Settings → Plugins) is filled in and goes beyond it. The title is not a merge-up PR, so the exemption does not apply. The check passes.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18480)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18480?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- recent_review_start -->\n\nNo actionable comments were generated in the recent review.\n\n\n\n\n\n<!-- recent_review_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nCard components now support conditional content, image fitting, and responsive layout. The integration page now displays enabled and other groups, filters cards in the DOM, and updates groups after integration status changes.\n\n**Suggested labels:** `translations`, `sms`, `builder-grapesjs`, `focus-items`, `email-integrations`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"cb758ec5da50f0b18c1f92bb7c1ab2429197931d\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p3\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · up to <code>cb758</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `cb758`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"cb758ec5da50f0b18c1f92bb7c1ab2429197931d\",\"coveredCommitId\":\"cb758ec5da50f0b18c1f92bb7c1ab2429197931d\",\"kind\":\"reviewed\"} -->\n\nThis change groups enabled integrations above other plugins and moves a card between groups after saving. No remaining merge-blocking issue was found.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n|  Check name |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :--------- | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Pr Template | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The PR description follows the repository template (.github/PULL_REQUEST_TEMPLATE.md) and meets all four checked points. 1. Template table: all five required rows are present: \"Bug fix?\", \"New feature… |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR description follows the repository template (.github/PULL_REQUEST_TEMPLATE.md) and meets all four checked points. 1. Template table: all five required rows are present: \"Bug fix?\", \"New feature/enhancement?\", \"Deprecations?\", \"BC breaks?\" and \"Automated tests included?\". 2. Answers: each row has exactly one answer. Bug fix ❌, New feature/enhancement ✔️, Deprecations ❌, BC breaks ❌, Automated tests included ✔️. None is left as the placeholder \"✔️❌\" or empty. 3. Description: a \"## Description\" heading is followed by text that explains the change (enabled integrations listed first, alphabetical order, cards moved on save without reload). 4. Steps: the \"Steps to test this PR\" heading is followed by four steps. Step 1 is the template's Codespaces step. Steps 2–4 are filled in and test the grouping and the move on save. The merge-up exemption does not apply. The title \"Group enabled integrations on the Plugins page\" is not a merge of one release branch into another.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18480)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
       },
       {
         "user": {
@@ -49674,6 +49674,33 @@
         "submitted_at": "2026-12-07T13:48:34Z",
         "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n## Actionable comments\n\n<details>\n<summary><sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor.svg\" /><img width=\"72\" height=\"16\" alt=\"Minor\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor.svg\" /></picture></sub> 1</summary>\n<br>\n\n<dl><dd>\n<ol>\n<li><!-- actionable-inline:82ad893b38a9fdce5fd9a7d595d357c7b140da57e7c2547062e668a2fe89d1d1 --><a href=\"https://github.com/mautic/mautic/blob/a1fd8ffc81b705e34f64001316bef841a14d1899/app/bundles/PluginBundle/Assets/js/plugin.js#L98-L100\">Apply saves leave the card in its old group.</a></li>\n</ol>\n</dd></dl>\n</details>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=2c55d25c-116d-468c-aa81-d453f4327458 attempt=fc0d028c-f531-4809-9cbd-9ca5c740b1a1 batch=1/1 -->",
         "commit_id": "a1fd8ffc81b705e34f64001316bef841a14d1899"
+      },
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-07T14:12:23Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n## Actionable comments\n\n<details>\n<summary><sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor.svg\" /><img width=\"72\" height=\"16\" alt=\"Minor\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor.svg\" /></picture></sub> 1</summary>\n<br>\n\n<dl><dd>\n<ol>\n<li><!-- actionable-inline:208ea0b5ec513df5c6fc2e10c6afcefeba6a37ea7b5aa1dfde7a6ebf59db9ce8 --><a href=\"https://github.com/mautic/mautic/blob/f097744c781834dccfc6e938f53add5216e7ad22/app/bundles/PluginBundle/Assets/js/plugin.js#L98-L99\">Handle close responses from both integration controllers.</a></li>\n</ol>\n</dd></dl>\n</details>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=a57e9e14-620d-4449-bda6-2f3211d860e5 attempt=e9b9ce9a-ba4a-49b5-9034-f93d696012b6 batch=1/1 -->",
+        "commit_id": "f097744c781834dccfc6e938f53add5216e7ad22"
+      },
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-07T14:15:20Z",
+        "body": "",
+        "commit_id": "602fbeb7c4e1b81d9466e775fdba1128d9830578"
+      },
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-07T14:19:51Z",
+        "body": "",
+        "commit_id": "cb758ec5da50f0b18c1f92bb7c1ab2429197931d"
       }
     ],
     "rawReviewRequests": [],
@@ -49681,7 +49708,7 @@
   },
   "mautic/user-documentation#1277": {
     "docsUpdatedAt": "2026-12-07T13:45:15Z",
-    "codeUpdatedAt": "2026-12-07T14:05:02Z",
+    "codeUpdatedAt": "2026-12-07T14:29:00Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -49718,7 +49745,7 @@
           "login": "coderabbitai[bot]"
         },
         "created_at": "2026-12-03T14:51:21Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18480?cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review in progress by coderabbit.ai -->\n\n> [!NOTE]\n> <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-dark.gif\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"><img width=\"491\" alt=\"CodeRabbit ASCII loading animation\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"></picture>\n> \n> Currently processing new changes in this PR. This may take a few minutes, please wait...\n\n<!-- end of auto-generated comment: review in progress by coderabbit.ai -->\n\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nCard components now support conditional content, image fitting, and responsive layout. The integration page now displays enabled and other groups, filters cards in the DOM, and updates groups after integration status changes.\n\n**Suggested labels:** `translations`, `sms`, `builder-grapesjs`, `focus-items`, `email-integrations`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"a1fd8ffc81b705e34f64001316bef841a14d1899\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-low-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Low</strong> · previous review <code>a1fd8</code> · assessed changes only</summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🔵 Low** · up to `a1fd8`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"a1fd8ffc81b705e34f64001316bef841a14d1899\",\"coveredCommitId\":\"a1fd8ffc81b705e34f64001316bef841a14d1899\",\"kind\":\"reviewed\",\"pathFiltersExcludedFiles\":true} -->\n\nPath filters excluded changed files. This rating applies only to the assessed changes.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n|  Check name |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :--------- | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Pr Template | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). Checks against the four points: 1. Template table present. It has the rows \"Bug fix?\", \"New feature/enhancement?\", \"… |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR description uses the repository template (.github/PULL_REQUEST_TEMPLATE.md). Checks against the four points: 1. Template table present. It has the rows \"Bug fix?\", \"New feature/enhancement?\", \"Deprecations?\", \"BC breaks?\" and \"Automated tests included?\". 2. Each of the five rows has one answer: Bug fix ❌, New feature/enhancement ✔️, Deprecations ❌, BC breaks ❌, Automated tests included ✔️. No row keeps the \"✔️❌\" placeholder or is empty. 3. The \"## Description\" heading is followed by text that explains the change: the Plugins page lists enabled integrations first and moves cards on save without reload. 4. The \"Steps to test this PR\" heading is followed by four steps. Step 1 is the Codespaces step from the template. Step 2 (open Settings → Plugins) is filled in and goes beyond it. The title is not a merge-up PR, so the exemption does not apply. The check passes.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18480)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18480?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- recent_review_start -->\n\nNo actionable comments were generated in the recent review.\n\n\n\n\n\n<!-- recent_review_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nCard components now support conditional content, image fitting, and responsive layout. The integration page now displays enabled and other groups, filters cards in the DOM, and updates groups after integration status changes.\n\n**Suggested labels:** `translations`, `sms`, `builder-grapesjs`, `focus-items`, `email-integrations`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"cb758ec5da50f0b18c1f92bb7c1ab2429197931d\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p3\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · up to <code>cb758</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `cb758`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"cb758ec5da50f0b18c1f92bb7c1ab2429197931d\",\"coveredCommitId\":\"cb758ec5da50f0b18c1f92bb7c1ab2429197931d\",\"kind\":\"reviewed\"} -->\n\nThis change groups enabled integrations above other plugins and moves a card between groups after saving. No remaining merge-blocking issue was found.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n|  Check name |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :--------- | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Pr Template | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The PR description follows the repository template (.github/PULL_REQUEST_TEMPLATE.md) and meets all four checked points. 1. Template table: all five required rows are present: \"Bug fix?\", \"New feature… |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR description follows the repository template (.github/PULL_REQUEST_TEMPLATE.md) and meets all four checked points. 1. Template table: all five required rows are present: \"Bug fix?\", \"New feature/enhancement?\", \"Deprecations?\", \"BC breaks?\" and \"Automated tests included?\". 2. Answers: each row has exactly one answer. Bug fix ❌, New feature/enhancement ✔️, Deprecations ❌, BC breaks ❌, Automated tests included ✔️. None is left as the placeholder \"✔️❌\" or empty. 3. Description: a \"## Description\" heading is followed by text that explains the change (enabled integrations listed first, alphabetical order, cards moved on save without reload). 4. Steps: the \"Steps to test this PR\" heading is followed by four steps. Step 1 is the template's Codespaces step. Steps 2–4 are filled in and test the grouping and the move on save. The merge-up exemption does not apply. The title \"Group enabled integrations on the Plugins page\" is not a merge of one release branch into another.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18480)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
       },
       {
         "user": {
@@ -49737,6 +49764,33 @@
         "submitted_at": "2026-12-07T13:48:34Z",
         "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n## Actionable comments\n\n<details>\n<summary><sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor.svg\" /><img width=\"72\" height=\"16\" alt=\"Minor\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor.svg\" /></picture></sub> 1</summary>\n<br>\n\n<dl><dd>\n<ol>\n<li><!-- actionable-inline:82ad893b38a9fdce5fd9a7d595d357c7b140da57e7c2547062e668a2fe89d1d1 --><a href=\"https://github.com/mautic/mautic/blob/a1fd8ffc81b705e34f64001316bef841a14d1899/app/bundles/PluginBundle/Assets/js/plugin.js#L98-L100\">Apply saves leave the card in its old group.</a></li>\n</ol>\n</dd></dl>\n</details>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=2c55d25c-116d-468c-aa81-d453f4327458 attempt=fc0d028c-f531-4809-9cbd-9ca5c740b1a1 batch=1/1 -->",
         "commit_id": "a1fd8ffc81b705e34f64001316bef841a14d1899"
+      },
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-07T14:12:23Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n## Actionable comments\n\n<details>\n<summary><sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor.svg\" /><img width=\"72\" height=\"16\" alt=\"Minor\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor.svg\" /></picture></sub> 1</summary>\n<br>\n\n<dl><dd>\n<ol>\n<li><!-- actionable-inline:208ea0b5ec513df5c6fc2e10c6afcefeba6a37ea7b5aa1dfde7a6ebf59db9ce8 --><a href=\"https://github.com/mautic/mautic/blob/f097744c781834dccfc6e938f53add5216e7ad22/app/bundles/PluginBundle/Assets/js/plugin.js#L98-L99\">Handle close responses from both integration controllers.</a></li>\n</ol>\n</dd></dl>\n</details>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=a57e9e14-620d-4449-bda6-2f3211d860e5 attempt=e9b9ce9a-ba4a-49b5-9034-f93d696012b6 batch=1/1 -->",
+        "commit_id": "f097744c781834dccfc6e938f53add5216e7ad22"
+      },
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-07T14:15:20Z",
+        "body": "",
+        "commit_id": "602fbeb7c4e1b81d9466e775fdba1128d9830578"
+      },
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-07T14:19:51Z",
+        "body": "",
+        "commit_id": "cb758ec5da50f0b18c1f92bb7c1ab2429197931d"
       }
     ],
     "rawReviewRequests": [],
@@ -50497,6 +50551,826 @@
         "created_at": "2026-12-07T13:15:50Z",
         "requested_reviewer": {
           "login": "adiati98"
+        },
+        "requested_team": null
+      }
+    ],
+    "readyForReviewAt": null
+  },
+  "mautic/developer-documentation-new#574": {
+    "docsUpdatedAt": "2026-12-04T07:10:22Z",
+    "codeUpdatedAt": null,
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-10T09:45:55Z",
+        "body": "",
+        "commit_id": "e316c30def8ddf75aac9bb6c73cd44f6e86b74cc"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-10T09:45:56Z",
+        "body": "",
+        "commit_id": "e316c30def8ddf75aac9bb6c73cd44f6e86b74cc"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T07:06:25Z",
+        "body": "",
+        "commit_id": "6d36e99da9101d05ff20e95a471e5847a16d9549"
+      }
+    ],
+    "rawDocsComments": [],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:45:55Z",
+        "body": "Ported the overall structure and the Get/List/Create/Edit/Delete endpoint sections of `pages.rst` from the legacy `_api_endpoint_pages.md` Markdown source linked in porting issue #447.\n\nSource: https://github.com/mautic/developer-documentation/blob/main/source/includes/_api_endpoint_pages.md",
+        "thread": 3557937068
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:45:56Z",
+        "body": "Refreshed the `Landing Page properties` list against `Page::loadApiMetadata()` in `Page.php` on the 7.x branch: added the `isPreferenceCenter` and `noIndex` properties it exposes and removed the `description` field the legacy doc listed, which the API metadata does not include.\n\nSource: https://github.com/mautic/mautic/blob/7.x/app/bundles/PageBundle/Entity/Page.php",
+        "thread": 3557937165
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-04T07:06:25Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:8e612fad-29c8-400d-850f-1822209306ff -->\n\n- [config.php:55–62 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Config/config.php#L55-L62>) — Landing Pages use a standard API entity route under /pages.\n- [CoreSubscriber.php:124–175 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/EventListener/CoreSubscriber.php#L124-L175>) — Standard entity routes include get, list, new, edit, delete, and the batch new, edit, and delete endpoints.\n- [PagePermissions.php:17 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Security/Permissions/PagePermissions.php#L17>) — The Landing Pages API uses the extended page:pages permission set.\n- [AbstractPermissions.php:455–477 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Security/Permissions/AbstractPermissions.php#L455-L477>) — Extended permissions are viewown, viewother, editown, editother, create, deleteown, deleteother, publishown, publishother, and full.\n- [FetchCommonApiController.php:409–428 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L409-L428>) — Own and other permissions are evaluated against the User who created the Landing Page.\n- [MauticApi.php:65–76 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/MauticApi.php#L65-L76>) — The API library context name pages maps to the Pages class.\n- [Pages.php:17–23 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/Api/Pages.php#L17-L23>) — The api-library Pages context uses the pages endpoint.\n- [PageApiController.php:49–51 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Controller/Api/PageApiController.php#L49-L51>) — Responses wrap a Landing Page in page and lists in pages, using pageDetails, categoryList, and publishDetails groups.\n- [Page.php:371–413 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Entity/Page.php#L371-L413>) — The API exposes id, title, alias, category, and the listed Landing Page properties, including projects.\n- [PageModel.php:193–200 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Model/PageModel.php#L193-L200>) — Mautic increases revision by one each time it saves an existing Landing Page.\n- [ApiSubscriber.php:55–56 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ProjectBundle/EventListener/ApiSubscriber.php#L55-L56>) — Each Project in projects shows only its id and name.\n- [VariantEntityTrait.php:42 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Entity/VariantEntityTrait.php#L42>) — variantSettings defaults to totalWeight and enableAbTest for a Landing Page that isn't a variant.\n- [PageApiController.php:60–74 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Controller/Api/PageApiController.php#L60-L74>) — The list returns only Landing Pages without a variant parent or translation parent.\n- [FetchCommonApiController.php:177–182 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L177-L182>) — Without viewother, the list contains only Landing Pages the User created.\n- [PageRepository.php:117–127 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Entity/PageRepository.php#L117-L127>) — Search text without a command matches the Landing Page title and alias.\n- [PageRepository.php:202–218 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Entity/PageRepository.php#L202-L218>) — Landing Page search supports commands such as is:prefcenter and category.\n- [FetchCommonApiController.php:163–211 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L163-L211>) — The list reads search, start, limit, orderBy, orderByDir, published, and minimal; limit defaults to the configured page limit.\n- [PageRepository.php:220–225 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Entity/PageRepository.php#L220-L225>) — The list sorts by title when orderBy isn't set.\n- [CommonApiController.php:526–544 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L526-L544>) — Without publish access, Mautic creates the Landing Page unpublished and drops the publish dates.\n- [CorePermissions.php:300–326 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Security/Permissions/CorePermissions.php#L300-L326>) — publishown grants publish access for new Landing Pages and ones the User created; publishother for others.\n- [PageType.php:56–330 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Form/Type/PageType.php#L56-L330>) — The Landing Page form accepts the listed POST parameters, including headScript, footerScript, and projects.\n- [PageModel.php:169–191 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Model/PageModel.php#L169-L191>) — Mautic generates the alias from the title when empty and adds a number when another Landing Page uses it.\n- [Page.php:321–343 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Entity/Page.php#L321-L343>) — title is required, and redirectType requires a valid redirectUrl.\n- [TranslationEntityTrait.php:36 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Entity/TranslationEntityTrait.php#L36>) — language defaults to en.\n- [RedirectListType.php:19–24 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Form/Type/RedirectListType.php#L19-L24>) — redirectType accepts 301, 302, 303, 307, or 308.\n- [ProjectType.php:43 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ProjectBundle/Form/Type/ProjectType.php#L43>) — Assigning Projects requires the project:project:associate permission.\n- [FetchCommonApiController.php:344–347 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L344-L347>) — Batch create always starts from a new Landing Page, so an included id doesn't update an existing one.\n- [CommonApiController.php:561 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L561>) — PUT submits the form with missing fields cleared; PATCH keeps them.\n- [CommonApiController.php:243–267 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L243-L267>) — Edit requires edit access, and PUT that creates a Landing Page also requires create access.\n- [BatchIdToEntityHelper.php:54–76 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Helper/BatchIdToEntityHelper.php#L54-L76>) — When a batch mixes found and missing IDs, Mautic calls getPreviousId, which Landing Pages lack.\n- [CommonApiController.php:137–162 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L137-L162>) — Delete serializes the Landing Page after Mautic deletes it.\n\n<!-- promptless-comment:v1:8e612fad-29c8-400d-850f-1822209306ff -->",
+        "thread": 4796591704
+      }
+    ],
+    "rawCodeComments": [],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:45:54Z",
+        "requested_reviewer": null,
+        "requested_team": {
+          "slug": "education-team-leaders"
+        }
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:45:55Z",
+        "requested_reviewer": {
+          "login": "adiati98"
+        },
+        "requested_team": null
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:45:55Z",
+        "requested_reviewer": {
+          "login": "favour-chibueze"
+        },
+        "requested_team": null
+      }
+    ],
+    "readyForReviewAt": null
+  },
+  "mautic/developer-documentation-new#571": {
+    "docsUpdatedAt": "2026-12-04T07:19:29Z",
+    "codeUpdatedAt": null,
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-10T09:41:53Z",
+        "body": "",
+        "commit_id": "2960358ee1175c04c16957255390f62abefe8a9b"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T07:04:53Z",
+        "body": "",
+        "commit_id": "6d3062b74d3fc876b55303247840831350197e09"
+      }
+    ],
+    "rawDocsComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-04T07:16:48Z",
+        "body": "<!-- promptless:ci-status -->\nThe `build` check failure on commit `6d3062b` doesn't come from this PR. The failing step was the link check: GitHub returned `429 Too Many Requests` for a `ConfigFormCallbackInterface.php` link in `plugin_integrations/integrations_authentication.rst`, which this PR doesn't touch. None of the links in `docs/rest_api/messages.rst` failed, and the `prose` check passed.\n\nI pushed an empty commit, `92b65a5`, to re-run the checks, with no content changes. If the rate limit hits again, re-running the check once GitHub's limit clears will fix it.\n"
+      }
+    ],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:41:53Z",
+        "body": "Ported the endpoint descriptions, PHP/JSON examples, property tables, and response codes in `messages.rst` from the legacy `_api_endpoint_messages.md` Markdown source, as directed by issue #439's \"Link to the content at legacy docs\".\n\nSource: https://github.com/mautic/developer-documentation/blob/main/source/includes/_api_endpoint_messages.md",
+        "thread": 3557913128
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-04T07:04:53Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:027e06ca-9784-4777-9b3b-6020a4baa356 -->\n\n- [ChannelPermissions.php:18 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ChannelBundle/Security/Permissions/ChannelPermissions.php#L18>) — Marketing Messages use the channel:messages permission set with own, other, publish, and full levels.\n- [MessageModel.php:69–72 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ChannelBundle/Model/MessageModel.php#L69-L72>) — The Marketing Messages API checks permissions against the channel:messages permission base.\n- [FetchCommonApiController.php:409–429 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L409-L429>) — Own and other permission levels compare the authenticated User with the Marketing Message's creator.\n- [CommonApiController.php:526–543 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L526-L543>) — Without publish permission, create saves the Marketing Message unpublished and edit ignores publish values.\n- [ChannelSubscriber.php:31–52 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/EmailBundle/EventListener/ChannelSubscriber.php#L31-L52>) — The email Channel is always available to Marketing Messages, with an Email as its item.\n- [ChannelSubscriber.php:31–54 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/SmsBundle/EventListener/ChannelSubscriber.php#L31-L54>) — The sms Channel is available only when Mautic has an enabled SMS transport.\n- [ChannelSubscriber.php:28–54 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/NotificationBundle/EventListener/ChannelSubscriber.php#L28-L54>) — The notification Channels are available only when the OneSignal Plugin is turned on.\n- [ChannelSubscriber.php:28–48 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticSocialBundle/EventListener/ChannelSubscriber.php#L28-L48>) — The tweet Channel is available only when the Twitter Plugin is turned on.\n- [MessageApiControllerTest.php:16–36 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ChannelBundle/Tests/Controller/Api/MessageApiControllerTest.php#L16-L36>) — Requests send channels as an object keyed by Channel type.\n- [MessageApiControllerTest.php:201–206 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ChannelBundle/Tests/Controller/Api/MessageApiControllerTest.php#L201-L206>) — Responses return channels as a list of Channel objects.\n- [MessageApiController.php:56–77 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ChannelBundle/Controller/Api/MessageApiController.php#L56-L77>) — Mautic turns off available Channel types a request leaves out, except PATCH requests without channels.\n- [Messages.php:17–24 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/Api/Messages.php#L17-L24>) — The API library context for Marketing Messages is messages.\n- [Message.php:129–150 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ChannelBundle/Entity/Message.php#L129-L150>) — Responses include publishUp, publishDown, channels, category, and projects alongside id, name, and description.\n- [Channel.php:118–137 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ChannelBundle/Entity/Channel.php#L118-L137>) — Each Channel object returns id, channel, channelId, channelName, and isEnabled.\n- [ApiSubscriber.php:53–57 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ProjectBundle/EventListener/ApiSubscriber.php#L53-L57>) — The projects property returns each Project's id and name.\n- [FetchCommonApiController.php:163–196 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L163-L196>) — The list endpoint filters by published, limits viewown Users to their own items, and supports minimal.\n- [MessageRepository.php:129–138 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ChannelBundle/Entity/MessageRepository.php#L129-L138>) — Marketing Message search supports is:published, is:unpublished, is:mine, is:uncategorized, ids, and project commands.\n- [CommonRepository.php:1073–1085 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Entity/CommonRepository.php#L1073-L1085>) — Plain search text matches the Marketing Message name.\n- [FetchCommonApiController.php:277–297 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L277-L297>) — The orderBy parameter accepts comma-separated property names.\n- [Api.php:361–374 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/Api/Api.php#L361-L374>) — The API library's getList sends publishedOnly, while the endpoint reads published.\n- [ChannelType.php:61–73 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ChannelBundle/Form/Type/ChannelType.php#L61-L73>) — An enabled Channel requires a channelId.\n- [FormEntity.php:36 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Entity/FormEntity.php#L36>) — A new Marketing Message is published by default.\n- [CommonApiController.php:553–557 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L553-L557>) — The category parameter takes a Category ID.\n- [ProjectType.php:35–47 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ProjectBundle/Form/Type/ProjectType.php#L35-L47>) — Assigning Projects requires the Project associate permission.\n- [CommonApiController.php:561 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L561>) — PUT clears fields missing from the request, while PATCH keeps them.\n- [CommonApiController.php:243–267 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L243-L267>) — PUT on a missing ID needs create access plus edit access; PATCH on a missing ID returns 404.\n- [CommonApiController.php:274–328 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L274-L328>) — Batch create returns 201 with per-item status codes and needs edit access for existing IDs.\n- [BatchIdToEntityHelper.php:54–87 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Helper/BatchIdToEntityHelper.php#L54-L87>) — A batch that mixes found and missing IDs calls a method Marketing Messages lack, so it fails.\n- [CommonApiController.php:78–95 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L78-L95>) — Batch delete builds its response before deleting, so each entry keeps its id.\n\n<!-- promptless-comment:v1:027e06ca-9784-4777-9b3b-6020a4baa356 -->",
+        "thread": 4796580273
+      }
+    ],
+    "rawCodeComments": [],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:41:53Z",
+        "requested_reviewer": null,
+        "requested_team": {
+          "slug": "education-team-leaders"
+        }
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:41:53Z",
+        "requested_reviewer": {
+          "login": "adiati98"
+        },
+        "requested_team": null
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:41:53Z",
+        "requested_reviewer": {
+          "login": "favour-chibueze"
+        },
+        "requested_team": null
+      }
+    ],
+    "readyForReviewAt": null
+  },
+  "mautic/developer-documentation-new#570": {
+    "docsUpdatedAt": "2026-12-04T07:10:19Z",
+    "codeUpdatedAt": null,
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-10T09:41:47Z",
+        "body": "",
+        "commit_id": "0e0c0b78b9fe9284d4ca67ea502cd5218803b367"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T07:09:04Z",
+        "body": "",
+        "commit_id": "df91eface54ee24babf0816c4c69cff620b3fae9"
+      }
+    ],
+    "rawDocsComments": [],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:41:48Z",
+        "body": "Ported the Dynamic Content REST API reference (Get/List/Create/Edit/Delete endpoints, PHP examples, JSON samples, and property tables) from this legacy `_api_endpoint_dynamic_contents.md` source. Corrected the legacy `variantChildren` description that had been copy-pasted from the landing pages endpoint (\"landing dynamic content\").\n\nSource: https://github.com/mautic/developer-documentation/blob/main/source/includes/_api_endpoint_dynamic_contents.md",
+        "thread": 3557912555
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-04T07:09:04Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:63696321-4f46-4af3-8140-b29dfaba2ab4 -->\n\n- [config.php:45–50 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DynamicContentBundle/Config/config.php#L45-L50>) — The Dynamic Content API registers the standard entity endpoints under /dynamiccontents, including the batch endpoints.\n- [CoreSubscriber.php:124–175 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/EventListener/CoreSubscriber.php#L124-L175>) — Standard entity routes include get, list, new, batch new, edit and batch edit (PUT, PATCH), delete, and batch delete.\n- [DynamicContentPermissions.php:18 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DynamicContentBundle/Security/Permissions/DynamicContentPermissions.php#L18>) — Dynamic Content uses the extended dynamiccontent:dynamiccontents permission set.\n- [AbstractPermissions.php:455–476 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Security/Permissions/AbstractPermissions.php#L455-L476>) — The extended permission set has viewown, viewother, editown, editother, create, deleteown, deleteother, publishown, publishother, and full.\n- [FetchCommonApiController.php:177–182 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L177-L182>) — A User with viewown but not viewother sees only their own items in the list.\n- [CommonApiController.php:526–544 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L526-L544>) — Without publish permission, Mautic creates new items as unavailable and ignores isPublished and publish dates on edit.\n- [CorePermissions.php:369–373 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Security/Permissions/CorePermissions.php#L369-L373>) — When PUT creates a new item, the edit check on the unowned item requires editother.\n- [CommonApiController.php:243–265 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L243-L265>) — PUT creates a new item when the ID doesn't exist and requires create permission; PATCH returns 404.\n- [DynamicContents.php:19–23 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/Api/DynamicContents.php#L19-L23>) — The API library's Dynamic Content context uses the dynamiccontents endpoint.\n- [MauticApi.php:65–75 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/MauticApi.php#L65-L75>) — newApi() loads the context class named by the capitalized context name, such as dynamicContents.\n- [DynamicContentApiController.php:42–45 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DynamicContentBundle/Controller/Api/DynamicContentApiController.php#L42-L45>) — The API serializes Dynamic Content with the dwcDetails and categoryList groups, so publish details aren't in responses.\n- [DynamicContent.php:275–301 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DynamicContentBundle/Entity/DynamicContent.php#L275-L301>) — Responses include id, name, category, type, publish dates, sentCount, variants, content, utmTags, filters, isCampaignBased, slotName, and projects.\n- [ApiSubscriber.php:34–58 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ProjectBundle/EventListener/ApiSubscriber.php#L34-L58>) — Dynamic Content responses list each Project with only its id and name.\n- [DwcEntryFiltersType.php:33–70 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DynamicContentBundle/Form/Type/DwcEntryFiltersType.php#L33-L70>) — Each filter has glue, field, object, and type, plus operator, filter, and display from the shared filter form.\n- [FetchCommonApiController.php:167–196 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L167-L196>) — The list endpoint reads the published and minimal query parameters; minimal switches to the dwcList group.\n- [DynamicContent.php:275–283 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DynamicContentBundle/Entity/DynamicContent.php#L275-L283>) — The minimal list returns only id, name, category, and type.\n- [DynamicContentRepository.php:113–118 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DynamicContentBundle/Entity/DynamicContentRepository.php#L113-L118>) — The list sorts by name by default.\n- [DynamicContentType.php:121–241 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DynamicContentBundle/Form/Type/DynamicContentType.php#L121-L241>) — The API accepts name, slotName, description, type, isPublished, isCampaignBased, language, publish dates, utmTags, translationParent, category, and projects.\n- [DynamicContent.php:232–273 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DynamicContentBundle/Entity/DynamicContent.php#L232-L273>) — Validation requires a name, a valid type, no nested DWC tokens, a consistent type per slot, and slotName plus filters for filter-based items.\n- [DynamicContent.php:497–505 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DynamicContentBundle/Entity/DynamicContent.php#L497-L505>) — Mautic clears slotName for a Campaign-based item when it saves the item.\n- [RequestTrait.php:158–167 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Form/RequestTrait.php#L158-L167>) — The API sets an HTML mask for description instead of content, so content gets the default mask that strips HTML tags.\n- [ProjectType.php:43 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ProjectBundle/Form/Type/ProjectType.php#L43>) — The projects field is disabled, so ignored, unless the User has project:project:associate.\n- [DynamicContent.php:80–83 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DynamicContentBundle/Entity/DynamicContent.php#L80-L83>) — The type defaults to html.\n- [FetchCommonApiController.php:344–347 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L344-L347>) — Batch create always gets a new entity, so it creates a new item even when the object includes an id.\n- [CommonApiController.php:561 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L561>) — PUT submits the form with clearMissing, so fields left out of the request reset.\n- [BatchIdToEntityHelper.php:68–80 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Helper/BatchIdToEntityHelper.php#L68-L80>) — A batch ID that doesn't exist calls getPreviousId, which Dynamic Content lacks, so the request fails with 500.\n- [BatchIdToEntityHelper.php:68–80 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Helper/BatchIdToEntityHelper.php#L68-L80>) — A batch delete ID that doesn't exist fails with 500 before Mautic deletes any item.\n\n<!-- promptless-comment:v1:63696321-4f46-4af3-8140-b29dfaba2ab4 -->",
+        "thread": 4796612350
+      }
+    ],
+    "rawCodeComments": [],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:41:47Z",
+        "requested_reviewer": null,
+        "requested_team": {
+          "slug": "education-team-leaders"
+        }
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:41:47Z",
+        "requested_reviewer": {
+          "login": "adiati98"
+        },
+        "requested_team": null
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:41:47Z",
+        "requested_reviewer": {
+          "login": "favour-chibueze"
+        },
+        "requested_team": null
+      }
+    ],
+    "readyForReviewAt": null
+  },
+  "mautic/developer-documentation-new#569": {
+    "docsUpdatedAt": "2026-12-04T07:10:18Z",
+    "codeUpdatedAt": null,
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-10T09:40:51Z",
+        "body": "",
+        "commit_id": "8d92f3760c66f37b122f71097c58eaad0251f912"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-10T09:40:52Z",
+        "body": "",
+        "commit_id": "8d92f3760c66f37b122f71097c58eaad0251f912"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T07:04:10Z",
+        "body": "",
+        "commit_id": "89a6b13398c1ab9a5b354c4c7cb42a2ef7e2ccd9"
+      }
+    ],
+    "rawDocsComments": [],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:40:51Z",
+        "body": "Ported the Data API widget-type list, chart/raw response examples, query parameters, and per-widget email filters from the legacy Markdown source `_api_endpoint_data.md` linked in parent porting issue #422, converting to RST per the org style guide.\n\nSource: https://github.com/mautic/developer-documentation/blob/main/source/includes/_api_endpoint_data.md",
+        "thread": 3557907140
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:40:52Z",
+        "body": "Documented the Data API as read-only because `Data.php` in the Mautic API Library implements only `get`/`getList`, while `create`, `edit`, and `delete` call `actionNotSupported()` and return an error.\n\nSource: https://github.com/mautic/api-library/blob/main/lib/Api/Data.php",
+        "thread": 3557907204
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-04T07:04:10Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:03b5ba6a-5bfb-4bca-9357-60cb264d885e -->\n\n- [config.php:21–30 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DashboardBundle/Config/config.php#L21-L30>) — The Dashboard bundle exposes only the GET /data and GET /data/TYPE API routes.\n- [MauticApi.php:64–75 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/MauticApi.php#L64-L75>) — The API library resolves the data context to the Data class through newApi.\n- [Data.php:38–56 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/Api/Data.php#L38-L56>) — The data context's getPublishedList, create, edit, and delete methods return an unsupported-action error.\n- [WidgetApiController.php:62–70 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DashboardBundle/Controller/Api/WidgetApiController.php#L62-L70>) — GET /data returns success and types without setting security, so every widget type is listed.\n- [WidgetTypeListEvent.php:58–68 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DashboardBundle/Event/WidgetTypeListEvent.php#L58-L68>) — Without a security object, the widget type list event grants every permission check.\n- [DashboardSubscriber.php:37–40 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/FormBundle/EventListener/DashboardSubscriber.php#L37-L40>) — Form Widgets use the form:forms:viewown and form:forms:viewother permissions.\n- [SubmissionModel.php:865–870 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/FormBundle/Model/SubmissionModel.php#L865-L870>) — Without viewother, form widget queries limit data to Forms the User created.\n- [DateTimeHelper.php:371–379 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Helper/DateTimeHelper.php#L371-L379>) — timeUnit accepts s, i, H, d, W, m, and Y.\n- [WidgetApiController.php:84–92 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DashboardBundle/Controller/Api/WidgetApiController.php#L84-L92>) — timeUnit defaults to Y, and an unsupported unit returns 400 Bad Request.\n- [WidgetApiController.php:93–100 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DashboardBundle/Controller/Api/WidgetApiController.php#L93-L100>) — Mautic parses dateFrom and dateTo with PHP DateTime, in the timezone parameter when set.\n- [WidgetApiController.php:102–117 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DashboardBundle/Controller/Api/WidgetApiController.php#L102-L117>) — The endpoint reads dateFormat, limit, filter, dataset, cacheTimeout, and height, with height defaulting to 300.\n- [WidgetDetailEvent.php:218–224 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DashboardBundle/Event/WidgetDetailEvent.php#L218-L224>) — cacheTimeout sets the cache expiry in minutes; without it the cache adapter default applies.\n- [config.php:17 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CacheBundle/Config/config.php#L17>) — The cache_lifetime parameter defaults to 86400 seconds.\n- [WidgetApiController.php:124–129 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DashboardBundle/Controller/Api/WidgetApiController.php#L124-L129>) — The endpoint returns 404 Not Found when the widget produces no data.\n- [LineChart.php:111–121 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Helper/Chart/LineChart.php#L111-L121>) — Line chart datasets carry backgroundColor, borderColor, pointHoverBackgroundColor, and pointHoverBorderColor.\n- [WidgetApiController.php:131–155 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/DashboardBundle/Controller/Api/WidgetApiController.php#L131-L155>) — The response holds success, cached, execution_time, and data; raw maps each dataset label to label-value pairs.\n- [EmailModel.php:1934–1994 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/EmailBundle/Model/EmailModel.php#L1934-L1994>) — emails.in.time filters by companyId, campaignId, and segmentId and adds the requested datasets.\n- [EmailModel.php:1869–1877 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/EmailBundle/Model/EmailModel.php#L1869-L1877>) — Best email read hours labels use 24-hour format unless timeFormat is 12.\n- [DashboardSubscriber.php:96–160 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/EmailBundle/EventListener/DashboardSubscriber.php#L96-L160>) — sent.email.to.contacts and most.hit.email.redirects take limit, companyId, campaignId, and segmentId.\n- [DashboardSubscriber.php:58–78 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ReportBundle/EventListener/DashboardSubscriber.php#L58-L78>) — The report widget reads graph as reportId:graphName and requires access to the Report.\n\n<!-- promptless-comment:v1:03b5ba6a-5bfb-4bca-9357-60cb264d885e -->",
+        "thread": 4796574725
+      }
+    ],
+    "rawCodeComments": [],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:40:50Z",
+        "requested_reviewer": null,
+        "requested_team": {
+          "slug": "education-team-leaders"
+        }
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:40:51Z",
+        "requested_reviewer": {
+          "login": "adiati98"
+        },
+        "requested_team": null
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:40:51Z",
+        "requested_reviewer": {
+          "login": "favour-chibueze"
+        },
+        "requested_team": null
+      }
+    ],
+    "readyForReviewAt": null
+  },
+  "mautic/developer-documentation-new#568": {
+    "docsUpdatedAt": "2026-12-04T07:10:16Z",
+    "codeUpdatedAt": null,
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-10T09:40:45Z",
+        "body": "",
+        "commit_id": "5a6758b494e2afcd30b6efca8c9e67899b803a28"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T07:08:03Z",
+        "body": "",
+        "commit_id": "471558a55ba0be7b9df27011aeb6f3afd98751ea"
+      }
+    ],
+    "rawDocsComments": [],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:40:46Z",
+        "body": "Ported the Focus Items endpoint reference (PHP/JSON samples, HTTP methods, and property/parameter tables) from this legacy Markdown source `_api_endpoint_focus.md`, per issue #435. Also fixed two errors in the legacy JSON sample while converting: a missing comma before the `\"form\"` key and a stray trailing quote in the `\"font\"` value (`sans-serif'`).\n\nSource: https://github.com/mautic/developer-documentation/blob/main/source/includes/_api_endpoint_focus.md",
+        "thread": 3557906612
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-04T07:08:04Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:2e4adfe0-3fb3-4a5c-a133-07654a6576cc -->\n\n- [FocusApiController.php:49 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Controller/Api/FocusApiController.php#L49>) — The Focus API checks permissions against the focus:items permission set.\n- [FocusPermissions.php:17 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Security/Permissions/FocusPermissions.php#L17>) — focus:items uses the extended own/other permission levels, including create, publish, and full.\n- [CommonApiController.php:526–545 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L526-L545>) — Without publish access, creates get isPublished false and edits drop isPublished, publishUp, and publishDown.\n- [CorePermissions.php:300–326 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Security/Permissions/CorePermissions.php#L300-L326>) — Publishing a new Focus Item needs publishown; existing items need publishown or publishother by owner.\n- [Focus.php:16–22 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/Api/Focus.php#L16-L22>) — The API library context for Focus Items is focus, with endpoint and list and item name focus.\n- [FocusApiController.php:47–58 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Controller/Api/FocusApiController.php#L47-L58>) — Responses wrap Focus Items in a focus key and serialize focusDetails, categoryList, and publishDetails groups.\n- [Focus.php:226–256 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Entity/Focus.php#L226-L256>) — The API returns id, name, category, description, type, website, style, publish dates, properties, utmTags, form, htmlMode, html, editor, cache, projects.\n- [Focus.php:546–560 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Entity/Focus.php#L546-L560>) — The cache property has only a getter and setter; nothing in Mautic sets it.\n- [Project.php:93–109 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ProjectBundle/Entity/Project.php#L93-L109>) — Projects serialize with their id and name in Focus Item responses.\n- [PropertiesType.php:19–180 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Form/Type/PropertiesType.php#L19-L180>) — The properties object holds style settings, animate, link_activation, colors, content, when, timeout, frequency, and stop settings.\n- [FocusPropertiesType.php:22–104 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Form/Type/FocusPropertiesType.php#L22-L104>) — Bar settings are allow_hide, push_page, sticky, size, placement; modal and notification set placement only.\n- [FetchCommonApiController.php:177–182 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L177-L182>) — Without viewother, the list only returns Focus Items the authenticated User created.\n- [Api.php:361–375 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/Api/Api.php#L361-L375>) — The API library getList sends publishedOnly for its publishedOnly argument.\n- [FetchCommonApiController.php:167–196 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L167-L196>) — The list endpoint reads the published and minimal query parameters; minimal switches to the focusList group.\n- [FocusRepository.php:27–43 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Entity/FocusRepository.php#L27-L43>) — The Focus list query uses Doctrine ORM, so orderBy takes entity property names like dateAdded.\n- [FocusRepository.php:31–34 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Entity/FocusRepository.php#L31-L34>) — The list query indexes Focus Items by ID, so the focus list is an object keyed by ID.\n- [Focus.php:145–167 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Entity/Focus.php#L145-L167>) — name, type, and style are required; missing values fail validation.\n- [FocusType.php:76–94 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Form/Type/FocusType.php#L76-L94>) — The form field for content mode is html_mode with basic, editor, or html, defaulting to basic.\n- [FormEntity.php:36 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Entity/FormEntity.php#L36>) — isPublished defaults to true for new entities.\n- [CommonApiController.php:561 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L561>) — PUT submits the form with clearMissing, so omitted properties reset; PATCH keeps them.\n- [FetchCommonApiController.php:344–347 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L344-L347>) — Batch create builds a new entity for every object, so it always creates new Focus Items.\n- [BatchIdToEntityHelper.php:61–86 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Helper/BatchIdToEntityHelper.php#L61-L86>) — For a missing batch ID, Mautic calls getPreviousId, which Focus doesn't define, so mixed batches fail.\n- [CommonApiController.php:78–96 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L78-L96>) — Batch delete loads the entities by ID before deleting, using the same batch ID helper.\n- [config.php:39–43 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Config/config.php#L39-L43>) — The API exposes POST /focus/{id}/js for generating a Focus Item's JavaScript.\n- [FocusApiController.php:63–69 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Controller/Api/FocusApiController.php#L63-L69>) — generateJsAction returns the generated script in a js key without permission or publication checks.\n- [FocusModel.php:134 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/plugins/MauticFocusBundle/Model/FocusModel.php#L134>) — generateJavascript requires a Focus object, so a missing ID raises a server error.\n- [CoreSubscriber.php:123–176 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/EventListener/CoreSubscriber.php#L123-L176>) — Standard API entities get batch new, batch edit PUT/PATCH, and batch delete routes.\n\n<!-- promptless-comment:v1:2e4adfe0-3fb3-4a5c-a133-07654a6576cc -->",
+        "thread": 4796604936
+      }
+    ],
+    "rawCodeComments": [],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:40:45Z",
+        "requested_reviewer": null,
+        "requested_team": {
+          "slug": "education-team-leaders"
+        }
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:40:45Z",
+        "requested_reviewer": {
+          "login": "adiati98"
+        },
+        "requested_team": null
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:40:45Z",
+        "requested_reviewer": {
+          "login": "favour-chibueze"
+        },
+        "requested_team": null
+      }
+    ],
+    "readyForReviewAt": null
+  },
+  "mautic/developer-documentation-new#567": {
+    "docsUpdatedAt": "2026-12-04T07:10:14Z",
+    "codeUpdatedAt": null,
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-10T09:38:54Z",
+        "body": "",
+        "commit_id": "1b598e379593a27320ad1c0f4b3452705b510dc4"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-10T09:38:55Z",
+        "body": "",
+        "commit_id": "1b598e379593a27320ad1c0f4b3452705b510dc4"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T07:08:05Z",
+        "body": "",
+        "commit_id": "bbb56537216ba70afacdb856f95d96c7470c04b6"
+      }
+    ],
+    "rawDocsComments": [],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:38:54Z",
+        "body": "Ported the endpoints, PHP examples, JSON responses, and property tables from the legacy `_api_endpoint_point_triggers.md` source linked in porting issue #455, converting them to RST.\n\nSource: https://github.com/mautic/developer-documentation/blob/main/source/includes/_api_endpoint_point_triggers.md",
+        "thread": 3557896707
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:38:55Z",
+        "body": "Corrected the legacy doc's `deleteFields()` typo to `deleteTriggerEvents()` and confirmed the `getEventTypes()` method and `points/triggers` endpoint against the `PointTriggers` class in `mautic/api-library`.\n\nSource: https://github.com/mautic/api-library/blob/main/lib/Api/PointTriggers.php",
+        "thread": 3557896773
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-04T07:08:05Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:519e89d7-7801-4acf-898c-a3ac4db1b2fb -->\n\n- [PointPermissions.php:19 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Security/Permissions/PointPermissions.php#L19>) — Point Triggers use the standard point:triggers permissions - view, edit, create, delete, publish, and full.\n- [CommonApiController.php:526–541 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L526-L541>) — Without publish permission, new Point Triggers get isPublished false and edits ignore the publish parameters.\n- [PointTriggers.php:17–26 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/Api/PointTriggers.php#L17-L26>) — The api-library PointTriggers context calls the points/triggers endpoint with the triggers and trigger keys.\n- [Trigger.php:174–198 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Entity/Trigger.php#L174-L198>) — Point Trigger responses include category, description, points, color, events, triggerExistingLeads, and projects.\n- [ApiSubscriber.php:55–56 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ProjectBundle/EventListener/ApiSubscriber.php#L55-L56>) — Point Trigger responses list each Project with only its id and name.\n- [FetchCommonApiController.php:192–196 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L192-L196>) — The minimal parameter returns only the list properties of each Point Trigger.\n- [FetchCommonApiController.php:167–209 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L167-L209>) — The list endpoint reads the search, start, limit, orderBy, orderByDir, published, and minimal query parameters.\n- [TriggerModel.php:133–151 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Model/TriggerModel.php#L133-L151>) — A Point Trigger with a Point Group compares the Contact's score in that group with points.\n- [Trigger.php:397–400 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Entity/Trigger.php#L397-L400>) — The Point Group setter doesn't accept null, so the API can't remove a Point Group.\n- [Trigger.php:91 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Entity/Trigger.php#L91>) — The color property defaults to a0acb8.\n- [TriggerModel.php:112–113 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Model/TriggerModel.php#L112-L113>) — Mautic runs events for existing Contacts only when triggerExistingLeads is true and the Point Trigger is published.\n- [ProjectType.php:43 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ProjectBundle/Form/Type/ProjectType.php#L43>) — The projects field accepts Project IDs and requires the project associate permission.\n- [TriggerModel.php:240–262 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Model/TriggerModel.php#L240-L262>) — Mautic ignores the order parameter and numbers trigger events by their position in the request.\n- [TriggerApiController.php:89–100 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Controller/Api/TriggerApiController.php#L89-L100>) — A trigger event ID that doesn't exist makes the request fail with 404 Not Found.\n- [CoreSubscriber.php:140–174 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/EventListener/CoreSubscriber.php#L140-L174>) — Point Triggers expose the standard batch new, batch edit, and batch delete endpoints.\n- [Trigger.php:276–279 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Entity/Trigger.php#L276-L279>) — Removing a trigger event from a Point Trigger in the API doesn't delete it from the database.\n- [TriggerApiController.php:115–122 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Controller/Api/TriggerApiController.php#L115-L122>) — PUT removes left-out trigger events only from the Point Trigger object in the response.\n- [BatchIdToEntityHelper.php:67–79 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Helper/BatchIdToEntityHelper.php#L67-L79>) — Batch requests that mix existing and missing Point Trigger IDs fail because Point Triggers lack a previous ID.\n- [TriggerApiController.php:168–197 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Controller/Api/TriggerApiController.php#L168-L197>) — The event removal endpoint returns the Point Trigger without saving the removal.\n- [PointTriggers.php:28–49 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/Api/PointTriggers.php#L28-L49>) — The api-library provides deleteTriggerEvents and getEventTypes for Point Triggers.\n- [TriggerApiController.php:145–162 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Controller/Api/TriggerApiController.php#L145-L162>) — The event types endpoint requires view permission and returns each event type key with its label.\n- [TriggerBuilderEvent.php:62–68 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Event/TriggerBuilderEvent.php#L62-L68>) — Mautic sorts the trigger event types by label.\n\n<!-- promptless-comment:v1:519e89d7-7801-4acf-898c-a3ac4db1b2fb -->",
+        "thread": 4796605210
+      }
+    ],
+    "rawCodeComments": [],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:38:53Z",
+        "requested_reviewer": null,
+        "requested_team": {
+          "slug": "education-team-leaders"
+        }
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:38:54Z",
+        "requested_reviewer": {
+          "login": "adiati98"
+        },
+        "requested_team": null
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:38:54Z",
+        "requested_reviewer": {
+          "login": "favour-chibueze"
+        },
+        "requested_team": null
+      }
+    ],
+    "readyForReviewAt": null
+  },
+  "mautic/developer-documentation-new#566": {
+    "docsUpdatedAt": "2026-12-04T07:10:13Z",
+    "codeUpdatedAt": null,
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-10T09:36:40Z",
+        "body": "",
+        "commit_id": "baedab26bb9ed8414c3597aac0cb65d778a6d22e"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T06:56:30Z",
+        "body": "",
+        "commit_id": "9e1a99252da8efe10a4f3a2c1a7ebaa45a6acf70"
+      }
+    ],
+    "rawDocsComments": [],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:36:40Z",
+        "body": "Ported the endpoint intro, `getList`/`create`/`delete` PHP examples, HTTP request paths (`GET /files/images`, `POST /files/DIR/new`, `DELETE /files/DIR/FILE/delete`), JSON responses, and response-property tables from the legacy `_api_endpoint_files.md` source linked in docs issue #431, converting Markdown to RST.\n\nSource: https://github.com/mautic/developer-documentation/blob/main/source/includes/_api_endpoint_files.md",
+        "thread": 3557883613
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-04T06:56:30Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:08bc5b54-a398-420b-a649-041b8da958be -->\n\n- [config.php:71–84 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Config/config.php#L71-L84>) — The Files API exposes only list (/files/DIR), create (/files/DIR/new), and delete (/files/DIR/FILE/delete) routes.\n- [FileApiController.php:26–54 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Controller/Api/FileApiController.php#L26-L54>) — FileApiController performs no permission checks; only API authentication applies to the Files endpoints.\n- [security.php:153 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/config/security.php#L153>) — All /api routes require a fully authenticated User.\n- [FileApiController.php:156–180 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Controller/Api/FileApiController.php#L156-L180>) — DIR accepts only images or media; images maps to the image path and media to the Asset upload_dir.\n- [config.php:60–62 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/AssetBundle/Config/config.php#L60-L62>) — The Asset upload directory defaults to media/files and allowed_extensions lists the accepted upload extensions.\n- [FileApiController.php:160–168 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Controller/Api/FileApiController.php#L160-L168>) — subdir keeps only letters, digits, and slashes; dot notation in DIR applies only when subdir is absent.\n- [Files.php:19–34 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/Api/Files.php#L19-L34>) — The files context defaults to files/images, and setFolder() converts slashes to dots in the endpoint.\n- [FileApiController.php:100–118 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Controller/Api/FileApiController.php#L100-L118>) — List returns scandir names, without hidden dot-files, keyed by their original position.\n- [FileApiController.php:64–91 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Controller/Api/FileApiController.php#L64-L91>) — Create renames the upload to a random name with the detected extension and returns 406 for no file or a disallowed extension.\n- [FileApiController.php:186–196 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Controller/Api/FileApiController.php#L186-L196>) — Mautic creates a missing subdirectory on upload with a non-recursive mkdir.\n- [FileApiController.php:75–77 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Controller/Api/FileApiController.php#L75-L77>) — The response includes link only for images uploads, and link omits the subdirectory.\n- [FileApiController.php:208–217 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Controller/Api/FileApiController.php#L208-L217>) — The image link URL always appends the request port after the host.\n- [FileApiController.php:124–146 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Controller/Api/FileApiController.php#L124-L146>) — Delete returns 404 for a missing file, an error for an unwritable file, and success true after unlink.\n- [FilesTest.php:16–25 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/tests/Api/FilesTest.php#L16-L25>) — The API library tests use the media folder, using assets only for Mautic 4.\n\n<!-- promptless-comment:v1:08bc5b54-a398-420b-a649-041b8da958be -->",
+        "thread": 4796514852
+      }
+    ],
+    "rawCodeComments": [],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:36:39Z",
+        "requested_reviewer": null,
+        "requested_team": {
+          "slug": "education-team-leaders"
+        }
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:36:40Z",
+        "requested_reviewer": {
+          "login": "adiati98"
+        },
+        "requested_team": null
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:36:40Z",
+        "requested_reviewer": {
+          "login": "favour-chibueze"
+        },
+        "requested_team": null
+      }
+    ],
+    "readyForReviewAt": null
+  },
+  "mautic/developer-documentation-new#564": {
+    "docsUpdatedAt": "2026-12-04T07:10:10Z",
+    "codeUpdatedAt": null,
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-10T09:34:33Z",
+        "body": "",
+        "commit_id": "453d28e09c1d964bd34c94adc89820909f25babe"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "state": "CHANGES_REQUESTED",
+        "submitted_at": "2026-07-12T08:50:06Z",
+        "body": "@promptless-for-oss There are a couple of things:\r\n\r\n1. Specifically for the REST API pages, we want to keep the structure and wording (if applicable) consistent throughout the pages. Refer to https://github.com/mautic/developer-documentation-new/blob/7.1/docs/rest_api/forms.rst for the format.\r\n\r\n  Please address this, also for other open PRs that updating the REST API pages.\r\n\r\n2. Remove the first note admonition right after main title. Also apply this for other open PRs.",
+        "commit_id": "453d28e09c1d964bd34c94adc89820909f25babe"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "state": "CHANGES_REQUESTED",
+        "submitted_at": "2026-07-12T09:22:35Z",
+        "body": "@promptless-for-oss please address the suggestions.",
+        "commit_id": "bf9ebfb7d737712b2a66a50c8a9b202a703101d7"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-12T09:47:35Z",
+        "body": "",
+        "commit_id": "9b46dda87c8ca719c73cea28002337c7d4fd086b"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "state": "CHANGES_REQUESTED",
+        "submitted_at": "2026-07-12T10:05:02Z",
+        "body": "@promptless-for-oss please address the suggestions. I think you should use the parameters from the response code-block and create a new table. Please do deep analyze if you need to.",
+        "commit_id": "43822e8d7395a66f705f63df42b0ae46241b7c84"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-04T07:06:35Z",
+        "body": "",
+        "commit_id": "960e6a0af10f7a06f52a28b613b6f0cf69df9c91"
+      }
+    ],
+    "rawDocsComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-12T09:04:57Z",
+        "body": "Thanks for the review, @adiati98! I've updated this PR to address both points:\n\n1. **Consistent REST API page format** — I restructured and reworded `docs/rest_api/point_actions.rst` to follow the canonical format of [`forms.rst`](https://github.com/mautic/developer-documentation-new/blob/7.1/docs/rest_api/forms.rst), aligning section ordering, heading style, and wording conventions.\n2. **Leading note admonition** — removed the `.. note::` admonition that appeared right after the main title.\n\nVale passes on the changed file. Your broader request to apply the same conventions to the other open REST API PRs is noted and will be handled per-PR separately.\n"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-12T09:34:06Z",
+        "body": "Thanks for the review, @adiati98! I've pushed updates addressing all your suggestions:\n\n- **Feature-name capitalization** — Removed the `Point Action`/`Point Actions` entries from the Vale vocab accept list so the Mautic FeatureList governs capitalization, and followed the style throughout the page.\n- **`integer` → `int`** — Changed all property/parameter types to `int` per the devs' convention.\n- **`publishedOnly` description** — Now reads 'Returns only currently activated entities'.\n- **Get Point Action types** — Renamed the heading, and updated its description to 'Retrieves an array of available Point Action types.' and the response wording to `* Returns ``200 OK`` when the request successfully retrieves the Point Action types.`\n\nRan Vale on the changed RST file and resolved the findings. Ready for another look.\n"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-12T09:49:58Z",
+        "body": "Thanks, @adiati98! I've applied your suggestion.\n\n- Changed the `isPublished` property description from `Point Action publication status` → `Point Action activation status`, aligning with the Activate/Turn On terminology convention.\n\nI also re-checked the rest of the page for consistency: the `publishUp`/`publishDown` rows already read \"Activation/Deactivation date and time\" and the `publishedOnly` parameter already reads \"Returns only currently activated entities\" from the prior review round. The remaining `publishUp`/`publishDown`/`isPublished` tokens are literal API property names, so those stay verbatim. Vale passes on the changed file. Ready for another look.\n"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-12T10:13:13Z",
+        "body": "Thanks @adiati98 — good catch. I dug into the source: the classic REST create/edit endpoints validate through `PointType` (`PointBundle/Form/Type/PointType.php`), and `Point::loadValidatorMetadata` marks only `name`, `type`, and `delta` as required. I've replaced the property cross-references with a dedicated **POST parameters** table under Create listing just the writable request fields (with required markers), and Edit now references that table with an \"all parameters optional\" note — matching the `forms.rst` pattern you linked. Ready for another look.\n"
+      }
+    ],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:34:33Z",
+        "body": "Source content for the entire `point_actions.rst` page. Converted the legacy `_api_endpoint_point_actions.md` Markdown endpoint reference (Get, List, Create, Edit, Delete Point Actions and Get Point Action Types) to RST, matching the conventions of the already-ported `docs/rest_api/point_groups.rst` sibling page.\n\nSource: https://github.com/mautic/developer-documentation/blob/main/source/includes/_api_endpoint_point_actions.md",
+        "thread": 3557871176
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-07-12T09:13:57Z",
+        "body": "We don't need to include them here because they're Mautic's feature and must be capitalized. They're listed in https://github.com/mautic/developer-documentation-new/blob/7.1/.github/styles/Mautic/FeatureList.yml. If Vale warn this, we should follow the style.",
+        "thread": 3566013369
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-07-12T09:14:49Z",
+        "body": "Change all 'integer' to 'int' as per our devs' convention.\n\n```suggestion\n     - int\n```",
+        "thread": 3566014629
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-07-12T09:18:54Z",
+        "body": "```suggestion\n     - Returns only currently activated entities\n```",
+        "thread": 3566020396
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-07-12T09:19:40Z",
+        "body": "```suggestion\nGet Point Action types\n```",
+        "thread": 3566021501
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-07-12T09:19:57Z",
+        "body": "```suggestion\nRetrieves an array of available Point Action types.\n```",
+        "thread": 3566021844
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-07-12T09:20:10Z",
+        "body": "```suggestion\n* Returns ``200 OK`` when the request successfully retrieves the Point Action types.\n```",
+        "thread": 3566022121
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-07-12T09:47:35Z",
+        "body": "```suggestion\n     - Point Action activation status\n```",
+        "thread": 3566063615
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-07-12T09:53:55Z",
+        "body": "I don't think we're using properties as POST parameters. It should be something like this: https://github.com/mautic/developer-documentation-new/blob/7.1/docs/rest_api/forms.rst#post-parameters.\n\nCan you investigate the source code and update this?",
+        "thread": 3566072416
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-07-12T09:54:56Z",
+        "body": "This is also incorrect. We don't refer properties as parameters.\n\nIt should be something like this: https://github.com/mautic/developer-documentation-new/blob/7.1/docs/rest_api/forms.rst#post-parameters-1",
+        "thread": 3566073720
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-04T07:06:36Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:b263ff24-3b6a-4038-b983-c0a2fe696522 -->\n\n- [PointModel.php:70–73 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Model/PointModel.php#L70-L73>) — The Point Actions API uses the point:points permission set.\n- [PointPermissions.php:19 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Security/Permissions/PointPermissions.php#L19>) — point:points has the standard view, edit, create, delete, publish, and full levels, with no own or other split.\n- [Points.php:17–23 · f403a87](<https://github.com/mautic/api-library/blob/f403a8703ba40a63853986c7979065e3dc86f77e/lib/Api/Points.php#L17-L23>) — The Mautic API library context for Point Actions is points.\n- [config.php:46–55 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Config/config.php#L46-L55>) — Point Actions use the standard /points endpoints plus GET /points/actions/types.\n- [Point.php:189–213 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Entity/Point.php#L189-L213>) — Responses include id, name, category, type, description, publishUp, publishDown, delta, properties, repeatable, and projects.\n- [ApiSubscriber.php:37–56 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ProjectBundle/EventListener/ApiSubscriber.php#L37-L56>) — Each item in projects contains only the Project's id and name.\n- [PointType.php:103–112 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Form/Type/PointType.php#L103-L112>) — The group parameter sets the Point Group, but the API metadata doesn't serialize it.\n- [PointActionUrlHitType.php:20–106 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PageBundle/Form/Type/PointActionUrlHitType.php#L20-L106>) — url.hit properties are page_url, page_hits, and time values with unit keys that Mautic stores as seconds.\n- [PointEventHelper.php:15–29 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/EmailBundle/Helper/PointEventHelper.php#L15-L29>) — An empty emails array makes an email.open or email.send Point Action apply to any Email.\n- [FetchCommonApiController.php:163–211 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L163-L211>) — The list endpoint reads search, start, limit, orderBy, orderByDir, published, and minimal query parameters.\n- [CommonRepository.php:1393–1403 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Entity/CommonRepository.php#L1393-L1403>) — orderBy goes into a Doctrine ORM query, so it takes property names such as dateAdded.\n- [FetchCommonApiController.php:192–196 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L192-L196>) — minimal switches to the list serializer group, which drops the detail-only properties.\n- [Point.php:96–100 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Entity/Point.php#L96-L100>) — delta defaults to 0 and accepts values in the integer range.\n- [PointType.php:88–101 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Form/Type/PointType.php#L88-L101>) — The create form has no properties field, because a new Point Action has no type yet.\n- [CommonApiController.php:526–544 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L526-L544>) — Without publish permission, create forces isPublished off and edits ignore isPublished, publishUp, and publishDown.\n- [Point.php:175–184 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Entity/Point.php#L175-L184>) — name, type, and delta have NotBlank constraints, and delta has an integer Range constraint.\n- [FetchCommonApiController.php:344–347 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L344-L347>) — Batch create always starts from a new Point Action, so an id in the object doesn't update one.\n- [CommonApiController.php:274–330 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L274-L330>) — Batch create returns 201 with a statusCodes array and an errors object for failed items.\n- [CommonApiController.php:561 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Controller/CommonApiController.php#L561>) — PUT submits the form with clearMissing, so fields left out of the request reset.\n- [PointType.php:88–101 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Form/Type/PointType.php#L88-L101>) — Edit builds the properties form from the Point Action's saved type.\n- [BatchIdToEntityHelper.php:68–77 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/ApiBundle/Helper/BatchIdToEntityHelper.php#L68-L77>) — Batch requests that mix found and missing IDs call getPreviousId, which Point Actions don't have.\n- [FormModel.php:296–312 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/CoreBundle/Model/FormModel.php#L296-L312>) — Deleting a Point Action clears its ID, so the delete response shows id as null.\n- [PointApiController.php:62–75 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Controller/Api/PointApiController.php#L62-L75>) — GET /points/actions/types requires point:points:view and returns pointActionTypes keyed by type.\n- [Point.php:183 · 0e82d25](<https://github.com/mautic/mautic/blob/0e82d25814b25cb3d72920c8f96f47d67d99a627/app/bundles/PointBundle/Entity/Point.php#L183>) — delta must fall between -2147483648 and 2147483647.\n\n<!-- promptless-comment:v1:b263ff24-3b6a-4038-b983-c0a2fe696522 -->",
+        "thread": 4796593039
+      }
+    ],
+    "rawCodeComments": [],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:34:32Z",
+        "requested_reviewer": null,
+        "requested_team": {
+          "slug": "education-team-leaders"
+        }
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:34:33Z",
+        "requested_reviewer": {
+          "login": "adiati98"
+        },
+        "requested_team": null
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-07-10T09:34:33Z",
+        "requested_reviewer": {
+          "login": "favour-chibueze"
         },
         "requested_team": null
       }
