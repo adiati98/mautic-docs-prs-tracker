@@ -287,6 +287,7 @@ async function fetchCodePR(repo, number, { quietNotFound = false } = {}) {
 			console.error(`Error fetching code PR ${repo}#${number}:`, e.message)
 		}
 		return {
+			notFound: e.statusCode === 404,
 			merged: false,
 			mergedAt: null,
 			state: "open",
@@ -1833,11 +1834,14 @@ async function main() {
 		let codeBaseBranch = null
 		let codeReleaseBranches = []
 
-		if (appPRData) {
+		// Many docs PRs have no code PR, so a number GitHub cannot find is
+		// treated the same way instead of being shown as an open code PR. Only
+		// a 404 counts: after any other error the link is kept.
+		const codePR = appPRData && (await fetchCodePR(appPRData.repo, appPRData.number))
+		if (codePR && !codePR.notFound) {
 			appPRRepo = appPRData.repo
 			appPRNumber = appPRData.number
 			appPRUrl = `https://github.com/${appPRRepo}/pull/${appPRNumber}`
-			const codePR = await fetchCodePR(appPRRepo, appPRNumber)
 			codeMerged = codePR.merged
 			codeMergedDate = codePR.mergedAt
 			codeClosed = codePR.state === "closed" && !codePR.merged
