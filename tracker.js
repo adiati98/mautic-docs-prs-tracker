@@ -2419,6 +2419,9 @@ async function main() {
 		// un-milestoned PR still surfaces the missing piece instead of
 		// jumping straight to "review this docs PR".
 		let category
+		// Only a docs PR with a linked code PR needs a milestone. Without one
+		// there is no code release to match it to.
+		const needsMilestone = !effectiveHasMilestone && appPRNumber !== null
 		if (codeClosed) {
 			category = "needs-close-docs-pr"
 		} else if (
@@ -2510,8 +2513,8 @@ async function main() {
 				else category = "blocked-no-code-pr"
 			}
 		} else if (
-			!effectiveHasMilestone &&
-			!(appPRNumber && codeMerged && !wrongBranchFlag)
+			needsMilestone &&
+			!(codeMerged && !wrongBranchFlag)
 		) {
 			// A missing milestone blocks triage-first the way it always has —
 			// *except* when the code PR has already merged and its branch
@@ -2570,7 +2573,7 @@ async function main() {
 				else if (daysSincePing >= FOLLOWUP_DAYS) category = "needs-followup"
 				else category = "waiting-code-author-response"
 			}
-		} else if (effectiveHasMilestone && !operatorReviewDone) {
+		} else if (!operatorReviewDone) {
 			category = "needs-operator-review"
 		} else if (operatorReviewDone && appPRNumber && !codeMerged) {
 			// Code PR still open — don't start any clock, just wait.
@@ -2609,7 +2612,7 @@ async function main() {
 		// Suppressed for a confirmed backport — the milestone belongs to the
 		// parent, which is where the code PR's milestone/branch logic already
 		// points; asking for one here would just be asking for a duplicate.
-		const missingMilestoneFlag = !effectiveHasMilestone && backportParent === null
+		const missingMilestoneFlag = needsMilestone && backportParent === null
 
 		// §3b — when this docs PR actually became reviewable, not when it was
 		// opened. Promptless opens docs PRs as drafts while the code PR is
@@ -6866,7 +6869,7 @@ ${pageNavHtml("guide")}
     <table class="guide-table">
       <thead><tr><th scope="col">Color</th><th scope="col">Meaning</th></tr></thead>
       <tbody>
-        <tr><td><span class="chip setup">Setup &amp; triage</span></td><td>A brand-new PR that still needs a milestone.</td></tr>
+        <tr><td><span class="chip setup">Setup &amp; triage</span></td><td>A brand-new PR with a linked code PR that still needs a milestone.</td></tr>
         <tr><td><span class="chip nudge1">Ask</span> <span class="chip nudge2">Follow up</span> <span class="chip nudge3">Escalate</span></td><td>The same color family, getting more intense the longer it's been quiet: a first ask, then a follow-up, then escalating to the Core Team.</td></tr>
         <tr><td><span class="chip act">Review / respond</span></td><td>Needs your direct attention: reviewing a standalone PR, checking an author's response, or looking at a note left after approval.</td></tr>
         <tr><td><span class="chip finish">Finish &amp; merge</span></td><td>The finish line: a final review before merging, removing a label that's no longer needed, marking a docs PR ready after its code PR merged, or an approval that's ready to go.</td></tr>
