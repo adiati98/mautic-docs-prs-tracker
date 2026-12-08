@@ -1822,6 +1822,39 @@ async function main() {
 				appPRData = extractAppPR(inheritedBackportParent.body, pr.sourceRepo)
 			}
 		}
+		// A backport's description can name a related code PR before its own
+		// one, so first-mention-wins picks the wrong one. When it names several,
+		// the parent's code PR wins — but only if this description names it
+		// too. Trigger Events already answer this, so they are left alone.
+		const namedCodePRs = explicitCodePRMentions(pr.body || "", pr.sourceRepo)
+		const sameCodePR = (a, b) => a.repo === b.repo && a.number === b.number
+		if (
+			appPRData &&
+			!inheritedBackportParent &&
+			triggerEventsSection(pr.body) === null &&
+			namedCodePRs.some((named) => !sameCodePR(named, appPRData))
+		) {
+			const parent = await findBackportParent({
+				repo: pr.sourceRepo,
+				number: pr.number,
+				title: pr.title,
+				body: pr.body,
+				baseBranch,
+				expectedBranch: null,
+				createdAt: pr.created_at,
+				allowTitleMatch: !isDependabotPR && !isManualDependencyBackport,
+				allowPortAloneWord: !isDependabotPR && !isManualDependencyBackport,
+			})
+			const parentCodePR = parent && extractAppPR(parent.body, pr.sourceRepo)
+			if (
+				parentCodePR &&
+				!sameCodePR(parentCodePR, appPRData) &&
+				namedCodePRs.some((named) => sameCodePR(named, parentCodePR))
+			) {
+				appPRData = parentCodePR
+				inheritedBackportParent = parent
+			}
+		}
 		let appPRRepo = null
 		let appPRNumber = null
 		let appPRUrl = null
@@ -2592,6 +2625,15 @@ async function main() {
 		// already promoted this PR straight to ready-to-merge instead.
 		if (backportParent !== null && !backportParentMerged && !codeClosed) {
 			category = "waiting-backport-parent"
+		}
+
+		// Once the parent is merged, the code author has already had their say
+		// on this text there, so the copy never starts a review clock of its
+		// own. The row keeps only its "Merge" chip (finalReviewActionable). A
+		// maintainer who tags or escalates on the copy itself is asking for
+		// something new, so that clock is left running.
+		if (backportParentMerged && !codeClosed && !escalationRequest && !hasHumanPingSinceApproval) {
+			category = "monitoring"
 		}
 
 		// Independent flag: the code PR merged but you haven't formally
