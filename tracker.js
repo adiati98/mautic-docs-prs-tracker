@@ -3820,7 +3820,7 @@ function resolveSiblingReminders(prData) {
 //
 // It counts as approved when any listed contributor approved it on GitHub
 // (they review each other's PRs too), or when it has the content-approved
-// label. "Updated after approval" means the PR's current commit is not the
+// label. "updatedAfterApproval" means the PR's current commit is not the
 // one the latest contributor approval was given on.
 //
 // "Waiting on" is per approver. It looks at what happened after the
@@ -6261,8 +6261,8 @@ ${bodyHtml}
 // Temporary Mautic privacy project page (see PRIVACY_PROJECT_LOGINS and
 // resolvePrivacyProject). Shared with the contributors themselves, so it
 // speaks to them and has no label task. Grouped by
-// code PR author, then "Waiting for review" / "Updated after approval" /
-// "Approved, waiting to merge",
+// code PR author, then "Waiting for review" / "Updated or waiting for a reply
+// after approval" / "Approved, waiting to merge",
 // then docs repo. When the project ends, delete this function, its call in
 // main(), resolvePrivacyProject, its PAGE_NAV entry, the
 // report's count line, and the page's lines in the workflow.
@@ -6378,8 +6378,11 @@ function generatePrivacyHTML(prData, { now }) {
   </section>`
 		}
 		const waiting = prs.filter((r) => !r.pp.approved)
-		const updated = prs.filter((r) => r.pp.approved && r.pp.updatedAfterApproval)
-		const approved = prs.filter((r) => r.pp.approved && !r.pp.updatedAfterApproval)
+		// A row needs the approver again when the PR got new commits, or when
+		// someone is waiting for their reply, even with no new commit.
+		const needsLook = (r) => r.pp.updatedAfterApproval || r.waitingOn.length > 0
+		const followUp = prs.filter((r) => r.pp.approved && needsLook(r))
+		const approved = prs.filter((r) => r.pp.approved && !needsLook(r))
 		return `
   <section class="author-group" id="${anchor}">
     <div class="author-head">
@@ -6391,10 +6394,10 @@ function generatePrivacyHTML(prData, { now }) {
 			waiting,
 			"Nothing waiting for review. 🎉",
 		)}${renderStatusGroup(
-			"Updated after approval",
-			updated,
-			"No approved docs PR has changed since its approval.",
-		)}${renderStatusGroup("Approved, waiting to merge", approved, "Nothing approved yet.")}
+			"Updated or waiting for a reply after approval",
+			followUp,
+			"No approved docs PR has changed or is waiting for a reply.",
+		)}${renderStatusGroup("Approved, waiting to merge", approved, "Nothing waiting to merge.")}
   </section>`
 	}
 
@@ -6460,7 +6463,7 @@ ${pageNavHtml("privacy")}
     <p class="intro-lead">How this page works:</p>
     <ul>
       <li><b>Waiting for review</b>: nobody in the project has approved this docs PR yet.</li>
-      <li><b>Updated after approval</b>: the docs PR changed after it was approved. Please take another look, and approve again if it's still correct.</li>
+      <li><b>Updated or waiting for a reply after approval</b>: after the approval, the docs PR changed, or someone is waiting for a reply (see 👀 below). Please take another look. Reply to any question, and approve again if the docs changed and are still correct.</li>
       <li><b>Approved, waiting to merge</b>: one of you approved it, or the Education Team added the <code>${escapeHtml(CONTENT_APPROVED_LABEL)}</code> label once you approved to keep the record in case it gets dismissed. It stays here until it's merged.</li>
       <li><b>👀 X is waiting on you</b>: after an approval, someone asked for a re-review, tagged you, or replied in a review thread you wrote in. Please reply, or approve again. It goes away once you do. Bots don't count. If the comment is on another copy of the docs PR (a backport or another branch), that copy gets its own row, marked "Copy of #…".</li>
       <li><b>Draft</b>: the code PR is not merged yet, so the docs can still change.</li>
