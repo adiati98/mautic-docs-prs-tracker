@@ -731,6 +731,13 @@ function extractFirstBareReference(text) {
 	return m ? Number(m[1]) : null
 }
 
+// The same-repo PR a description says it follows up ("Follow-up to #1076").
+// Only the bare "#123" form counts, so a code repo's PR is never picked up.
+function extractFollowUpNumber(text) {
+	const m = (text || "").match(/\bfollow[-\s]?up\s+(?:to|of|for)\s+#(\d+)/i)
+	return m ? Number(m[1]) : null
+}
+
 // Signal 3's lookup: PRs in the same repo whose title matches this one's.
 // The parent is usually merged and closed by the time a backport exists, so
 // it isn't in this run's open-PR data — hence the search call. GitHub's
@@ -1961,7 +1968,18 @@ async function main() {
 						allowPortAloneWord: !isDependabotPR && !isManualDependencyBackport,
 					})
 				: null)
-		const wrongBranchFlag = mismatchedBranch && backportParent === null
+		// A follow-up corrects docs that are already published, so it belongs
+		// on the branch of the PR it follows — even when the code fix landed
+		// on an older line and reached this one by a merge forward.
+		const followedNumber =
+			mismatchedBranch && backportParent === null ? extractFollowUpNumber(pr.body) : null
+		const followed = followedNumber
+			? await fetchCodePR(pr.sourceRepo, followedNumber, { quietNotFound: true })
+			: null
+		const followUpOnSameBranch =
+			followed !== null && followed.merged && followed.baseBranch === baseBranch
+		const wrongBranchFlag =
+			mismatchedBranch && backportParent === null && !followUpOnSameBranch
 		// Can't retarget onto a branch that doesn't exist — the branch has to
 		// be cut in the docs repo first. Only meaningful alongside
 		// wrongBranchFlag, since a PR already sitting on the expected branch
@@ -1987,7 +2005,7 @@ async function main() {
 			codeExpectedBranch !== null &&
 			docsMilestoneBranch !== null &&
 			docsMilestoneBranch !== codeExpectedBranch &&
-			!(backportParent !== null && docsMilestoneBranch === baseBranch)
+			!((backportParent !== null || followUpOnSameBranch) && docsMilestoneBranch === baseBranch)
 		const codeMilestoneAdvisoryFlag = wrongBranchFlag || docsMilestoneWrongFlag
 
 		// Raw lists keep the bots (needed by the community detector); the human
