@@ -52251,7 +52251,7 @@
   },
   "mautic/user-documentation#1282": {
     "docsUpdatedAt": "2026-12-07T16:38:14Z",
-    "codeUpdatedAt": "2026-12-09T19:48:56Z",
+    "codeUpdatedAt": "2026-12-09T20:29:22Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -52306,6 +52306,15 @@
         "submitted_at": "2026-12-07T16:31:26Z",
         "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n## Actionable comments\n\n<details>\n<summary><sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/outside-diff-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/outside-diff.svg\" /><img width=\"107\" height=\"16\" alt=\"Outside diff\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/outside-diff.svg\" /></picture></sub> 1</summary>\n<br>\n\n<dl><dd>\n<ol>\n<li><div><strong>Do not show an empty Overview tab for campaigns.</strong></div>\n<div><code>app/bundles/MarketplaceBundle/Resources/views/Package/detail.html.twig</code>, lines <code>188–189</code> · <strong>🎯 Functional Correctness</strong> · <strong>⚡ Quick win</strong></div>\n<div>For <code>mautic-resource</code> packages, <code>details--tab_overview.html.twig</code> now renders no content. Its only remaining block excludes that package type. This tab list still selects Overview by default, so campaign pages open an empty pane.</div>\n<div>Omit Overview for resource packages and let Details become the first tab. Keep Overview for packages that show CLI instructions.</div>\n<!-- cr-comment:v1:eaa7b1debb828b64cb5cd41b --></li>\n</ol>\n</dd></dl>\n</details>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=7b107629-8ba6-4737-a493-8d735b0910a2 attempt=fc4725bd-0af1-4172-a6fe-fb2f917c1c20 batch=1/1 -->",
         "commit_id": "3a1cf1f3b836d046ca54c04b44e7319b2e8d551e"
+      },
+      {
+        "user": {
+          "login": "vukovicpredrag"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-09T20:29:22Z",
+        "body": "",
+        "commit_id": "6f5d5081d49a8064202fbe7d449b75a04a30cd73"
       }
     ],
     "rawReviewRequests": [],
@@ -52313,7 +52322,7 @@
   },
   "mautic/user-documentation#1281": {
     "docsUpdatedAt": "2026-12-07T16:36:42Z",
-    "codeUpdatedAt": "2026-12-09T19:48:56Z",
+    "codeUpdatedAt": "2026-12-09T20:29:22Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -52368,6 +52377,15 @@
         "submitted_at": "2026-12-07T16:31:26Z",
         "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n## Actionable comments\n\n<details>\n<summary><sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/outside-diff-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/outside-diff.svg\" /><img width=\"107\" height=\"16\" alt=\"Outside diff\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/outside-diff.svg\" /></picture></sub> 1</summary>\n<br>\n\n<dl><dd>\n<ol>\n<li><div><strong>Do not show an empty Overview tab for campaigns.</strong></div>\n<div><code>app/bundles/MarketplaceBundle/Resources/views/Package/detail.html.twig</code>, lines <code>188–189</code> · <strong>🎯 Functional Correctness</strong> · <strong>⚡ Quick win</strong></div>\n<div>For <code>mautic-resource</code> packages, <code>details--tab_overview.html.twig</code> now renders no content. Its only remaining block excludes that package type. This tab list still selects Overview by default, so campaign pages open an empty pane.</div>\n<div>Omit Overview for resource packages and let Details become the first tab. Keep Overview for packages that show CLI instructions.</div>\n<!-- cr-comment:v1:eaa7b1debb828b64cb5cd41b --></li>\n</ol>\n</dd></dl>\n</details>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=7b107629-8ba6-4737-a493-8d735b0910a2 attempt=fc4725bd-0af1-4172-a6fe-fb2f917c1c20 batch=1/1 -->",
         "commit_id": "3a1cf1f3b836d046ca54c04b44e7319b2e8d551e"
+      },
+      {
+        "user": {
+          "login": "vukovicpredrag"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-09T20:29:22Z",
+        "body": "",
+        "commit_id": "6f5d5081d49a8064202fbe7d449b75a04a30cd73"
       }
     ],
     "rawReviewRequests": [],
