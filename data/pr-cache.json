@@ -943,119 +943,9 @@
     ],
     "readyForReviewAt": null
   },
-  "mautic/developer-documentation-new#1002": {
-    "docsUpdatedAt": "2026-12-07T15:04:45Z",
-    "codeUpdatedAt": null,
-    "rawDocsReviews": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-12-04T08:31:06Z",
-        "body": "",
-        "commit_id": "6dca9e4ade1b393703f8bc263a0f3da27cdb15ba"
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-12-07T14:45:16Z",
-        "body": "",
-        "commit_id": "ead509439047aca861e9ddbccccce4ed06569f3d"
-      }
-    ],
-    "rawDocsComments": [
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-12-04T10:08:40Z",
-        "body": "@promptless-for-oss Thanks for the port. The Role code in 8.x has the same logic as 7.x, and the page matches the code for the routes, permissions, properties, and the 500 and 428 behaviours.\r\n\r\nOne thing to check before merge: in 8.x, `CommonApiController::processBatchForm()` no longer removes a failed item from the `entities` array. In 7.x, it does. A batch create or edit response may therefore list a Role that failed, in the `roles` array. Please run a batch create with one invalid Role (for example, without `name`) and a batch edit with one failing item on 8.x. Then compare the `roles`, `statusCodes` and `errors` in the response with the sentences on this page. If they differ, please update the page for 8.0. If they match, please say so in the PR description.\r\n\r\nAfter that, please make sure the wording of the batch delete text matches the 7.2 page once that page is final."
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-04T10:08:58Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/1002#issuecomment-7408298170)\n\n<!-- promptless-comment-body:v1:d4afa5fe-43da-4b2e-90ac-c0ad4b25c12b -->\n\nThanks, Ayu. I'm running a batch create with one invalid Role and a batch edit with one failing item on 8.x, and comparing `roles`, `statusCodes` and `errors` with this page. I'll update the 8.0 page if they differ, or say so in the PR description if they match. Then I'll match the batch delete text to the final 7.2 wording and reply here with the results.\n\n<!-- promptless-comment:v1:d4afa5fe-43da-4b2e-90ac-c0ad4b25c12b -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-04T10:26:20Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/1002#issuecomment-7408298170)\n\n<!-- promptless-comment-body:v1:4d01f3bf-78f3-4b00-be29-b05986531dc5 -->\n\nYou're right about the code, and only batch edit is affected. I tested both cases on `8.x` (commit `970563ca5b`).\n\n* **Batch create, second Role without `name`:** the request returned `201`, with `statusCodes` `[201,400,201]` and an `errors` entry at index `1` ('name: A name is required.'). `roles` lists only the two Roles Mautic created, keyed `\"0\"` and `\"2\"`. This matches the page, so the create text is unchanged, and the PR description now says so.\n* **Batch `PATCH` edit, second Role with an empty `name`:** the request returned `200`, with `statusCodes` `[200,400]` and an `errors` entry at index `1`. `roles` still lists the second Role with the request values (`\"name\": null`), even though Mautic didn't save it. The page didn't say this, so \"Edit batch Roles\" now has a sentence about it, written for Mautic 8 only, without comparing to Mautic 7.\n\nThe 7.x branches don't get this sentence, because the 7.x code removes failed items. The 8.0 batch delete text now matches the final 7.2 wording.\n\n\n<!-- promptless-comment:v1:4d01f3bf-78f3-4b00-be29-b05986531dc5 -->"
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-12-07T14:40:54Z",
-        "body": "@promptless-for-oss please update this branch with the base branch"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-07T14:41:17Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/1002#issuecomment-7485512105)\n\n<!-- promptless-comment-body:v1:261bb75e-e4fc-4ecb-8015-86ddf1acb9b0 -->\n\nThanks @adiati98, I'm updating this branch with the base branch now and will reply here when it's done.\n\n<!-- promptless-comment:v1:261bb75e-e4fc-4ecb-8015-86ddf1acb9b0 -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-07T14:42:58Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/1002#issuecomment-7485512105)\n\n<!-- promptless-comment-body:v1:106fc674-4f40-40bc-a4b5-7ecdf7aa3b12 -->\n\n@adiati98 Done. I merged `8.0` into this branch and there were no conflicts. The only new changes come from #994 (the Gauge component page and its `index.rst` entry), and the Roles page itself is unchanged.\n\n<!-- promptless-comment:v1:106fc674-4f40-40bc-a4b5-7ecdf7aa3b12 -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-07T14:57:55Z",
-        "body": "<!-- promptless:ci-status -->\nThe `build` check failed again on commit `ead5094`, and this PR didn't cause it. The Sphinx build finishes, but the link-check step (`make checklinks`) fails on three `mau.tc` short links because the domain doesn't resolve:\n\n* `https://mau.tc/tester` in `index.rst`, line 55\n* `https://mau.tc/contribute` in `index.rst`, line 57\n* `https://mau.tc/marketplace-allowlist` in `marketplace/allowlist_what_and_why.rst`, line 12\n\nThe only file this PR changes is `docs/rest_api/roles.rst`, and none of these links are in it. The GitHub `429` rate limits from the earlier run passed this time after the checker waited. #1004 and #1006 on `8.0` fail on the same three links. This branch is up to date with `8.0`, so merging the base won't help. The `prose` check passes.\n\nThe `build` check is expected to keep failing on every `8.0` PR until one of these happens:\n\n* `mau.tc` resolves again\n* `r'^https://mau\\.tc/'` is added to `linkcheck_ignore` in `docs/conf.py`\n* the three short links are replaced with the pages they point to\n\nI left this branch unchanged."
-      }
-    ],
-    "rawDocsReviewComments": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-04T08:31:06Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:760d6f7c-d72c-4de4-bf8d-c08af09cd564 -->\n\n- [UserPermissions.php:25 · 970563c](<https://github.com/mautic/mautic/blob/970563ca5bd3cd1ec7faf5c622ce0734797abc77/app/bundles/UserBundle/Security/Permissions/UserPermissions.php#L25>) — Roles use the user:roles permission set with view, edit, create, delete, and full levels.\n- [FormModel.php:294 · 970563c](<https://github.com/mautic/mautic/blob/970563ca5bd3cd1ec7faf5c622ce0734797abc77/app/bundles/CoreBundle/Model/FormModel.php#L294>) — Mautic sets dateModified only when it's empty, so edits don't update it.\n- [Api.php:361–370 · 3c8e071](<https://github.com/mautic/api-library/blob/3c8e071e2107e1c88203809dcb800ce093f638a9/lib/Api/Api.php#L361-L370>) — The API library's getList() sends its publishedOnly argument as a publishedOnly query parameter.\n- [FetchCommonApiController.php:148 · 970563c](<https://github.com/mautic/mautic/blob/970563ca5bd3cd1ec7faf5c622ce0734797abc77/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L148>) — The list endpoint reads the published parameter to filter by isPublished, not publishedOnly.\n- [FetchCommonApiController.php:173 · 970563c](<https://github.com/mautic/mautic/blob/970563ca5bd3cd1ec7faf5c622ce0734797abc77/app/bundles/ApiBundle/Controller/FetchCommonApiController.php#L173>) — Mautic accepts minimal, and a local test showed the Roles response doesn't change with it.\n- [RoleModel.php:111 · 970563c](<https://github.com/mautic/mautic/blob/970563ca5bd3cd1ec7faf5c622ce0734797abc77/app/bundles/UserBundle/Model/RoleModel.php#L111>) — Deleting a Role that still has Users throws a 428 Precondition Required error.\n- [CommonApiController.php:100 · 970563c](<https://github.com/mautic/mautic/blob/970563ca5bd3cd1ec7faf5c622ce0734797abc77/app/bundles/ApiBundle/Controller/CommonApiController.php#L100>) — Batch delete catches only dependency errors, so a Role with Users stops the request with 428.\n- [RoleApiController.php:61 · 970563c](<https://github.com/mautic/mautic/blob/970563ca5bd3cd1ec7faf5c622ce0734797abc77/app/bundles/UserBundle/Controller/Api/RoleApiController.php#L61>) — Mautic replaces a Role's permissions only when the edit request includes rawPermissions.\n- [config.php:57–62 · 970563c](<https://github.com/mautic/mautic/blob/970563ca5bd3cd1ec7faf5c622ce0734797abc77/app/bundles/UserBundle/Config/config.php#L57-L62>) — Mautic registers /roles as a standard API entity with get, list, new, edit, delete, and batch routes.\n- [CommonApiController.php:93–96 · 970563c](<https://github.com/mautic/mautic/blob/970563ca5bd3cd1ec7faf5c622ce0734797abc77/app/bundles/ApiBundle/Controller/CommonApiController.php#L93-L96>) — Batch delete records a 403 error per Role without delete access and still returns 200 OK.\n\n<!-- promptless-comment:v1:760d6f7c-d72c-4de4-bf8d-c08af09cd564 -->",
-        "thread": 4797348257
-      }
-    ],
-    "rawCodeComments": [],
-    "rawCodeReviews": [],
-    "rawReviewRequests": [
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-04T08:31:04Z",
-        "requested_reviewer": null,
-        "requested_team": {
-          "slug": "education-team-leaders"
-        }
-      },
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-04T08:31:04Z",
-        "requested_reviewer": {
-          "login": "adiati98"
-        },
-        "requested_team": null
-      }
-    ],
-    "readyForReviewAt": null
-  },
   "mautic/developer-documentation-new#992": {
     "docsUpdatedAt": "2026-12-03T15:24:16Z",
-    "codeUpdatedAt": "2026-12-08T15:13:32Z",
+    "codeUpdatedAt": "2026-12-09T10:38:31Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -1132,7 +1022,7 @@
   },
   "mautic/developer-documentation-new#991": {
     "docsUpdatedAt": "2026-12-03T15:23:57Z",
-    "codeUpdatedAt": "2026-12-08T15:14:28Z",
+    "codeUpdatedAt": "2026-12-09T10:38:18Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -1186,7 +1076,7 @@
           "login": "coderabbitai[bot]"
         },
         "created_at": "2026-11-26T16:59:36Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18405?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: 430806397cbd0d08d021283174146d395262c497\n> - Latest commit, not reviewed: 33f53b85bf082205d5cefb774f8384936ee06b1c\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nClient and company lifecycle subscribers now use generic core entity events. They retrieve entities with `getEntity()` and check their type before continuing existing handling. The client and company models no longer define custom lifecycle dispatch overrides. Client lifecycle event classes and company pre-save, post-save, pre-delete, and post-delete event classes were removed. Tests and upgrade notes were updated.\n\n**Suggested labels:** `refactoring`, `bc-break`, `automated-tests`, `plugin`, `companies`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"430806397cbd0d08d021283174146d395262c497\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Refactor\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · previous review <code>43080</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `43080`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"430806397cbd0d08d021283174146d395262c497\",\"coveredCommitId\":\"430806397cbd0d08d021283174146d395262c497\",\"kind\":\"reviewed\"} -->\n\nThis change moves client and company lifecycle handling to generic entity events and keeps the existing behavior. No merge-blocking risk was identified.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18405)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18405?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: 430806397cbd0d08d021283174146d395262c497\n> - Latest commit, not reviewed: 13a99ad50cc9a78c19218b7ddc4207a3ddf17f28\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nClient and company lifecycle subscribers now use generic core entity events. They retrieve entities with `getEntity()` and check their type before continuing existing handling. The client and company models no longer define custom lifecycle dispatch overrides. Client lifecycle event classes and company pre-save, post-save, pre-delete, and post-delete event classes were removed. Tests and upgrade notes were updated.\n\n**Suggested labels:** `refactoring`, `bc-break`, `automated-tests`, `plugin`, `companies`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"430806397cbd0d08d021283174146d395262c497\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Refactor\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · previous review <code>43080</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `43080`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"430806397cbd0d08d021283174146d395262c497\",\"coveredCommitId\":\"430806397cbd0d08d021283174146d395262c497\",\"kind\":\"reviewed\"} -->\n\nThis change moves client and company lifecycle handling to generic entity events and keeps the existing behavior. No merge-blocking risk was identified.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18405)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
       },
       {
         "user": {
@@ -53499,7 +53389,7 @@
     "readyForReviewAt": null
   },
   "mautic/developer-documentation-new#1016": {
-    "docsUpdatedAt": "2026-12-09T10:03:58Z",
+    "docsUpdatedAt": "2026-12-09T10:09:52Z",
     "codeUpdatedAt": null,
     "rawDocsReviews": [
       {
@@ -53518,7 +53408,7 @@
           "login": "promptless-for-oss"
         },
         "created_at": "2026-12-09T09:57:02Z",
-        "body": "<!-- promptless:ci-status -->\nCI: the `build` check on commit `4a20a88` fails only because of three links, not because of the Mail helper page. The link-check step (`make checklinks`) can't resolve the `mau.tc` domain for three short links:\n- `https://mau.tc/tester` (line 55) and `https://mau.tc/contribute` (line 57) in `index.rst`\n- `https://mau.tc/marketplace-allowlist` (line 12) in `marketplace/allowlist_what_and_why.rst`\n\nThe Mail helper page builds without warnings. The check will pass once `mau.tc` resolves again, or once a maintainer replaces those links on the base branch.\n\n`e025249` updates the page after testing on a Mautic 7.x instance:\n- **Asset downloads:** a send raises the Asset's download count unless **Record aggregate analytics** is off. Mautic writes a download record only during a web request, and only when the Asset's **Track downloads** setting is on and Mautic can track the request. That record has an empty Asset ID. These settings don't exist in 7.2, so the 7.3 page differs from the 7.2 page here.\n- **Contact field tokens:** without a Contact, `{contactfield=firstname}` stays as written.\n- **Missing `setIdHash()`:** `createEmailStat()` still creates a stat, with an empty tracking hash.\n"
+        "body": "<!-- promptless:ci-status -->\nCI: the `build` check on commit `e025249` fails only because of three links. The Mail helper page didn't cause it. The link-check step (`make checklinks`) can't resolve the `mau.tc` domain for three short links:\n- `https://mau.tc/tester` (line 55) and `https://mau.tc/contribute` (line 57) in `index.rst`\n- `https://mau.tc/marketplace-allowlist` (line 12) in `marketplace/allowlist_what_and_why.rst`\n\nThis PR changes only `plugin_services/mail_helper.rst`, which builds without warnings. The other warnings in the log come from pages this PR doesn't touch. Other PR branches fail on the same three links. The check passes once `mau.tc` resolves again, or once a maintainer replaces those links on the base branch. Re-running it before then won't help. The same failure hit the earlier commit `4a20a88`. The `prose` (Vale) check passes.\n\n`e025249` updates the page after testing on a Mautic 7.x instance:\n- **Asset downloads:** a send raises the Asset's download count unless **Record aggregate analytics** is off. Mautic writes a download record only during a web request, and only when the Asset's **Track downloads** setting is on and Mautic can track the request. That record has an empty Asset ID. These settings don't exist in 7.2, so the 7.3 page differs from the 7.2 page here.\n- **Contact field tokens:** without a Contact, `{contactfield=firstname}` stays as written.\n- **Missing `setIdHash()`:** `createEmailStat()` still creates a stat, with an empty tracking hash."
       }
     ],
     "rawDocsReviewComments": [
@@ -53690,7 +53580,7 @@
     "readyForReviewAt": null
   },
   "mautic/developer-documentation-new#1013": {
-    "docsUpdatedAt": "2026-12-09T10:03:45Z",
+    "docsUpdatedAt": "2026-12-09T10:10:22Z",
     "codeUpdatedAt": null,
     "rawDocsReviews": [
       {
@@ -53709,7 +53599,7 @@
           "login": "promptless-for-oss"
         },
         "created_at": "2026-12-09T09:51:04Z",
-        "body": "<!-- promptless:ci-status -->\nCI: the `build` check failed on commit `3a6edd9`. This PR didn't cause it.\n\nThe check fails in its link-check step (`make checklinks`) on three `mau.tc` short links: `https://mau.tc/tester` and `https://mau.tc/contribute` in `index.rst`, and `https://mau.tc/marketplace-allowlist` in `marketplace/allowlist_what_and_why.rst`. The CI runner can't resolve the `mau.tc` domain. This PR only changes `plugin_services/mail_helper.rst`, which has no links, and the same three errors fail `build` on other PRs since at least 2026-12-08. The check passes again once `mau.tc` resolves, or once those three links are replaced with their full URLs. The `prose` (Vale) check passes."
+        "body": "<!-- promptless:ci-status -->\nCI: the `build` check failed on commit `4fbb16d`. This PR didn't cause it.\n\nThe \"Build docs\" step passes. Only the link-check step (`make checklinks`) fails, on three `mau.tc` short links the CI runner can't resolve:\n- `https://mau.tc/tester` (line 55) and `https://mau.tc/contribute` (line 57) in `index.rst`\n- `https://mau.tc/marketplace-allowlist` (line 12) in `marketplace/allowlist_what_and_why.rst`\n\nThis PR only changes `plugin_services/mail_helper.rst`, which has no warnings or broken links in the log. The branch is up to date with `8.0`, so merging `8.0` won't help. The same three errors fail `build` on other PRs since at least 2026-12-08, and they also failed the earlier commit `3a6edd9`. The check passes again once `mau.tc` resolves, or once those three links are replaced with their full URLs. The `prose` (Vale) check passes."
       }
     ],
     "rawDocsReviewComments": [
