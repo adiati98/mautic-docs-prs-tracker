@@ -3844,6 +3844,18 @@ function resolveBackportRelationships(prData) {
 			parent.backportChildNumbers.push(pr.number)
 			parent.backportChildBranches.push(pr.baseBranch)
 		}
+		// A maintainer who asked the code author on the original has asked for
+		// its copy too, so the copy says "reminded" as well. Skipped when the
+		// copy's own "waiting on the author to reply" chip already says it.
+		const askedOnParent =
+			parent?.pingEverSent && parent.lastPingActor !== PROMPTLESS && !pr.codeClosed
+		const parentStillWaiting =
+			pr.category === "waiting-backport-parent" &&
+			(REMINDER_ELIGIBLE_CATEGORIES.has(parent?.category) ||
+				parent?.category === "needs-check-author-response") &&
+			parent.category !== "needs-remind-code-author" &&
+			!parent.finalReviewActionable
+		if (askedOnParent && !parentStillWaiting) pr.remindedWhileOpen = true
 		if (pr.category !== "waiting-backport-parent" || !parent) continue
 		if (parent.finalReviewActionable) {
 			pr.backportParentApproved = "ready"
