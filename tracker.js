@@ -37,6 +37,11 @@ const BOTS = [
 	"codecov",
 	"mergify",
 	"promptless-for-oss", // AI suggestion bot that opens & comments on docs PRs
+	// AI review bot. Never someone to reply to or wait on. Its suggestions
+	// get their own quiet note (see codeRabbitChip). The second spelling is
+	// how people tag it.
+	"coderabbitai[bot]",
+	"coderabbitai",
 ]
 
 const PENDING_LABEL = process.env.PENDING_LABEL || "pending-pr-merge"
@@ -1505,7 +1510,11 @@ function computeCommunityThread({
 	// community reviewer) doesn't carry the same "someone with authority
 	// looked at the whole thread" weight, so it shouldn't get to silently
 	// erase someone else's still-unanswered question.
-	let comments = rawDocsComments.filter((c) => !IGNORED_BOTS.includes(c.user.login))
+	// A comment that tags CodeRabbit is a command to the bot ("@coderabbitai
+	// review"), so nobody is expected to answer it.
+	let comments = rawDocsComments.filter(
+		(c) => !IGNORED_BOTS.includes(c.user.login) && !mentions(c.body, "coderabbitai"),
+	)
 	let reviews = rawDocsReviews.filter((r) => !IGNORED_BOTS.includes(r.user.login))
 	if (lastOperatorApprovalDate) {
 		comments = comments.filter((c) => new Date(c.created_at) > lastOperatorApprovalDate)
@@ -2347,6 +2356,18 @@ async function main() {
 			lastPingActor !== PROMPTLESS &&
 			(!lastNonOperatorApprovalDate || lastPingDate > lastNonOperatorApprovalDate)
 
+		// CodeRabbit posts a summary on most PRs, so only a review that actually
+		// has suggestions counts, and only while it's about the current commit:
+		// a later push drops the note. Suggestions are optional, so this is a
+		// note on the row and never moves it or starts a clock.
+		const codeRabbitSuggestionsFlag = rawDocsReviews.some(
+			(r) =>
+				r.user.login === "coderabbitai[bot]" &&
+				/Actionable comments posted:\s*[1-9]/.test(r.body || "") &&
+				r.commit_id === pr.head?.sha &&
+				(!lastOperatorApprovalDate || new Date(r.submitted_at) > lastOperatorApprovalDate),
+		)
+
 		// The approval is out of date and nobody has asked the author to look
 		// again yet. Once a person tags them (hasHumanPingSinceApproval) the
 		// normal ping clock takes over, so this only covers the first ask.
@@ -2817,6 +2838,7 @@ async function main() {
 			lastApprovalDate,
 			lastNonOperatorApprovalDate,
 			noteSinceApprovalFlag,
+			codeRabbitSuggestionsFlag,
 			docsAuthorPingDate,
 			docsAuthorPingActor,
 			pingEverSent,
@@ -3650,6 +3672,7 @@ function chipsFor(pr) {
 	if (reviewInProgress) chips.push(reviewInProgress)
 
 	chips.push(...approvalChips(pr))
+	chips.push(...codeRabbitChip(pr))
 
 	if (pr.finalReviewActionable && !pr.standaloneOperatorReady) {
 		chips.push(
@@ -3690,6 +3713,11 @@ function reviewInProgressChip(pr) {
 		return null
 	}
 	return { cls: "muted", text: `${escapeHtml(pr.operatorReviewActor)} reviewed this` }
+}
+
+function codeRabbitChip(pr) {
+	if (!pr.codeRabbitSuggestionsFlag) return []
+	return [{ cls: "muted", text: "🐇 CodeRabbit left suggestions" }]
 }
 
 // "Approved by X" is a fact worth showing on any row, in any band, the
@@ -4254,6 +4282,7 @@ function waitingChipsFor(pr) {
 	}
 
 	chips.push(...approvalChips(pr))
+	chips.push(...codeRabbitChip(pr))
 	return chips
 }
 
@@ -4335,6 +4364,7 @@ function renderMonitoringRow(pr) {
 		backportToChip(pr),
 		remindedOpenChip(pr),
 		...approvalChips(pr),
+		...codeRabbitChip(pr),
 	].filter(Boolean)
 	const overlayChips = overlayChipObjs
 		.map((c) => `<span class="chip ${c.cls}">${c.text}</span>`)
@@ -7235,6 +7265,14 @@ ${pageNavHtml("guide")}
       <div class="note">A maintainer's latest comment has no @-tag. It may be meant for a teammate who is named without a tag (for example, "I'll leave it for [name] to merge"), or it may just be their own note.
         <div class="see"><span class="lbl">You'll see</span><span class="chip muted">👀 X commented — no one tagged, worth a quick look</span></div>
         It's low priority, because it's often just a note. It disappears once anyone comments after it.
+      </div>
+    </div>
+
+    <div class="scenario">
+      <h3>CodeRabbit has suggestions</h3>
+      <div class="note">CodeRabbit, an AI review bot, left suggestions on the PR's current commit. Nobody needs to reply, and the row doesn't move.
+        <div class="see"><span class="lbl">You'll see</span><span class="chip muted">🐇 CodeRabbit left suggestions</span></div>
+        Look at them when you review. The note disappears after a new commit or a maintainer's approval.
       </div>
     </div>
 
