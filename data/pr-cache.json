@@ -47898,7 +47898,7 @@
   },
   "mautic/user-documentation#1287": {
     "docsUpdatedAt": "2026-12-09T19:49:51Z",
-    "codeUpdatedAt": "2026-12-09T20:04:48Z",
+    "codeUpdatedAt": "2026-12-10T17:54:13Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -47937,7 +47937,17 @@
         "body": "### Promptless documentation updates\n\n- [Describe Marketplace package cards in the list view (8.0)](https://app.gopromptless.ai/suggestions/07be5750-74c6-4ded-a4cd-c0981ec13961?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) updates the 8.0 user docs Marketplace page to describe the package cards and drops the vendor, stars and review-count columns. [Docs PR](https://github.com/mautic/user-documentation/pull/1287)"
       }
     ],
-    "rawCodeReviews": [],
+    "rawCodeReviews": [
+      {
+        "user": {
+          "login": "RCheesley"
+        },
+        "state": "CHANGES_REQUESTED",
+        "submitted_at": "2026-12-10T17:54:13Z",
+        "body": "Hi Anderson,\n\nThank you for this one, the cards look really lovely and it's great to see the Marketplace feeling much closer to the public catalogue!\n\nI pulled it down on a Mautic 8 checkout and tried it on desktop and at 375px. The cards sit three to a row on desktop and stack nicely on a phone with no sideways scrolling, clicking through to a package works, the filter and empty state behave, and ECS, Rector, Twig lint and the Marketplace tests all pass for me. I also like how carefully the remote descriptions are turned into plain text before they're shown.\n\nOn the failing CI, the only failure is `StageControllerFunctionalTest::testStageMenuString`. I ran it on 8.x and on this branch, and alongside the whole Marketplace bundle, and it passes every time. The Stage page doesn't use the card component either, so it looks like a flaky one rather than anything from this PR. A re-run of the jobs should sort it.\n\nThere are a few things I'd like changed before it goes in.\n\n1. **Unknown package types.** When the registry sends a type that isn't one of the three we know, the raw value becomes the tag label, and labels go through translation and the purifier and are then printed unescaped. Could we fall back to a fixed translation key instead (something like `marketplace.package.type.other`), and add a test with an odd looking type to check it comes out as plain text? It's the same kind of thing I raised on mautic/mautic#18528.\n2. **Remote images.** Every card loads its image straight from marketplace.mautic.org (the placeholder is a 4000 x 5000 image), and `banner_url` is accepted from any https host. That sends every admin's browser off to third-party sites whenever they open the list, so whoever hosts an image can see when someone looked and from which IP, and it breaks on offline or firewalled installs. Could we ship a small local placeholder in the bundle, and only accept banner images from a host we control (or leave remote banners out for now)? It's the same point I made on mautic/mautic#18569.\n3. **Focus indicator.** When I tab to a card the outline is a pale grey, about 1.7 to 1 against white, which is hard to see and below the 3 to 1 we need. It comes from the shared card style, but with a whole screen of cards it's really noticeable, so a stronger focus ring on the cards would be great.\n4. **Screen reader names.** The whole card is one link, which is fine, but it reads \"Plugin\" twice (the hidden type text plus the tag), an unrated package is just a dash, and the icon `title` attributes add tooltips that don't help anyone. Could we drop the extra hidden type span, say \"No ratings yet\" instead of a bare dash, and remove the icon titles? The headings also jump from the page's h1 straight to h3, so a heading level option on the card component (or an h2 for the results) would help.\n5. **Shared card component.** The new options are additive, so the other card usages still render, which is great. I did wonder about `attributes|default({})`, as it reads from the whole include context and only works for the default card type. Could it take a clearer name like `linkAttributes` and work on every link type? A short note on the new options would help the next person too.\n\nA few smaller things, none of which should hold it up.\n\n- The card component runs `|trans` on the package name and description, so a package named after one of our translation keys would show our text instead of its own. A flag to skip translation for data-driven text would tidy that up.\n- Downloads use `%count%k` with `round`, so 1,500 and 1,999 both show as \"2k\" and the suffix can't be translated.\n- Cards are around 500px tall on a phone, so a page of 30 is a very long scroll. A smaller image area on narrow screens might help.\n- The description says no BC breaks, but the old table markup and the `marketplace.vendor`, `marketplace.favers` and `marketplace.average.rating` keys have gone. I couldn't find anything else using them and 8.x isn't released yet, so it's fine, but worth saying in the table.\n- The vendor and review count have dropped off the list. Is that deliberate? I can see the vendor being handy for telling similar packages apart, so I wondered about keeping it on the card.\n\nThanks again, this is a really nice step for the Marketplace, and I'm happy to take another look once these are sorted!\n\nSīlavāpi\n\nI tested and reviewed this change with the help of Claude (an AI assistant), and I've been through the findings myself before posting.\n",
+        "commit_id": "9ddea7be7a363522c443809284dea3f49bc0da77"
+      }
+    ],
     "rawReviewRequests": [],
     "readyForReviewAt": null
   },
@@ -51245,7 +51255,7 @@
     "readyForReviewAt": null
   },
   "mautic/user-documentation#1300": {
-    "docsUpdatedAt": "2026-12-10T16:59:34Z",
+    "docsUpdatedAt": "2026-12-10T17:08:47Z",
     "codeUpdatedAt": "2026-12-08T10:48:05Z",
     "rawDocsReviews": [
       {
@@ -51635,6 +51645,234 @@
           "login": "promptless-for-oss"
         },
         "created_at": "2026-12-10T17:03:39Z",
+        "requested_reviewer": {
+          "login": "adiati98"
+        },
+        "requested_team": null
+      }
+    ],
+    "readyForReviewAt": null
+  },
+  "mautic/user-documentation#1305": {
+    "docsUpdatedAt": "2026-12-10T17:36:06Z",
+    "codeUpdatedAt": null,
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-10T17:35:20Z",
+        "body": "",
+        "commit_id": "0f340959e2448383d77bcf74891f9951968275b6"
+      }
+    ],
+    "rawDocsComments": [
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "created_at": "2026-12-10T17:36:06Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\n\n> [!IMPORTANT]\n> ## Review skipped\n> \n> Auto reviews are disabled on base/target branches other than the default branch.\n> \n> \n> \n> Please check the settings in the CodeRabbit UI or the `.coderabbit.yaml` file in this repository. To trigger a single review, invoke the `@coderabbitai review` command.\n> \n> <details>\n> <summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n> <dl>\n> <dd>\n> <br>\n> \n> - **Source mode**: Auto\n> - **Repository**: Unavailable\n> - **Branch**: Unavailable\n> - **File**: No configuration file from this repository applied\n> - **Commit**: Unavailable\n> - **Layers**: defaults\n> - **Review profile**: CHILL\n> - **Plan**: Advanced\n> - **Run ID**: `12c35283-e046-4981-9789-7e42aef51041`\n> \n> </dd>\n> </dl>\n> </details>\n> \n> You can disable this status message by setting the `reviews.review_status` to `false` in the CodeRabbit configuration file.\n> \n> Use the checkbox below for a quick retry:\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: skip review by coderabbit.ai -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/user-documentation&utm_content=1305)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+      }
+    ],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-10T17:35:21Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:767a1d06-6da1-4830-9c69-0e1ecb6e6a76 -->\n\n- [PublicController.php:73–74 · ae7986a](<https://github.com/mautic/mautic/blob/ae7986afc14b9c0e038422a35b07f2cafc98668e/app/bundles/AssetBundle/Controller/PublicController.php#L73-L74>) — With Block search engines from indexing this file on, Mautic sends X-Robots-Tag: noindex, nofollow, noarchive.\n- [PublicController.php:54–58 · ae7986a](<https://github.com/mautic/mautic/blob/ae7986afc14b9c0e038422a35b07f2cafc98668e/app/bundles/AssetBundle/Controller/PublicController.php#L54-L58>) — For a remote Asset, Mautic redirects the download to the remote URL without the header.\n- [config.php:85 · ae7986a](<https://github.com/mautic/mautic/blob/ae7986afc14b9c0e038422a35b07f2cafc98668e/app/bundles/AssetBundle/Config/config.php#L85>) — These are the file types Mautic allows by default.\n\n<!-- promptless-comment:v1:767a1d06-6da1-4830-9c69-0e1ecb6e6a76 -->",
+        "thread": 4876467815
+      }
+    ],
+    "rawCodeComments": [],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-10T17:35:18Z",
+        "requested_reviewer": null,
+        "requested_team": {
+          "slug": "education-team-leaders"
+        }
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-10T17:35:18Z",
+        "requested_reviewer": {
+          "login": "adiati98"
+        },
+        "requested_team": null
+      }
+    ],
+    "readyForReviewAt": null
+  },
+  "mautic/user-documentation#1304": {
+    "docsUpdatedAt": "2026-12-10T17:35:43Z",
+    "codeUpdatedAt": null,
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-10T17:35:07Z",
+        "body": "",
+        "commit_id": "7c493c947837065c57a91a44c54609e9cf154f52"
+      }
+    ],
+    "rawDocsComments": [
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "created_at": "2026-12-10T17:35:43Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\n\n> [!IMPORTANT]\n> ## Review skipped\n> \n> Auto reviews are disabled on base/target branches other than the default branch.\n> \n> \n> \n> Please check the settings in the CodeRabbit UI or the `.coderabbit.yaml` file in this repository. To trigger a single review, invoke the `@coderabbitai review` command.\n> \n> <details>\n> <summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n> <dl>\n> <dd>\n> <br>\n> \n> - **Source mode**: Auto\n> - **Repository**: Unavailable\n> - **Branch**: Unavailable\n> - **File**: No configuration file from this repository applied\n> - **Commit**: Unavailable\n> - **Layers**: defaults\n> - **Review profile**: CHILL\n> - **Plan**: Advanced\n> - **Run ID**: `0a7d22f2-9f19-4d9b-9f99-08be3790ae5c`\n> \n> </dd>\n> </dl>\n> </details>\n> \n> You can disable this status message by setting the `reviews.review_status` to `false` in the CodeRabbit configuration file.\n> \n> Use the checkbox below for a quick retry:\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: skip review by coderabbit.ai -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/user-documentation&utm_content=1304)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+      }
+    ],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-10T17:35:07Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:f06bdc15-4df0-4014-9bb1-2ab4798d3cf4 -->\n\n- [PublicController.php:73–74 · 300c48f](<https://github.com/mautic/mautic/blob/300c48f88d16b367b8c43b861c09688acb4ec7cc/app/bundles/AssetBundle/Controller/PublicController.php#L73-L74>) — With Block search engines from indexing this file on, Mautic sends X-Robots-Tag: noindex, nofollow, noarchive.\n- [PublicController.php:54–58 · 300c48f](<https://github.com/mautic/mautic/blob/300c48f88d16b367b8c43b861c09688acb4ec7cc/app/bundles/AssetBundle/Controller/PublicController.php#L54-L58>) — For a remote Asset, Mautic redirects the download to the remote URL without the header.\n- [config.php:86 · 300c48f](<https://github.com/mautic/mautic/blob/300c48f88d16b367b8c43b861c09688acb4ec7cc/app/bundles/AssetBundle/Config/config.php#L86>) — These are the file types Mautic allows by default.\n\n<!-- promptless-comment:v1:f06bdc15-4df0-4014-9bb1-2ab4798d3cf4 -->",
+        "thread": 4876464517
+      }
+    ],
+    "rawCodeComments": [],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-10T17:35:04Z",
+        "requested_reviewer": null,
+        "requested_team": {
+          "slug": "education-team-leaders"
+        }
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-10T17:35:05Z",
+        "requested_reviewer": {
+          "login": "adiati98"
+        },
+        "requested_team": null
+      }
+    ],
+    "readyForReviewAt": null
+  },
+  "mautic/user-documentation#1303": {
+    "docsUpdatedAt": "2026-12-10T17:35:28Z",
+    "codeUpdatedAt": null,
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-10T17:34:53Z",
+        "body": "",
+        "commit_id": "bff4b9516d33f8680d83d1e599cc9df64b9fd62b"
+      }
+    ],
+    "rawDocsComments": [
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "created_at": "2026-12-10T17:35:28Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\n\n> [!IMPORTANT]\n> ## Review skipped\n> \n> Auto reviews are disabled on base/target branches other than the default branch.\n> \n> \n> \n> Please check the settings in the CodeRabbit UI or the `.coderabbit.yaml` file in this repository. To trigger a single review, invoke the `@coderabbitai review` command.\n> \n> <details>\n> <summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n> <dl>\n> <dd>\n> <br>\n> \n> - **Source mode**: Auto\n> - **Repository**: Unavailable\n> - **Branch**: Unavailable\n> - **File**: No configuration file from this repository applied\n> - **Commit**: Unavailable\n> - **Layers**: defaults\n> - **Review profile**: CHILL\n> - **Plan**: Advanced\n> - **Run ID**: `dc98e0db-ac95-430b-974b-8e3e351865a4`\n> \n> </dd>\n> </dl>\n> </details>\n> \n> You can disable this status message by setting the `reviews.review_status` to `false` in the CodeRabbit configuration file.\n> \n> Use the checkbox below for a quick retry:\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: skip review by coderabbit.ai -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/user-documentation&utm_content=1303)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+      }
+    ],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-10T17:34:54Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:c509be10-0fab-467a-89a6-4ae874aaa428 -->\n\n- [PublicController.php:73–74 · 891ba43](<https://github.com/mautic/mautic/blob/891ba43f361116a9cb32f055922593bcb13ea163/app/bundles/AssetBundle/Controller/PublicController.php#L73-L74>) — With Block search engines from indexing this file on, Mautic sends X-Robots-Tag: noindex, nofollow, noarchive.\n- [PublicController.php:54–58 · 891ba43](<https://github.com/mautic/mautic/blob/891ba43f361116a9cb32f055922593bcb13ea163/app/bundles/AssetBundle/Controller/PublicController.php#L54-L58>) — For a remote Asset, Mautic redirects the download to the remote URL without the header.\n- [config.php:86 · 891ba43](<https://github.com/mautic/mautic/blob/891ba43f361116a9cb32f055922593bcb13ea163/app/bundles/AssetBundle/Config/config.php#L86>) — These are the file types Mautic allows by default.\n\n<!-- promptless-comment:v1:c509be10-0fab-467a-89a6-4ae874aaa428 -->",
+        "thread": 4876461272
+      }
+    ],
+    "rawCodeComments": [],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-10T17:34:51Z",
+        "requested_reviewer": null,
+        "requested_team": {
+          "slug": "education-team-leaders"
+        }
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-10T17:34:51Z",
+        "requested_reviewer": {
+          "login": "adiati98"
+        },
+        "requested_team": null
+      }
+    ],
+    "readyForReviewAt": null
+  },
+  "mautic/user-documentation#1302": {
+    "docsUpdatedAt": "2026-12-10T17:34:35Z",
+    "codeUpdatedAt": null,
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-10T17:34:35Z",
+        "body": "",
+        "commit_id": "813ba08926ba5d6bd3475dd014cc854724219bfe"
+      }
+    ],
+    "rawDocsComments": [],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-10T17:34:35Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:ec33ed6e-9b9b-4ef9-86eb-582ea9a6cf7e -->\n\n- [PublicController.php:146–147 · 7920646](<https://github.com/mautic/mautic/blob/79206466321d25b4f811e08f4bba50aebb515b19/app/bundles/AssetBundle/Controller/PublicController.php#L146-L147>) — With Block search engines from indexing this file on, Mautic sends X-Robots-Tag: noindex, nofollow, noarchive.\n- [PublicController.php:86–87 · 7920646](<https://github.com/mautic/mautic/blob/79206466321d25b4f811e08f4bba50aebb515b19/app/bundles/AssetBundle/Controller/PublicController.php#L86-L87>) — For a remote Asset, Mautic redirects the download to the remote URL without the header.\n- [PublicController.php:110–115 · 7920646](<https://github.com/mautic/mautic/blob/79206466321d25b4f811e08f4bba50aebb515b19/app/bundles/AssetBundle/Controller/PublicController.php#L110-L115>) — For a remote Asset, Mautic redirects the download to the remote URL without the header.\n- [config.php:62 · 7920646](<https://github.com/mautic/mautic/blob/79206466321d25b4f811e08f4bba50aebb515b19/app/bundles/AssetBundle/Config/config.php#L62>) — These are the file types Mautic allows by default.\n\n<!-- promptless-comment:v1:ec33ed6e-9b9b-4ef9-86eb-582ea9a6cf7e -->",
+        "thread": 4876456254
+      }
+    ],
+    "rawCodeComments": [],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-10T17:34:32Z",
+        "requested_reviewer": null,
+        "requested_team": {
+          "slug": "education-team-leaders"
+        }
+      },
+      {
+        "actor": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-10T17:34:32Z",
         "requested_reviewer": {
           "login": "adiati98"
         },
