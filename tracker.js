@@ -1257,15 +1257,15 @@ function computeReviewRequests(rawReviewRequests, operatorLogins, appPRAuthor) {
 }
 
 // The reminder/response conversation. A "ping" is any comment — by an
-// operator, a teammate, or Promptless (the only bot let in here, since it
-// speaks for the docs PR when it relays "I've addressed your feedback") —
-// that @-tags the code PR author. Whoever tags the author is effectively
+// operator, a teammate, or Promptless on the docs PR (the only bot let in
+// here, since it speaks for the docs PR when it relays "I've addressed your
+// feedback") — that @-tags the code PR author. Whoever tags the author is effectively
 // reminding them, so any such tag starts the remind/follow-up/escalate
 // clock (this is what lets a teammate's reminder, or Promptless's, not just
 // yours, drive escalation). The @-tag is an unambiguous signal, so no date
 // anchor is needed — an old, never-answered tag is still an outstanding
-// reminder. Callers pass ping-eligible comments (human + Promptless) as
-// docsComments/codeComments here; other derivations elsewhere use the
+// reminder. Callers pass ping-eligible comments here (docsComments: human +
+// Promptless, codeComments: human only); other derivations elsewhere use the
 // strictly-human-filtered versions.
 //
 // A plain operator comment (no tag) is just a reply: it moves the PR into
@@ -2131,9 +2131,10 @@ async function main() {
 		const pingEligibleDocsComments = rawDocsComments.filter(
 			(c) => isHuman(c.user.login) || c.user.login === PROMPTLESS,
 		)
-		const pingEligibleCodeComments = rawCodeComments.filter(
-			(c) => isHuman(c.user.login) || c.user.login === PROMPTLESS,
-		)
+		// Not on the code PR: there Promptless only posts automatic notices and
+		// replies ("Updated the documentation… Triggered by… (@author)"). The
+		// tag names whose change it was, it doesn't ask them to review.
+		const pingEligibleCodeComments = rawCodeComments.filter((c) => isHuman(c.user.login))
 
 		// Only meaningful (and only computed) for docs PRs with no linked code
 		// PR — see computeDocsAuthorPing above.
