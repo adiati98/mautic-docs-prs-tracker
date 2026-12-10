@@ -300,7 +300,7 @@
 
   <header class="top">
     <h1>Guidelines</h1>
-    <span class="updated" data-updated-iso="2026-12-10T12:11:19.123Z">Updated Thu, Dec 10, 12:11 PM</span>
+    <span class="updated" data-updated-iso="2026-12-10T13:11:21.864Z">Updated Thu, Dec 10, 1:11 PM</span>
     <a class="nav-link" href="tracker-report.html">📊 Dashboard</a>
     <a class="nav-link" href="tracker-reminders.html">📋 Author reminders</a>
     <a class="nav-link" href="tracker-privacy.html">🔒 Privacy project reviews</a>
@@ -426,6 +426,12 @@
           Once it's out of draft:
           <div class="see"><span class="lbl">You'll see</span><span class="chip nudge1">Ask code PR author to review content — code PR merged</span></div>
           This is your cue to comment on the <b>code PR</b>, tag the author, and ask them to review the docs PR's content.
+        </li>
+        <li>The code author approved, but Promptless then changed the docs (for example after CodeRabbit suggestions). The approval no longer covers the new text:
+          <div class="see"><span class="lbl">You'll see</span><span class="chip nudge1">Ask X to re-review — docs changed after approval</span></div>
+          Tag the author on the docs PR and ask them to look again. If someone already asked on another copy of the same change (for example the backport), you'll see
+          <div class="see"><span class="lbl">You'll see</span><span class="chip muted">✅ Y asked X to re-review through #N</span></div>
+          instead, so it isn't asked twice. Once they approve again, the row settles.
         </li>
         <li>The row moves to <strong>Waiting on others</strong>.
           You've done your part - nothing more to do here until the author replies or time passes.
@@ -555,6 +561,14 @@
     </div>
 
     <div class="scenario">
+      <h3>CodeRabbit has suggestions</h3>
+      <div class="note">CodeRabbit, an AI review bot, left suggestions on the PR's current commit. Nobody needs to reply, and the row doesn't move.
+        <div class="see"><span class="lbl">You'll see</span><span class="chip muted">🐇 CodeRabbit left suggestions</span></div>
+        Look at them when you review. The note disappears after a new commit or a maintainer's approval.
+      </div>
+    </div>
+
+    <div class="scenario">
       <h3>The linked code PR gets closed instead of merged</h3>
       <div class="note">
         <div class="see"><span class="lbl">You'll see</span><span class="chip dismiss">Close this docs PR</span></div>
@@ -586,7 +600,7 @@
 
   </main>
   <footer>
-    <div>Generated on <span data-updated-iso="2026-12-10T12:11:19.123Z">Thu, Dec 10, 12:11 PM</span></div>
+    <div>Generated on <span data-updated-iso="2026-12-10T13:11:21.864Z">Thu, Dec 10, 1:11 PM</span></div>
     <div>Made with 🫶 by <a href="https://github.com/adiati98" target="_blank" rel="noopener noreferrer">Ayu Adiati</a> ✨</div>
   </footer>
 </div>
