@@ -2188,6 +2188,28 @@ async function main() {
 		const lastNonOperatorApprovalDate = latestDate(
 			nonOperatorApprovals.map((r) => new Date(r.submitted_at)),
 		)
+		// The code author approved, then Promptless changed the docs (the PR's
+		// latest commit is not the one they approved on). That approval no
+		// longer covers the text, so they need to look again. Only Promptless
+		// PRs count: its follow-up commits are real content changes, while a
+		// commit on a human's PR may be a small fix. Needs the code PR merged,
+		// as that is when the author is asked to review at all.
+		const lastCodeAuthorApproval = appPRAuthor
+			? docsReviews
+					.filter((r) => r.user.login === appPRAuthor && isApprovalLike(r))
+					.reduce(
+						(latest, r) =>
+							!latest || new Date(r.submitted_at) > new Date(latest.submitted_at) ? r : latest,
+						null,
+					)
+			: null
+		const docsChangedAfterApproval = Boolean(
+			pr.user.login === PROMPTLESS &&
+				codeMerged &&
+				lastCodeAuthorApproval?.commit_id &&
+				pr.head?.sha &&
+				lastCodeAuthorApproval.commit_id !== pr.head.sha,
+		)
 		// Any unrevoked-or-dismissed approval that isn't the PR author
 		// approving their own work — GitHub blocks self-approval for everyone
 		// except one admin exception, so in practice this exclusion only ever
@@ -2324,6 +2346,11 @@ async function main() {
 			(lastPingSource === "docs" || lastPingSource === "review-request") &&
 			lastPingActor !== PROMPTLESS &&
 			(!lastNonOperatorApprovalDate || lastPingDate > lastNonOperatorApprovalDate)
+
+		// The approval is out of date and nobody has asked the author to look
+		// again yet. Once a person tags them (hasHumanPingSinceApproval) the
+		// normal ping clock takes over, so this only covers the first ask.
+		const needsReReview = docsChangedAfterApproval && !hasHumanPingSinceApproval
 
 		const community = computeCommunityThread({
 			rawDocsComments,
@@ -2599,8 +2626,12 @@ async function main() {
 			// approval (hasHumanPingSinceApproval) — that's a fresh, still-
 			// unanswered ask the approval didn't anticipate, so it falls through
 			// to the same ping clock as if there'd been no approval at all yet.
-			if (contentApprovedSignal && !hasHumanPingSinceApproval) {
+			if (contentApprovedSignal && !hasHumanPingSinceApproval && !needsReReview) {
 				category = "monitoring"
+			} else if (needsReReview) {
+				// Skips the ping clock on purpose: an older ping (from before
+				// the approval) says nothing about this new ask.
+				category = "needs-remind-code-author"
 			} else if (!pingEverSent) {
 				category = "needs-remind-code-author"
 			} else if (lastAuthorEventDate && lastAuthorEventDate > lastPingDate) {
@@ -2793,6 +2824,11 @@ async function main() {
 			lastPingActor,
 			lastPingSource,
 			lastPingByOperator,
+			// The author already approved the content; the latest ping is a
+			// comment made after that (a question, a nudge), not a request to
+			// review. The copy says "commented", not "reminded to review".
+			askedAfterApproval: contentApprovedSignal && hasHumanPingSinceApproval,
+			needsReReview,
 			escalationRequest,
 			handedBack,
 			daysSincePing,
@@ -2859,6 +2895,7 @@ async function main() {
 	resolveBackportRelationships(prData)
 	resolvePrivacyProject(prData)
 	resolveSiblingReminders(prData)
+	resolveReReviewAsks(prData)
 
 	const failNote = fetchFailures > 0 ? `, ${fetchFailures} fetch failed (kept prior)` : ""
 	const skippedNote =
@@ -3244,6 +3281,10 @@ function metaLine(pr) {
 				parts.push(
 					`Core Team (<b>${escapeHtml(pr.lastPingActor)}</b>) asked the author to review, no reply since`,
 				)
+			} else if (pr.askedAfterApproval) {
+				parts.push(
+					`author approved · <b>${escapeHtml(pr.lastPingActor)}</b> commented ${daysAgoText(pr.lastPingDate)}, no reply since`,
+				)
 			} else {
 				parts.push(
 					pr.pingEverSent && !pr.lastPingByOperator
@@ -3259,7 +3300,11 @@ function metaLine(pr) {
 			)
 			break
 		case "needs-remind-code-author":
-			if (pr.pingEverSent) {
+			if (pr.needsReReview) {
+				parts.push(
+					`author approved ${daysAgoText(pr.lastNonOperatorApprovalDate)} · docs changed since`,
+				)
+			} else if (pr.pingEverSent) {
 				parts.push(`quiet since your reply ${daysAgoText(pr.lastOperatorTouchDate)}`)
 			} else if (pr.operatorReviewDone) {
 				parts.push(`you reviewed ${daysAgoText(pr.operatorReviewDate)}`)
@@ -3285,6 +3330,8 @@ function metaLine(pr) {
 			parts.push(
 				pr.handedBack
 					? `Core Team (<b>${escapeHtml(pr.lastPingActor)}</b>) asked the author, waiting for a reply`
+					: pr.askedAfterApproval
+						? `author approved · <b>${escapeHtml(pr.lastPingActor)}</b> commented, waiting for a reply`
 					: pr.pingEverSent && !pr.lastPingByOperator
 						? `${escapeHtml(pr.lastPingActor)} reminded the author, waiting for a reply`
 						: "reminder sent, waiting for a reply",
@@ -3347,7 +3394,7 @@ function buildClock(pr) {
 			return {
 				big: `Day ${days}`,
 				bigClass: "serious",
-				sub: `${pr.appPRNumber ? "since reminder" : "since your review"} · escalate at ${ESCALATE_DAYS}`,
+				sub: `${pr.appPRNumber ? (pr.askedAfterApproval ? "since comment" : "since reminder") : "since your review"} · escalate at ${ESCALATE_DAYS}`,
 				meterPct: pct,
 				meterLate: true,
 			}
@@ -3358,6 +3405,16 @@ function buildClock(pr) {
 				sub: `${daysAgoText(pr.appPRNumber ? pr.lastAuthorEventDate : pr.docsAuthorLastEventDate)} · clock stopped`,
 			}
 		case "needs-remind-code-author":
+			// A re-review is a new ask, so the days since an older reminder
+			// don't describe it.
+			if (pr.needsReReview) {
+				return {
+					big: "—",
+					sub: pr.reReviewAskedVia
+						? `asked through #${pr.reReviewAskedVia.number}`
+						: "docs changed after approval",
+				}
+			}
 			return pr.pingEverSent
 				? { big: "—", sub: `quiet ${pr.daysSinceOperatorTouch}d — ping again` }
 				: { big: "—", sub: "no reminder sent yet" }
@@ -3426,13 +3483,29 @@ function reviewNowChip(pr) {
 // built entirely around this ask.
 function remindCodeAuthorChip(pr) {
 	if (pr.staleFlag) return null
+	// The approval is out of date because Promptless changed the docs. If
+	// someone already asked for the re-review on a sibling or backport copy,
+	// say where, so it is not asked twice.
+	if (pr.needsReReview) {
+		if (pr.reReviewAskedVia) {
+			const a = pr.reReviewAskedVia
+			return {
+				cls: "muted",
+				text: `✅ ${escapeHtml(a.actor)} asked ${escapeHtml(pr.appPRAuthor)} to re-review through #${a.number}`,
+			}
+		}
+		return {
+			cls: "nudge1",
+			text: `Ask ${escapeHtml(pr.appPRAuthor)} to re-review — docs changed after approval`,
+		}
+	}
 	// The author was already reminded on a sibling docs PR for the same code
 	// PR, so asking again would be a duplicate. Say where it was done instead.
 	if (pr.remindedViaSibling) {
 		const s = pr.remindedViaSibling
 		return {
 			cls: "muted",
-			text: `✅ Code PR author already reminded through ${escapeHtml(s.repoShort)} #${s.number}`,
+			text: `✅ Code PR author already reminded through #${s.number}`,
 		}
 	}
 	return {
@@ -3485,7 +3558,14 @@ function chipsFor(pr) {
 			if (!pr.staleFlag) chips.push({ cls: "nudge3", text: "▲ Escalate to Core Team" })
 			break
 		case "needs-followup":
-			if (!pr.staleFlag) chips.push({ cls: "nudge2", text: "Send a follow-up" })
+			if (!pr.staleFlag)
+				chips.push({
+					cls: "nudge2",
+					text:
+						pr.askedAfterApproval && !pr.handedBack
+							? `👀 ${escapeHtml(pr.lastPingActor)} is waiting on ${escapeHtml(pr.appPRAuthor)}`
+							: "Send a follow-up",
+				})
 			break
 		case "needs-remind-code-author": {
 			const remind = remindCodeAuthorChip(pr)
@@ -3806,6 +3886,39 @@ function resolveSiblingReminders(prData) {
 					number: latest.number,
 					date: latest.lastPingDate,
 				}
+			}
+		}
+	}
+}
+
+// A re-review ask (see needsReReview) is easy to leave on the wrong PR: the
+// copy on another branch instead of the original, or the other way round.
+// The code author reads one thread, so an ask on any PR of the same change
+// counts for all of them. For a PR that needs a re-review, this looks at its
+// siblings (same code PR, or linked as backport parent or copy) for a person's
+// ping that is newer than the approval, and records where it was made. Like
+// resolveSiblingReminders it adds a fact only and never changes a category.
+function resolveReReviewAsks(prData) {
+	for (const pr of prData) {
+		if (!pr.needsReReview || !pr.lastNonOperatorApprovalDate) continue
+		let latest = null
+		for (const sib of prData) {
+			if (sib === pr || sib.sourceRepo !== pr.sourceRepo) continue
+			const sameCodePR =
+				pr.appPRNumber && sib.appPRNumber === pr.appPRNumber && sib.appPRRepo === pr.appPRRepo
+			const linked = sib.number === pr.backportParentNumber || sib.backportParentNumber === pr.number
+			if (!sameCodePR && !linked) continue
+			if (!sib.pingEverSent || !sib.lastPingDate || sib.lastPingActor === PROMPTLESS) continue
+			if (sib.lastPingSource !== "docs" && sib.lastPingSource !== "review-request") continue
+			if (sib.lastPingDate <= pr.lastNonOperatorApprovalDate) continue
+			if (!latest || sib.lastPingDate > latest.lastPingDate) latest = sib
+		}
+		if (latest) {
+			pr.reReviewAskedVia = {
+				repoShort: latest.repoShort,
+				number: latest.number,
+				actor: latest.lastPingActor,
+				date: latest.lastPingDate,
 			}
 		}
 	}
@@ -6991,6 +7104,12 @@ ${pageNavHtml("guide")}
           Once it's out of draft:
           <div class="see"><span class="lbl">You'll see</span><span class="chip nudge1">Ask code PR author to review content — code PR merged</span></div>
           This is your cue to comment on the <b>code PR</b>, tag the author, and ask them to review the docs PR's content.
+        </li>
+        <li>The code author approved, but Promptless then changed the docs (for example after CodeRabbit suggestions). The approval no longer covers the new text:
+          <div class="see"><span class="lbl">You'll see</span><span class="chip nudge1">Ask X to re-review — docs changed after approval</span></div>
+          Tag the author on the docs PR and ask them to look again. If someone already asked on another copy of the same change (for example the backport), you'll see
+          <div class="see"><span class="lbl">You'll see</span><span class="chip muted">✅ Y asked X to re-review through #N</span></div>
+          instead, so it isn't asked twice. Once they approve again, the row settles.
         </li>
         <li>The row moves to <strong>Waiting on others</strong>.
           You've done your part - nothing more to do here until the author replies or time passes.
