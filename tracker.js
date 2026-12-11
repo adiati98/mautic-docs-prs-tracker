@@ -65,6 +65,10 @@ const RELEASE_BRANCH_PATTERN = /^\d+\.\d+$/
 // "7.3" is cut off it, so a code PR here has no version of its own yet (see
 // nextMinorForDevLine).
 const DEV_LINE_BRANCH_PATTERN = /^(\d+)\.x$/
+// Dev lines whose last minor version is out: only patch releases follow, and
+// new features go to the next major. 7.3 is the LTS release, so there is no
+// 7.4. Add the next line here when it gets its last minor.
+const LAST_MINOR_FOR_DEV_LINE = { "7.x": "7.3" }
 const FOLLOWUP_DAYS = 7
 const ESCALATE_DAYS = 14
 // Promptless marks a docs PR ready for review within seconds of its code PR
@@ -285,6 +289,7 @@ async function fetchCodePR(repo, number, { quietNotFound = false } = {}) {
 			updatedAt: pr.updated_at,
 			milestoneTitle: pr.milestone ? pr.milestone.title : null,
 			baseBranch: pr.base.ref,
+			labels: (pr.labels || []).map((l) => l.name),
 			body: pr.body || "",
 		}
 	} catch (e) {
@@ -300,6 +305,7 @@ async function fetchCodePR(repo, number, { quietNotFound = false } = {}) {
 			updatedAt: null,
 			milestoneTitle: null,
 			baseBranch: null,
+			labels: [],
 			body: "",
 		}
 	}
@@ -482,6 +488,17 @@ function nextMinorForDevLine(devLineBranch, releaseBranches) {
 	if (sameLine.length === 0) return `${major}.0`
 	const highest = sameLine.reduce((max, b) => (compareVersions(b, max) > 0 ? b : max))
 	return `${major}.${Number(highest.split(".")[1]) + 1}`
+}
+
+// Where a code PR on a dev line ("7.x") with no milestone will ship. Normally
+// that is the next minor. Once the line has had its last minor: merged work
+// and bug fixes ship in a patch of it, and anything else still open has to be
+// rebased onto the next major.
+function branchForDevLine(devLineBranch, releaseBranches, { merged, labels }) {
+	const last = LAST_MINOR_FOR_DEV_LINE[devLineBranch]
+	if (!last) return nextMinorForDevLine(devLineBranch, releaseBranches)
+	if (merged || labels.some((l) => l.toLowerCase() === "bug")) return last
+	return `${Number(last.split(".")[0]) + 1}.0`
 }
 
 // A PR targeting an older branch than its own milestone isn't a genuine
@@ -1881,6 +1898,7 @@ async function main() {
 		let codeUpdatedAt = null
 		let codeMilestoneTitle = null
 		let codeBaseBranch = null
+		let codeLabels = []
 		let codeReleaseBranches = []
 
 		// Many docs PRs have no code PR, so a number GitHub cannot find is
@@ -1898,6 +1916,7 @@ async function main() {
 			codeUpdatedAt = codePR.updatedAt
 			codeMilestoneTitle = codePR.milestoneTitle
 			codeBaseBranch = codePR.baseBranch
+			codeLabels = codePR.labels
 			codeReleaseBranches = await getReleaseBranches(appPRRepo)
 		}
 
@@ -1916,7 +1935,8 @@ async function main() {
 		// code PR lands, before triage), fall back to the code PR's own base
 		// branch: a release branch ("7.1") names its version directly, while a
 		// dev-line branch ("7.x") means the version after the newest one cut
-		// from that line (see nextMinorForDevLine). Anything else — a feature
+		// from that line, or what LAST_MINOR_FOR_DEV_LINE says once the line
+		// is finished (see branchForDevLine). Anything else — a feature
 		// branch, "main" — names no version at all, so stay silent.
 		//
 		// One exception beats the milestone: a code PR already *merged* into a
@@ -1942,8 +1962,20 @@ async function main() {
 					? null
 					: RELEASE_BRANCH_PATTERN.test(codeBaseBranch)
 						? codeBaseBranch
-						: nextMinorForDevLine(codeBaseBranch, codeReleaseBranches)
+						: branchForDevLine(codeBaseBranch, codeReleaseBranches, {
+								merged: codeMerged,
+								labels: codeLabels,
+							})
 		const docsMilestoneBranch = milestoneVersion(milestoneTitle)
+		// Docs on the finished line's last minor for work that is still open
+		// and now ships in the next major. Not a backport of anything: that
+		// version won't have the change (see resolveNotInLastMinor).
+		const featureNotInBranch =
+			!codeClosed &&
+			!codeMerged &&
+			codeExpectedBranch !== null &&
+			Object.values(LAST_MINOR_FOR_DEV_LINE).includes(baseBranch) &&
+			Number(codeExpectedBranch.split(".")[0]) > Number(baseBranch.split(".")[0])
 		// The docs PR sits on a different branch than the code says it should.
 		// That's a retarget, not a backport: the change isn't in the branch
 		// it's pointing at, so copying it onward from there makes no sense
@@ -1966,7 +1998,7 @@ async function main() {
 			!codeClosed && codeExpectedBranch !== null && codeExpectedBranch !== baseBranch
 		const backportParent =
 			inheritedBackportParent ??
-			(mismatchedBranch
+			(mismatchedBranch && !featureNotInBranch
 				? await findBackportParent({
 						repo: pr.sourceRepo,
 						number: pr.number,
@@ -2883,6 +2915,7 @@ async function main() {
 			codeMilestoneBranch,
 			codeExpectedBranch,
 			codeExpectedFromBaseBranch,
+			featureNotInBranch,
 			codeExpectedFromMergedBranch,
 			docsMilestoneBranch,
 			wrongBranchFlag,
@@ -2919,6 +2952,7 @@ async function main() {
 	resolvePrivacyProject(prData)
 	resolveSiblingReminders(prData)
 	resolveReReviewAsks(prData)
+	resolveNotInLastMinor(prData)
 
 	const failNote = fetchFailures > 0 ? `, ${fetchFailures} fetch failed (kept prior)` : ""
 	const skippedNote =
@@ -3377,7 +3411,7 @@ function metaLine(pr) {
 	if (pr.backportModifierActive && !backportToChip(pr)) {
 		parts.push(backportTargetsText(pr))
 	}
-	if (pr.rebaseWinsOverBackport) {
+	if (pr.rebaseWinsOverBackport && !pr.coveredByTwin) {
 		// codeExpectedBranch is absent when only the older label-driven path
 		// fired (no parseable code PR), and the docs PR's own milestone is
 		// then the only thing naming a destination.
@@ -3700,7 +3734,7 @@ function chipsFor(pr) {
 		chips.push({ cls: "act", text: BUMP_DEPENDENCY_LABEL })
 	}
 
-	return chips
+	return forTwinCovered(pr, chips)
 }
 
 // In team mode, two maintainers can land on the same row at once — without
@@ -3965,6 +3999,42 @@ function resolveReReviewAsks(prData) {
 	}
 }
 
+// Promptless opens docs PRs on both branches while a code PR is open. Once the
+// feature can only ship in the next major, the one on the last minor ("7.3")
+// should probably be closed. Only said when the other one really exists.
+// Otherwise the ordinary wrong-branch warning stays, as this PR needs moving.
+function resolveNotInLastMinor(prData) {
+	for (const pr of prData) {
+		if (!pr.featureNotInBranch) continue
+		const twin = prData.find(
+			(o) =>
+				o !== pr &&
+				o.sourceRepo === pr.sourceRepo &&
+				o.appPRRepo === pr.appPRRepo &&
+				o.appPRNumber === pr.appPRNumber &&
+				o.baseBranch === pr.codeExpectedBranch,
+		)
+		if (twin) pr.coveredByTwin = twin.number
+	}
+}
+
+// For a row marked by resolveNotInLastMinor: one chip saying what to do, in
+// place of the asks that only make sense if this PR were going to be merged.
+// A docs PR can cover several code PRs, and some may be in this version, so it
+// says to check before closing.
+const MOOT_IF_CLOSING_CHIP =
+	/^(Wrong branch|Docs milestone is|Create branch|Add needs-rebase|Add milestone|Add needs-backport|needs-backport|Review this docs PR)/
+function forTwinCovered(pr, chips) {
+	if (!pr.coveredByTwin) return chips
+	return [
+		{
+			cls: "dismiss",
+			text: `Feature is not in ${escapeHtml(pr.baseBranch)}. Check, then close. #${pr.coveredByTwin} covers ${escapeHtml(pr.codeExpectedBranch)}`,
+		},
+		...chips.filter((c) => !MOOT_IF_CLOSING_CHIP.test(c.text)),
+	]
+}
+
 // Temporary Mautic privacy project (see PRIVACY_PROJECT_LOGINS). A docs PR
 // is part of it when Promptless opened it, its code PR was written by one of
 // the listed contributors, the code PR is not closed, and it is not a
@@ -4114,6 +4184,11 @@ function staleChip(pr) {
 //
 // Reports branch and milestone separately because they lag independently: a
 // maintainer can retarget the PR and forget the milestone, or vice versa.
+function devLineNote(pr) {
+	const last = LAST_MINOR_FOR_DEV_LINE[pr.codeBaseBranch]
+	return last ? `, ${escapeHtml(last)} is the last minor` : ""
+}
+
 function codeMilestoneAdvisoryChip(pr) {
 	if (!pr.codeMilestoneAdvisoryFlag) return null
 	const expected = escapeHtml(pr.codeExpectedBranch)
@@ -4124,7 +4199,7 @@ function codeMilestoneAdvisoryChip(pr) {
 	const source = pr.codeExpectedFromMergedBranch
 		? `code PR merged into ${escapeHtml(pr.codeBaseBranch)}`
 		: pr.codeExpectedFromBaseBranch
-			? `code PR has no milestone and targets ${escapeHtml(pr.codeBaseBranch)}`
+			? `code PR has no milestone and targets ${escapeHtml(pr.codeBaseBranch)}${devLineNote(pr)}`
 			: `code PR milestone ${expected}`
 	if (pr.wrongBranchFlag && pr.docsMilestoneWrongFlag) {
 		return {
@@ -4296,7 +4371,7 @@ function waitingChipsFor(pr) {
 
 	chips.push(...approvalChips(pr))
 	chips.push(...codeRabbitChip(pr))
-	return chips
+	return forTwinCovered(pr, chips)
 }
 
 function renderWhen(clock) {
@@ -7203,6 +7278,14 @@ ${pageNavHtml("guide")}
     </div>
 
     <div class="scenario">
+      <h3>The feature moved to the next major version</h3>
+      <div class="note">7.3 is the last 7.x minor version. An open feature now ships in 8.0, but Promptless may have opened a docs PR for both 7.3 and 8.0.
+        <div class="see"><span class="lbl">You'll see</span><span class="chip dismiss">Feature is not in 7.3. Check, then close. #N covers 8.0</span></div>
+        Check first: a docs PR can cover more than one code PR, and some of them may be in 7.3. If nothing in it belongs to 7.3, close it.
+      </div>
+    </div>
+
+    <div class="scenario">
       <h3>The docs PR needs a backport</h3>
       <div class="note">The PR targets a version branch other than the one it should update.
         <div class="see"><span class="lbl">You'll see</span><span class="chip setup">Add needs-backport label</span><span class="chip backport">${BACKPORT_LABEL}: copy to 7.3 and 8.0</span><span class="chip backport">Final review · backport, then merge</span></div>
@@ -7369,6 +7452,7 @@ ${pageNavHtml("guide")}
 module.exports = {
 	main,
 	nextMinorForDevLine,
+	branchForDevLine,
 	backportTitleSuffixBranch,
 	normalizeTitleForBackportMatch,
 	extractBackportParentNumber,
