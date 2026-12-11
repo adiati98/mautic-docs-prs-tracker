@@ -14057,248 +14057,6 @@
     ],
     "readyForReviewAt": null
   },
-  "mautic/developer-documentation-new#773": {
-    "docsUpdatedAt": "2026-12-11T11:06:00Z",
-    "codeUpdatedAt": null,
-    "rawDocsReviews": [
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-10-10T19:56:30Z",
-        "body": "@promptless-for-oss please address the suggestion and the Vale warnings.",
-        "commit_id": "2513425c2c4714cc5ee3d78c645369fc7045387f"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-10-10T20:02:43Z",
-        "body": "",
-        "commit_id": "9b436a21e16733c89cce4475ca49380ad830fe35"
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-10-10T20:20:59Z",
-        "body": "",
-        "commit_id": "9b436a21e16733c89cce4475ca49380ad830fe35"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-10-10T20:26:18Z",
-        "body": "",
-        "commit_id": "05cfc562499f25341e3110420dca73fa0cc9c0a5"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-12-11T10:14:14Z",
-        "body": "",
-        "commit_id": "ec25ba354838e2f8a7ab17dbdf8d06a93f32d63e"
-      }
-    ],
-    "rawDocsComments": [
-      {
-        "user": {
-          "login": "coderabbitai[bot]"
-        },
-        "created_at": "2026-10-10T19:23:13Z",
-        "body": "<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\n\n> [!IMPORTANT]\n> ## Review skipped\n> \n> Auto reviews are disabled on base/target branches other than the default branch.\n> \n> \n> \n> Please check the settings in the CodeRabbit UI or the `.coderabbit.yaml` file in this repository. To trigger a single review, invoke the `@coderabbitai review` command.\n> \n> <details>\n> <summary><strong>⚙️ Run configuration</strong></summary>\n> <dl>\n> <dd>\n> \n> - **Configuration used**: defaults\n> - **Review profile**: CHILL\n> - **Plan**: Advanced\n> - **Run ID**: `486f1d07-3d44-4a60-a3ec-10fe81b82f00`\n> \n> </dd>\n> </dl>\n> </details>\n> \n> You can disable this status message by setting the `reviews.review_status` to `false` in the CodeRabbit configuration file.\n> \n> Use the checkbox below for a quick retry:\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> 🔍 Trigger review\n\n<!-- end of auto-generated comment: skip review by coderabbit.ai -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\n\n\n\n<sub>Comment `@coderabbitai help` to get the list of available commands.</sub>\n\n<!-- tips_end -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-10-10T19:34:49Z",
-        "body": "I noticed that some CI checks failed for this PR. I'm investigating whether the failures are caused by this suggestion. If they're unrelated or pre-existing, I'll leave this suggestion unchanged and create a separate suggestion if a standalone docs fix is needed."
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-10-10T19:59:00Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/773#pullrequestreview-5480598652)\n\n<!-- promptless-comment-body:v1:b74a4dfa-52b4-4492-959d-e3dedc8f886d -->\n\nThanks, I'm working on your admonition style suggestion and the Vale warnings on this PR. I'll reply here and in the admonition thread when it's done.\n\n<!-- promptless-comment:v1:b74a4dfa-52b4-4492-959d-e3dedc8f886d -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-10-10T20:02:41Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/773#pullrequestreview-5480598652)\n\n<!-- promptless-comment-body:v1:d6de178b-bc57-4c97-88c4-62c8c74bc776 -->\n\n@adiati98 Both fixes are in commit `9b436a2`, and Vale now reports no alerts on lines this PR changes.\n\n* **Vale warning:** the passive 'be deleted' in the Legacy Builder warning now reads 'Mautic plans to remove it in a future release.'\n* **Other Vale alerts on changed lines:** I also fixed the passive voice and lowercase 'theme' in the `split-monorepo-in-multi-repo.yml` entry in `getting_started.rst`. The passive slot-definition sentence in `legacy.rst` now uses active voice, and its 'with a the' typo is fixed.\n* **Admonitions:** I replied in that thread.\n\nThe `build` check is still failing, but not because of this PR: the only Sphinx warning in the Themes files is at `getting_started.rst` line 87, which this PR doesn't touch.\n\nDocs PR: https://github.com/mautic/developer-documentation-new/pull/773\nReview in Promptless: https://app.gopromptless.ai/suggestions/3052144c-918d-4d14-99c3-b66f94401634\n\n\n<!-- promptless-comment:v1:d6de178b-bc57-4c97-88c4-62c8c74bc776 -->"
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-12-11T09:35:28Z",
-        "body": "@promptless-for-oss I ran a check with a Claude skill (the mautic-skills code map). The Form template paths, the `text.html.twig` change and the `mautic/core-lib` requirement match 8.x. Please verify the points below against the code.\r\n\r\nThe warning in `docs/themes/legacy.rst` says \"Mautic plans to remove the Legacy Builder in a future release\". The Legacy Builder seems to be removed already, in 6.0 (see `UPGRADE-6.0.md`). Please change the first sentence of the warning to something like this:\r\n\r\n\"Mautic no longer includes the Legacy Builder.\"\r\n\r\nThe rest of that page may also describe the removed builder. Please check which parts still work with the current builder, for example slot containers, sections and the slot types. Please tell me what you find before you remove any section.\r\n\r\nPlease also update this branch with the base branch."
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-11T09:36:14Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/773#issuecomment-7616211056)\n\n<!-- promptless-comment-body:v1:756f337b-55dd-4389-b107-f1c16022a52d -->\n\nThanks @adiati98. I'm checking the Legacy Builder removal against the code, reviewing which parts of `docs/themes/legacy.rst` still apply to the current builder, and updating this branch with the base branch. I'll share what I find before removing any section.\n\n<!-- promptless-comment:v1:756f337b-55dd-4389-b107-f1c16022a52d -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-11T09:38:31Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/773#issuecomment-7616211056)\n\n<!-- promptless-comment-body:v1:a04be394-fbee-42f5-89f9-dbc3cdd0e186 -->\n\n@adiati98 You're right: `UPGRADE-6.0.md` on `8.x` says \"As the legacy builder was removed…\". I changed the first sentence of the warning to \"Mautic no longer includes the Legacy Builder.\" and merged the latest `8.0` into this branch.\n\nHere's how the rest of `legacy.rst` compares with the current GrapesJS builder on `8.x`:\n\n* **Slot definition, `data-slot=\"text\"`**: Partly still used. GrapesJS reads a `div` with `data-slot=\"text\"` as a text component when it loads existing HTML (`plugins/GrapesJsBuilderBundle/Assets/library/js/builder.service.js`). But the page says this opens an inline CKEditor and that users drag slots in. That's how the Legacy Builder worked.\n* **Slot types: Image, Button, Separator**: Not used. No GrapesJS code reads `data-slot=\"image\"`, `\"button\"` or `\"separator\"`. The page also doesn't mention the only other slot value GrapesJS reads, `data-slot=\"dynamicContent\"`, which it uses for Dynamic Content.\n* **Slot containers, `data-slot-container`**: Not used. No GrapesJS code reads this attribute.\n* **Sections and section wrappers, `data-section`, `data-section-wrapper`**: Not used. No GrapesJS code reads these attributes either.\n\nSome bundled Themes still have these attributes in their HTML, for example `aurora`, `neopolitan`, `oxygen` and the `fresh-*` Themes. Most of them have no `builder` key in `config.json`, so `ThemeHelper::shouldLoadTheme()` treats them as `legacy` and Mautic doesn't offer them when GrapesJS is the builder. The `blank` Theme lists both `legacy` and `grapesjsbuilder`.\n\nSo \"Slot containers\", \"Sections\" and the Image, Button and Separator slot types only describe the removed builder. Of \"Slot definition\", only the `data-slot=\"text\"` attribute still works. I checked this by reading the `8.x` code; I didn't run the builder in a browser.\n\nWould you like me to remove the sections that only apply to the Legacy Builder, or keep the page as an archive with the new warning? If we keep any of it, I can rewrite the `data-slot=\"text\"` part to describe what GrapesJS does with it. I haven't removed anything yet.\n\n\n<!-- promptless-comment:v1:a04be394-fbee-42f5-89f9-dbc3cdd0e186 -->"
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-12-11T10:09:04Z",
-        "body": "@promptless-for-oss please remove the parts of `docs/themes/legacy.rst` that only describe the Legacy Builder: **Slot containers**, **Sections** and the Image, Button and Separator slot types.\r\n\r\nKeep a short page with the warning, and rewrite the slot part to describe only what GrapesJS does with `data-slot=\"text\"`. Please verify this against the 8.x code, and don't describe any behavior you can't confirm there. Please also check that no links in the docs point to the removed sections."
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-11T10:09:51Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/773#issuecomment-7616980286)\n\n<!-- promptless-comment-body:v1:6f880592-889b-4ece-a2f5-9d93169c9327 -->\n\nThanks, I'll trim `docs/themes/legacy.rst` down to the warning plus a description of what GrapesJS does with `data-slot=\"text\"`, removing the Slot containers, Sections, and Image, Button, and Separator slot type content. I'll check that against the 8.x code, update any links that point to the removed sections, and reply here when it's done.\n\n<!-- promptless-comment:v1:6f880592-889b-4ece-a2f5-9d93169c9327 -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-11T10:15:20Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/773#issuecomment-7616980286)\n\n<!-- promptless-comment-body:v1:ef13ffb5-1c0c-429b-817b-f57cb5a3adfe -->\n\n@adiati98 Done in commit `ec25ba3`. `docs/themes/legacy.rst` is now a short page with the warning and a **Text slots** section. The content that applied only to the Legacy Builder is gone: **Slot containers**, **Sections**, and the Image, Button, and Separator slot types. I also took out the \"content requires a major update\" note, since everything left on the page is now checked against 8.x. If you'd like that note kept, I can put it back.\n\nThe Text slots section covers only what I could confirm in `plugins/GrapesJsBuilderBundle/Assets/library/js/builder.service.js` on `8.x`. In the Landing Page builder, `getDataSlotTextPlugin()` turns a `div` with `data-slot=\"text\"` into a text component, and that builder loads the CKEditor plugin to edit it. The plugin is registered only in `initPage()`, not in `initEmailMjml()` or `initEmailHtml()`, so the page says the Email builders don't do this. The citations are in the Sources comment.\n\nLink check: the only reference to `themes/legacy` in the docs is the `index.rst` toctree entry, and it still works because the page is still there. No `:ref:` or link points to the removed sections. The Sphinx build shows the same warnings with and without this change, and Vale reports no new alerts.\n\n\n<!-- promptless-comment:v1:ef13ffb5-1c0c-429b-817b-f57cb5a3adfe -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-11T10:23:07Z",
-        "body": "<!-- promptless:ci-status -->\nThe **build** check failed on commit `ec25ba3` for a reason outside this PR, so I left the PR unchanged.\n\nThe link check (`make checklinks`) fails because three `mau.tc` short links don't resolve:\n\n* `https://mau.tc/tester` and `https://mau.tc/contribute` in `docs/index.rst`\n* `https://mau.tc/marketplace-allowlist` in `docs/marketplace/allowlist_what_and_why.rst`\n\nThe `mau.tc` domain itself returns a DNS resolution error, not just on the CI runner. The same three links fail the build on other docs PRs since at least 2026-12-10, on both the 7.3 and 8.0 branches. This PR doesn't change either file. The two Sphinx warnings on `themes/getting_started.rst` (line 76 and line 87) were already on the page, and warnings don't fail the build.\n\nThe check will pass again once `mau.tc` resolves, or once those links are replaced or `mau.tc` is added to `linkcheck_ignore`. Re-running the check won't help before then. If `mau.tc` is retired, let me know where the short links should point and I can update them in a separate PR.\n"
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-12-11T10:51:56Z",
-        "body": "@promptless-for-oss please update this branch with the base branch"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-11T10:52:37Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/773#issuecomment-7618081871)\n\n<!-- promptless-comment-body:v1:08029b19-088f-43c4-8778-c539916a34b8 -->\n\nThanks, @adiati98. I'm updating this branch with the latest `8.0` base branch now and will reply here once it's done.\n\n<!-- promptless-comment:v1:08029b19-088f-43c4-8778-c539916a34b8 -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-11T10:53:56Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/773#issuecomment-7618081871)\n\n<!-- promptless-comment-body:v1:d72dcf4a-f03f-4d94-a40a-1255ea64706c -->\n\n@adiati98 This branch is already up to date with `8.0`. Its last update merged in the latest `8.0` commit (#1013), and `8.0` hasn't changed since, so there was nothing new to merge and no conflicts. If GitHub still shows an out-of-date notice, refreshing the page should clear it.\n\n<!-- promptless-comment:v1:d72dcf4a-f03f-4d94-a40a-1255ea64706c -->"
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-12-11T11:05:10Z",
-        "body": "@promptless-for-oss please backport the changes in this PR to the 5.x, 6.0, 7.0, 7.1, 7.2 and 7.3 branches, one PR for each branch.\r\n\r\nI ran a check with a Claude skill (the mautic-skills code map). The versions differ, so please verify each change against the code for that version.\r\n\r\n1. All branches: apply the `docs/themes/forms.rst` and `docs/themes/getting_started.rst` changes. Use that branch's version for `mautic/core-lib` (`^5.0`, `^6.0` or `^7.0`), not `^8.0`.\r\n2. 7.2 and 7.3: apply the same `docs/themes/legacy.rst` as this PR.\r\n3. 6.0, 7.0 and 7.1: apply the warning and remove the Legacy Builder sections, but don't add the **Text slots** section. The `data-slot=\"text\"` handling seems to start in 7.2.\r\n4. 5.x: don't change `docs/themes/legacy.rst`, because the Legacy Builder still exists there."
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-11T11:06:00Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/773#issuecomment-7618404338)\n\n<!-- promptless-comment-body:v1:889e42a8-3213-449c-bf4a-f550682fe95e -->\n\nThanks, I'll backport these Theme changes to 5.x, 6.0, 7.0, 7.1, 7.2 and 7.3 as one PR per branch, checking each change against that version's code and using the matching `mautic/core-lib` version. I'll reply here with the PR links once they're ready.\n\n<!-- promptless-comment:v1:889e42a8-3213-449c-bf4a-f550682fe95e -->"
-      }
-    ],
-    "rawDocsReviewComments": [
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-10-10T19:55:49Z",
-        "body": "Follow our style guide for admonitions",
-        "thread": 4239000957
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-10-10T20:02:43Z",
-        "body": "<!-- promptless-comment-body:v1:7f248c9b-bfde-4431-ad22-596c527457be -->\n\nFixed in commit `9b436a2`. The `.. warning::` directive now has a blank line after it, with its content indented three spaces. I made the same fix to the `.. note::` further down `legacy.rst`.\n\n<!-- promptless-comment:v1:7f248c9b-bfde-4431-ad22-596c527457be -->",
-        "thread": 4239000957
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-10-10T20:20:59Z",
-        "body": "Is 'Field' here suppose to be inline code? If so, it should have double back ticks.",
-        "thread": 4239081414
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-10-10T20:26:18Z",
-        "body": "<!-- promptless-comment-body:v1:844bc327-57b6-4891-85d2-d3d31b6788cf -->\n\n@adiati98 Yes. `Field` is the literal name of the Theme directory Mautic loads Form Field templates from, so it's now ``Field`` in commit `05cfc56`. Mautic 8.x resolves `@themes/<theme>/Field/` in `FormModel.php`, which matches `app/bundles/FormBundle/Resources/views/Field/`.\n\n* **Other literals:** the other single-backtick literals on `forms.rst`, which RST shows as italics, now use double backticks too. That clears 4 Vale errors.\n* **Rewritten subsection:** while checking the code, I found the subsection on the base `text.html.twig` template was out of date for 8.x. Field templates such as `email.html.twig` already look for the Theme's `Field/text.html.twig` before falling back to the core one. The subsection is now 'Customize the base ``text.html.twig`` template' and says to override only `text.html.twig`, instead of copying every template that includes it.\n\nDocs PR: https://github.com/mautic/developer-documentation-new/pull/773\nReview in Promptless: https://app.gopromptless.ai/suggestions/3052144c-918d-4d14-99c3-b66f94401634\n\n\n<!-- promptless-comment:v1:844bc327-57b6-4891-85d2-d3d31b6788cf -->",
-        "thread": 4239081414
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-11T10:14:14Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:c0a9b248-f90e-467c-af3a-9185e43a8563 -->\n\n- [builder.service.js:1372–1394 · 2c3074b](<https://github.com/mautic/mautic/blob/2c3074bd6c845386c993decc75f83ca34c537b3e/plugins/GrapesJsBuilderBundle/Assets/library/js/builder.service.js#L1372-L1394>) — The GrapesJS Builder treats a div with data-slot=\"text\" as a text block.\n- [builder.service.js:1199–1236 · 2c3074b](<https://github.com/mautic/mautic/blob/2c3074bd6c845386c993decc75f83ca34c537b3e/plugins/GrapesJsBuilderBundle/Assets/library/js/builder.service.js#L1199-L1236>) — The Landing Page builder loads the CKEditor plugin for editing text blocks.\n- [builder.service.js:1314–1321 · 2c3074b](<https://github.com/mautic/mautic/blob/2c3074bd6c845386c993decc75f83ca34c537b3e/plugins/GrapesJsBuilderBundle/Assets/library/js/builder.service.js#L1314-L1321>) — The Email MJML builder doesn't load the data-slot text handling.\n- [builder.service.js:1460–1467 · 2c3074b](<https://github.com/mautic/mautic/blob/2c3074bd6c845386c993decc75f83ca34c537b3e/plugins/GrapesJsBuilderBundle/Assets/library/js/builder.service.js#L1460-L1467>) — The Email HTML builder doesn't load the data-slot text handling.\n\n<!-- promptless-comment:v1:c0a9b248-f90e-467c-af3a-9185e43a8563 -->",
-        "thread": 4886255038
-      }
-    ],
-    "rawCodeComments": [],
-    "rawCodeReviews": [],
-    "rawReviewRequests": [
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-10-10T19:23:06Z",
-        "requested_reviewer": null,
-        "requested_team": {
-          "slug": "education-team-leaders"
-        }
-      },
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-10-10T19:23:06Z",
-        "requested_reviewer": {
-          "login": "adiati98"
-        },
-        "requested_team": null
-      },
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-10-10T19:23:06Z",
-        "requested_reviewer": {
-          "login": "favour-chibueze"
-        },
-        "requested_team": null
-      }
-    ],
-    "readyForReviewAt": null
-  },
   "mautic/developer-documentation-new#771": {
     "docsUpdatedAt": "2026-10-11T14:34:52Z",
     "codeUpdatedAt": null,
@@ -28684,7 +28442,7 @@
   },
   "mautic/user-documentation#1126": {
     "docsUpdatedAt": "2026-11-05T07:11:41Z",
-    "codeUpdatedAt": "2026-12-11T08:36:23Z",
+    "codeUpdatedAt": "2026-12-11T11:51:15Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -28810,6 +28568,15 @@
         "submitted_at": "2026-12-10T09:49:55Z",
         "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n## Actionable comments\n\n<details>\n<summary><sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/outside-diff-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/outside-diff.svg\" /><img width=\"107\" height=\"16\" alt=\"Outside diff\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/outside-diff.svg\" /></picture></sub> 1</summary>\n<br>\n\n<dl><dd>\n<ol>\n<li><div><strong>Preserve a default public name of <code>&quot;0&quot;</code> on save.</strong></div>\n<div><code>app/bundles/LeadBundle/Model/ListModel.php</code>, lines <code>173</code> · <strong>🗄️ Data Integrity &amp; Integration</strong> · <strong>⚡ Quick win</strong></div>\n<div>The new translation save path calls this check at <code>app/bundles/LeadBundle/Model/ListModel.php:194</code>. If a segment has a stored public name of <code>&quot;0&quot;</code>, <code>empty()</code> replaces it with the internal name and persists that change. The new display test bypasses this save path. Check for <code>null</code> or <code>&apos;&apos;</code> instead.</div>\n<!-- cr-comment:v1:89345e9c62ab6b5480cf227d --></li>\n</ol>\n</dd></dl>\n</details>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=aaffdcd3-eb67-4cef-9f4b-c9c312c8e4b9 attempt=86366b7a-c1dd-4141-91c1-1202759de26f batch=1/1 -->",
         "commit_id": "4154a3ba06d712caf1be3c5985f445fda962d0e3"
+      },
+      {
+        "user": {
+          "login": "hluchas"
+        },
+        "state": "CHANGES_REQUESTED",
+        "submitted_at": "2026-12-11T11:51:14Z",
+        "body": "I found 2 probs.",
+        "commit_id": "291d81d32e628871a83618e59eade3b61e128daa"
       }
     ],
     "rawReviewRequests": [
