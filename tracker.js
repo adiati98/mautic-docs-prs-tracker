@@ -3090,6 +3090,30 @@ function isBringForwardRow(pr) {
 // Which of the three Bring-it-forward groups a row belongs to, in the order
 // they're listed: new PRs to triage, then reviews on hold for their code PR,
 // then stale.
+// "Nudge due": someone was already asked, the wait is over, and asking again
+// is the only thing left to do. A row with any task of the maintainer's own
+// (a label, a milestone, a branch, a review, an unanswered comment) stays in
+// "Do now", so that task isn't tucked away. An approved row whose later
+// question is still unanswered does count: its final review waits too.
+function isNudgeDueRow(pr) {
+	const chasing =
+		pr.category === "needs-followup" ||
+		pr.category === "needs-escalate-core-team" ||
+		(pr.category === "needs-remind-code-author" && pr.pingEverSent && !pr.needsReReview)
+	if (!chasing) return false
+	const ownTask =
+		pr.removeLabelFlag ||
+		pr.backportLabelFlag ||
+		pr.needsRebaseLabelFlag ||
+		pr.expectedBranchMissingFlag ||
+		pr.missingMilestoneFlag ||
+		pr.needsContentApprovedLabelFlag ||
+		pr.reviewPendingFlag ||
+		pr.coveredByTwin ||
+		(pr.community.lit && pr.community.waitingOnKind === "operator")
+	return !ownTask
+}
+
 function bringForwardRank(pr) {
 	if (pr.category === "needs-milestone") return 0
 	if (pr.staleFlag) return 2
@@ -4813,7 +4837,7 @@ function codePRLink(pr) {
 
 // Backport copies sit right under their parent, so a copy is never missed.
 // A copy normally waits on its parent and so lands in a different section
-// ("Waiting") than the parent ("Need you today"). When the parent is on the
+// ("Waiting") than the parent ("Do now"). When the parent is on the
 // report, the copy moves into the parent's section, directly below it, and
 // takes the parent's colour (see severityFor). Several copies of one parent
 // go in branch order, and a copy of a copy goes under the top parent. A copy
@@ -4867,7 +4891,9 @@ function groupBackportCopies(lists) {
 function generateHTML(prData, { operatorUsername }) {
 	// Bring-forward is carved entirely out of what would otherwise be
 	// Need-today — never out of Waiting or Monitoring, which are untouched.
-	const needToday = prData.filter((p) => isNeedTodayRow(p) && !isBringForwardRow(p))
+	const needYou = prData.filter((p) => isNeedTodayRow(p) && !isBringForwardRow(p))
+	const doNow = needYou.filter((p) => !isNudgeDueRow(p))
+	const nudgeDue = needYou.filter(isNudgeDueRow)
 	const bringForward = prData.filter((p) => isNeedTodayRow(p) && isBringForwardRow(p))
 	// Temporary privacy project: a one-line pointer to its own page. Always
 	// shown while the project runs, whatever the count.
@@ -4883,14 +4909,16 @@ function generateHTML(prData, { operatorUsername }) {
 		(p) => !isNeedTodayRow(p) && p.category === "monitoring",
 	)
 
-	needToday.sort((a, b) => {
+	const byUrgency = (a, b) => {
 		const ra = sortRank(a)
 		const rb = sortRank(b)
 		if (ra !== rb) return ra - rb
 		const da = a.daysSincePing ?? -1
 		const db = b.daysSincePing ?? -1
 		return db - da
-	})
+	}
+	doNow.sort(byUrgency)
+	nudgeDue.sort(byUrgency)
 	bringForward.sort((a, b) => {
 		const ra = bringForwardRank(a)
 		const rb = bringForwardRank(b)
@@ -4918,22 +4946,23 @@ function generateHTML(prData, { operatorUsername }) {
 		if (ra !== rb) return ra - rb
 		return waitingSortDays(b) - waitingSortDays(a)
 	})
-	groupBackportCopies([needToday, bringForward, waiting])
+	groupBackportCopies([doNow, nudgeDue, bringForward, waiting])
 
 	const now = new Date()
 
-	const closeCount = needToday.filter((p) => p.category === "needs-close-docs-pr").length
-	const escalateCount = needToday.filter(
+	const closeCount = doNow.filter((p) => p.category === "needs-close-docs-pr").length
+	const doNowSub =
+		closeCount > 0 ? `<span class="dot dismiss"></span>${closeCount} to close` : "your own tasks"
+	const escalateCount = nudgeDue.filter(
 		(p) => p.category === "needs-escalate-core-team",
 	).length
-	const followupCount = needToday.filter((p) => p.category === "needs-followup").length
-	const needTodayBits = []
-	if (closeCount > 0) needTodayBits.push(`<span class="dot dismiss"></span>${closeCount} to close`)
+	const followupCount = nudgeDue.filter((p) => p.category === "needs-followup").length
+	const nudgeBits = []
 	if (escalateCount > 0)
-		needTodayBits.push(`<span class="dot critical"></span>${escalateCount} overdue`)
+		nudgeBits.push(`<span class="dot critical"></span>${escalateCount} overdue`)
 	if (followupCount > 0)
-		needTodayBits.push(`<span class="dot serious"></span>${followupCount} follow-up`)
-	const needTodaySub = needTodayBits.join(" · ")
+		nudgeBits.push(`<span class="dot serious"></span>${followupCount} follow-up`)
+	const nudgeSub = nudgeBits.join(" · ")
 
 	// The band mixes two different kinds of "waiting" — keep this text
 	// honest about which one is actually driving the count, since the two
@@ -4996,7 +5025,7 @@ function generateHTML(prData, { operatorUsername }) {
 		],
 	]
 	const sevCounts = { critical: 0, serious: 0, act: 0, triage: 0 }
-	for (const p of needToday) {
+	for (const p of [...doNow, ...nudgeDue]) {
 		const s = severityFor(p)
 		if (sevCounts[s] != null) sevCounts[s]++
 	}
@@ -5014,7 +5043,7 @@ function generateHTML(prData, { operatorUsername }) {
 		),
 	].join("")
 	const priorityTabs = [
-		`<button class="ftab active" data-f="pri" data-v="all" aria-pressed="true">All <span class="fc">${needToday.length}</span></button>`,
+		`<button class="ftab active" data-f="pri" data-v="all" aria-pressed="true">All <span class="fc">${doNow.length + nudgeDue.length}</span></button>`,
 		...PRIORITY_TABS.map(
 			([v, label, tip]) =>
 				`<span class="tipwrap"><button class="ftab" data-f="pri" data-v="${v}" aria-pressed="false" aria-describedby="tip-${v}">${label} <span class="fc">${sevCounts[v]}</span></button><span class="tip" id="tip-${v}" role="tooltip">${escapeHtml(tip)}</span></span>`,
@@ -5037,26 +5066,41 @@ function generateHTML(prData, { operatorUsername }) {
     <div class="fbar" role="group" aria-label="Checklist"><span class="fbar-label">Checklist</span><button class="switch-ctrl" id="hideCheckedBtn" type="button" role="switch" aria-checked="false"><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-text">Hide checked rows <span class="fc">0</span></span></button></div>
   </div>`
 
-	const needTodaySection =
-		needToday.length > 0
+	const doNowSection =
+		doNow.length > 0
 			? `
   <section data-band="today">
     <div class="sec-head">
-      <h2>Need you today</h2><span class="count">${needToday.length}</span>
-      <span class="chk-progress" data-state="zero">0/${needToday.length} checked</span>
-      <span class="hint">actions only you can take - most urgent first</span>
+      <h2>Do now</h2><span class="count">${doNow.length}</span>
+      <span class="chk-progress" data-state="zero">0/${doNow.length} checked</span>
+      <span class="hint">your own tasks - most urgent first</span>
       <span class="no-match">no rows match this filter</span>
     </div>
-    <div class="card">${needToday.map(renderNeedTodayRow).join("")}
+    <div class="card">${doNow.map(renderNeedTodayRow).join("")}
     </div>
   </section>`
 			: `
   <div class="empty">
     <div class="mark">✓</div>
-    <h3>Nothing needs you today</h3>
+    <h3>Nothing to do right now</h3>
     <p>${EMPTY_LINES[Math.floor(Date.now() / 86400000) % EMPTY_LINES.length]}</p>
-    <p class="tail">${bringForward.length} to bring forward · ${waiting.length} waiting on others · ${monitoring.length} monitoring</p>
+    <p class="tail">${nudgeDue.length} to nudge · ${bringForward.length} to bring forward · ${waiting.length} waiting on others · ${monitoring.length} monitoring</p>
   </div>`
+
+	const nudgeSection =
+		nudgeDue.length > 0
+			? `
+  <section data-band="nudge">
+    <div class="sec-head">
+      <h2>Nudge due</h2><span class="count">${nudgeDue.length}</span>
+      <span class="chk-progress" data-state="zero">0/${nudgeDue.length} checked</span>
+      <span class="hint">already asked and still quiet - ask again</span>
+      <span class="no-match">no rows match this filter</span>
+    </div>
+    <div class="card">${nudgeDue.map(renderNeedTodayRow).join("")}
+    </div>
+  </section>`
+			: ""
 
 	const bringForwardSection =
 		bringForward.length > 0
@@ -5218,7 +5262,7 @@ function generateHTML(prData, { operatorUsername }) {
   }
   .icon-btn svg{display:block}
 
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
   .tile{
     background:var(--surface);border:1px solid var(--ring);border-radius:10px;
     padding:14px 16px;box-shadow:var(--shadow);
@@ -5628,9 +5672,14 @@ ${privacyNoteHtml}
   <main id="main-content">
   <div class="stats">
     <button class="tile focus" data-goto="today" type="button">
-      <div class="num">${needToday.length}</div>
-      <div><div class="lbl">Need you today</div>
-      <div class="sub">${needTodaySub}</div></div>
+      <div class="num">${doNow.length}</div>
+      <div><div class="lbl">Do now</div>
+      <div class="sub">${doNowSub}</div></div>
+    </button>
+    <button class="tile" data-goto="nudge" type="button">
+      <div class="num">${nudgeDue.length}</div>
+      <div><div class="lbl">Nudge due</div>
+      <div class="sub">${nudgeSub}</div></div>
     </button>
     <button class="tile" data-goto="forward" type="button">
       <div class="num">${bringForward.length}</div>
@@ -5650,8 +5699,9 @@ ${privacyNoteHtml}
   </div>
 ${searchBar}
 ${filterBar}
-  <p class="quick-tip"><b>New here?</b> Start at the top of <b>Need you today</b> and work down - everything in it is something only you can move forward, most urgent first. Colors, tags, badges, and common scenarios are explained in the <a href="tracker-guide.html">📖 guide</a> - worth keeping open in its own tab.</p>
-${needTodaySection}
+  <p class="quick-tip"><b>New here?</b> Start at the top of <b>Do now</b> and work down, most urgent first. Then open <b>Nudge due</b> to follow up with people who haven't replied yet. Colors, tags, badges, and common scenarios are explained in the <a href="tracker-guide.html">📖 guide</a> - worth keeping open in its own tab.</p>
+${doNowSection}
+${nudgeSection}
 ${bringForwardSection}
 ${waitingSection}
 ${monitoringSection}
@@ -5726,7 +5776,7 @@ ${monitoringSection}
 
   function applyFilters(){
     const { repo, pri, hideChecked, search } = filterState;
-    // A specific severity priority is meaningful only in "Need you today";
+    // A specific severity priority is meaningful only in "Do now" and "Nudge due";
     // the CSS hides the Waiting/Monitoring bands whenever pri is a severity.
     // "stale" is different — it spans every band, so it filters rows within
     // each band instead of hiding whole bands.
@@ -5789,11 +5839,11 @@ ${monitoringSection}
     // Priority tab counts follow the repo selection — "3 triage" should mean
     // 3 in the repo you're looking at, not 3 across everything. These counts
     // ignore the *priority* filter itself (each tab shows what it would find
-    // if you picked it next). Critical/Serious/Triage are Need-today-only
+    // if you picked it next). Critical/Serious/Triage are Do now / Nudge due only
     // escalation states; Act and Stale both span every band — Bring it
     // forward has actionable and stale rows of its own — so they count
     // across everything, to match what picking either actually reveals.
-    const todayRows = document.querySelectorAll('section[data-band="today"] .row');
+    const todayRows = document.querySelectorAll('section[data-band="today"] .row, section[data-band="nudge"] .row');
     const bySev = { critical: 0, serious: 0, triage: 0 };
     let repoTotal = 0;
     todayRows.forEach(function(row){
@@ -6928,6 +6978,7 @@ function generateGuideHTML({ now }) {
     padding:14px 16px;box-shadow:var(--shadow);border-left:4px solid var(--c, var(--accent));
   }
   .band.today{--c:var(--critical)}
+  .band.nudge{--c:var(--serious)}
   .band.forward{--c:var(--serious)}
   .band.waiting{--c:var(--ink-3)}
   .band.monitor{--c:var(--good)}
@@ -7105,10 +7156,10 @@ ${pageNavHtml("guide")}
   </header>
 
   <main id="main-content">
-  <p class="lede">Everything about how the dashboard sorts and labels docs PRs: the four groups, what a row's colors and tags mean, and how a docs PR typically moves from opening to merged.</p>
+  <p class="lede">Everything about how the dashboard sorts and labels docs PRs: the five groups, what a row's colors and tags mean, and how a docs PR typically moves from opening to merged.</p>
 
   <nav class="jump-nav">
-    <a href="#groups">The four groups</a>
+    <a href="#groups">The five groups</a>
     <a href="#reading-a-row">Reading a row</a>
     <a href="#colors">Tag colors</a>
     <a href="#priority">Priority filter</a>
@@ -7118,12 +7169,16 @@ ${pageNavHtml("guide")}
   </nav>
 
   <section class="guide-sec" id="groups">
-    <h2>The four groups</h2>
-    <p class="sec-lede">Every open docs PR sits in exactly one of these four groups. They answer one question: whose turn is it?</p>
+    <h2>The five groups</h2>
+    <p class="sec-lede">Every open docs PR sits in exactly one of these five groups. They answer one question: whose turn is it?</p>
     <div class="band-grid">
       <div class="band today">
-        <div class="band-name">Need you today</div>
-        <div class="band-desc">Something only you can do right now: review a PR, remind the code author, follow up, escalate, do a final review and merge, or close a PR whose code changes got abandoned.</div>
+        <div class="band-name">Do now</div>
+        <div class="band-desc">Your own tasks: review a PR, ask the code author to review, check their response, add a label or milestone, do a final review and merge, or close a PR whose code changes got abandoned.</div>
+      </div>
+      <div class="band nudge">
+        <div class="band-name">Nudge due</div>
+        <div class="band-desc">Someone was already asked and is still quiet, so it's time to follow up or escalate. A row that also has a task of your own stays in <b>Do now</b>.</div>
       </div>
       <div class="band forward">
         <div class="band-name">Bring it forward</div>
@@ -7135,7 +7190,7 @@ ${pageNavHtml("guide")}
       </div>
       <div class="band monitor">
         <div class="band-name">Monitoring</div>
-        <div class="band-desc">The author replied and you've already answered back - a normal conversation is happening. This group is collapsed by default (click to expand it), but if one of its conversations goes quiet for a week, that row moves over to <b>Need you today</b> asking you to check in again.</div>
+        <div class="band-desc">The author replied and you've already answered back - a normal conversation is happening. This group is collapsed by default (click to expand it), but if one of its conversations goes quiet for a week, that row moves over to <b>Nudge due</b> asking you to check in again.</div>
       </div>
     </div>
   </section>
@@ -7191,7 +7246,7 @@ ${pageNavHtml("guide")}
       </tbody>
     </table>
 
-    <p><b>Critical</b>, <b>Serious</b>, and <b>Triage</b> only narrow <b>Need you today</b> - picking one hides the other three groups. <b>Act</b> and <b>Stale</b> work differently: they show up across every group instead, since <b>Bring it forward</b> has actionable and stale rows of its own.</p>
+    <p><b>Critical</b>, <b>Serious</b>, and <b>Triage</b> only narrow <b>Do now</b> and <b>Nudge due</b> - picking one hides the other three groups. <b>Act</b> and <b>Stale</b> work differently: they show up across every group instead, since <b>Bring it forward</b> has actionable and stale rows of its own.</p>
   </section>
 
   <section class="guide-sec" id="scenarios">
@@ -7232,7 +7287,7 @@ ${pageNavHtml("guide")}
         <li>The row moves to <strong>Waiting on others</strong>.
           You've done your part - nothing more to do here until the author replies or time passes.
         </li>
-        <li>7 days pass, still no reply.
+        <li>7 days pass, still no reply. The row moves to <strong>Nudge due</strong>.
           <div class="see"><span class="lbl">You'll see</span><span class="chip nudge2">Send a follow-up</span></div>
           Post a follow-up comment on the code PR, tagging the author again.
         </li>
@@ -7253,7 +7308,7 @@ ${pageNavHtml("guide")}
       <ol>
         <li>The docs PR only merges once the code PR's author, a Core Team member, or a content reviewer approves it - either with a formal GitHub review or a clear approval left as a comment.</li>
         <li>Add the <code>${CONTENT_APPROVED_LABEL}</code> label as soon as someone approves the content - whether it's a formal GitHub review or a comment. A new commit automatically dismisses the approval, so the label keeps a record that the code PR author approved the content.</li>
-        <li>If the code PR has already merged, the row stays in <b>Need you today</b>.
+        <li>If the code PR has already merged, the row stays in <b>Do now</b>.
           <div class="see"><span class="lbl">You'll see</span><span class="chip finish">Final review, then merge</span></div> Do a final review - check the grammar and wording - and approve the PR. Leave a comment and tag <code>mautic/education-team-leaders</code> to merge the PR.
         </li>
         <li>If the code PR is still open (the docs PR is usually still a <b>Draft</b> at this point), the tracker just notes the approval for now - docs don't merge ahead of code.</li>
@@ -7332,7 +7387,7 @@ ${pageNavHtml("guide")}
           <div class="see"><span class="lbl">You'll see</span><span class="chip muted">↩ Core Team passed back to author</span></div>
           It's no longer the Core Team's turn. We're waiting on the code author's review again.
         </li>
-        <li>7 days pass with no reply from the author.
+        <li>7 days pass with no reply from the author. The row is in <strong>Nudge due</strong>.
           <div class="see"><span class="lbl">You'll see</span><span class="chip nudge2">Send a follow-up</span></div>
           This row won't escalate to the Core Team a second time. It keeps asking for follow-ups until the author replies or it goes stale.
         </li>
