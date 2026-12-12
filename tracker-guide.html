@@ -128,6 +128,7 @@
     padding:14px 16px;box-shadow:var(--shadow);border-left:4px solid var(--c, var(--accent));
   }
   .band.today{--c:var(--critical)}
+  .band.nudge{--c:var(--serious)}
   .band.forward{--c:var(--serious)}
   .band.waiting{--c:var(--ink-3)}
   .band.monitor{--c:var(--good)}
@@ -300,7 +301,7 @@
 
   <header class="top">
     <h1>Guidelines</h1>
-    <span class="updated" data-updated-iso="2026-12-12T01:25:08.707Z">Updated Sat, Dec 12, 1:25 AM</span>
+    <span class="updated" data-updated-iso="2026-12-12T14:34:03.326Z">Updated Sat, Dec 12, 2:34 PM</span>
     <a class="nav-link" href="tracker-report.html">📊 Dashboard</a>
     <a class="nav-link" href="tracker-reminders.html">📋 Author reminders</a>
     <a class="nav-link" href="tracker-privacy.html">🔒 Privacy project reviews</a>
@@ -309,10 +310,10 @@
   </header>
 
   <main id="main-content">
-  <p class="lede">Everything about how the dashboard sorts and labels docs PRs: the four groups, what a row's colors and tags mean, and how a docs PR typically moves from opening to merged.</p>
+  <p class="lede">Everything about how the dashboard sorts and labels docs PRs: the five groups, what a row's colors and tags mean, and how a docs PR typically moves from opening to merged.</p>
 
   <nav class="jump-nav">
-    <a href="#groups">The four groups</a>
+    <a href="#groups">The five groups</a>
     <a href="#reading-a-row">Reading a row</a>
     <a href="#colors">Tag colors</a>
     <a href="#priority">Priority filter</a>
@@ -322,12 +323,16 @@
   </nav>
 
   <section class="guide-sec" id="groups">
-    <h2>The four groups</h2>
-    <p class="sec-lede">Every open docs PR sits in exactly one of these four groups. They answer one question: whose turn is it?</p>
+    <h2>The five groups</h2>
+    <p class="sec-lede">Every open docs PR sits in exactly one of these five groups. They answer one question: whose turn is it?</p>
     <div class="band-grid">
       <div class="band today">
-        <div class="band-name">Need you today</div>
-        <div class="band-desc">Something only you can do right now: review a PR, remind the code author, follow up, escalate, do a final review and merge, or close a PR whose code changes got abandoned.</div>
+        <div class="band-name">Do now</div>
+        <div class="band-desc">Your own tasks: review a PR, ask the code author to review, check their response, add a label or milestone, do a final review and merge, or close a PR whose code changes got abandoned.</div>
+      </div>
+      <div class="band nudge">
+        <div class="band-name">Nudge due</div>
+        <div class="band-desc">Someone was already asked and is still quiet, so it's time to follow up or escalate. A row that also has a task of your own stays in <b>Do now</b>.</div>
       </div>
       <div class="band forward">
         <div class="band-name">Bring it forward</div>
@@ -339,7 +344,7 @@
       </div>
       <div class="band monitor">
         <div class="band-name">Monitoring</div>
-        <div class="band-desc">The author replied and you've already answered back - a normal conversation is happening. This group is collapsed by default (click to expand it), but if one of its conversations goes quiet for a week, that row moves over to <b>Need you today</b> asking you to check in again.</div>
+        <div class="band-desc">The author replied and you've already answered back - a normal conversation is happening. This group is collapsed by default (click to expand it), but if one of its conversations goes quiet for a week, that row moves over to <b>Nudge due</b> asking you to check in again.</div>
       </div>
     </div>
   </section>
@@ -395,7 +400,7 @@
       </tbody>
     </table>
 
-    <p><b>Critical</b>, <b>Serious</b>, and <b>Triage</b> only narrow <b>Need you today</b> - picking one hides the other three groups. <b>Act</b> and <b>Stale</b> work differently: they show up across every group instead, since <b>Bring it forward</b> has actionable and stale rows of its own.</p>
+    <p><b>Critical</b>, <b>Serious</b>, and <b>Triage</b> only narrow <b>Do now</b> and <b>Nudge due</b> - picking one hides the other three groups. <b>Act</b> and <b>Stale</b> work differently: they show up across every group instead, since <b>Bring it forward</b> has actionable and stale rows of its own.</p>
   </section>
 
   <section class="guide-sec" id="scenarios">
@@ -436,7 +441,7 @@
         <li>The row moves to <strong>Waiting on others</strong>.
           You've done your part - nothing more to do here until the author replies or time passes.
         </li>
-        <li>7 days pass, still no reply.
+        <li>7 days pass, still no reply. The row moves to <strong>Nudge due</strong>.
           <div class="see"><span class="lbl">You'll see</span><span class="chip nudge2">Send a follow-up</span></div>
           Post a follow-up comment on the code PR, tagging the author again.
         </li>
@@ -457,7 +462,7 @@
       <ol>
         <li>The docs PR only merges once the code PR's author, a Core Team member, or a content reviewer approves it - either with a formal GitHub review or a clear approval left as a comment.</li>
         <li>Add the <code>content-approved</code> label as soon as someone approves the content - whether it's a formal GitHub review or a comment. A new commit automatically dismisses the approval, so the label keeps a record that the code PR author approved the content.</li>
-        <li>If the code PR has already merged, the row stays in <b>Need you today</b>.
+        <li>If the code PR has already merged, the row stays in <b>Do now</b>.
           <div class="see"><span class="lbl">You'll see</span><span class="chip finish">Final review, then merge</span></div> Do a final review - check the grammar and wording - and approve the PR. Leave a comment and tag <code>mautic/education-team-leaders</code> to merge the PR.
         </li>
         <li>If the code PR is still open (the docs PR is usually still a <b>Draft</b> at this point), the tracker just notes the approval for now - docs don't merge ahead of code.</li>
@@ -536,7 +541,7 @@
           <div class="see"><span class="lbl">You'll see</span><span class="chip muted">↩ Core Team passed back to author</span></div>
           It's no longer the Core Team's turn. We're waiting on the code author's review again.
         </li>
-        <li>7 days pass with no reply from the author.
+        <li>7 days pass with no reply from the author. The row is in <strong>Nudge due</strong>.
           <div class="see"><span class="lbl">You'll see</span><span class="chip nudge2">Send a follow-up</span></div>
           This row won't escalate to the Core Team a second time. It keeps asking for follow-ups until the author replies or it goes stale.
         </li>
@@ -608,7 +613,7 @@
 
   </main>
   <footer>
-    <div>Generated on <span data-updated-iso="2026-12-12T01:25:08.707Z">Sat, Dec 12, 1:25 AM</span></div>
+    <div>Generated on <span data-updated-iso="2026-12-12T14:34:03.326Z">Sat, Dec 12, 2:34 PM</span></div>
     <div>Made with 🫶 by <a href="https://github.com/adiati98" target="_blank" rel="noopener noreferrer">Ayu Adiati</a> ✨</div>
   </footer>
 </div>
