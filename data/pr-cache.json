@@ -868,7 +868,7 @@
     "readyForReviewAt": null
   },
   "mautic/developer-documentation-new#1023": {
-    "docsUpdatedAt": "2026-12-14T15:57:08Z",
+    "docsUpdatedAt": "2026-12-14T16:14:08Z",
     "codeUpdatedAt": "2026-12-14T15:57:56Z",
     "rawDocsReviews": [
       {
@@ -887,7 +887,7 @@
           "login": "promptless-for-oss"
         },
         "created_at": "2026-12-10T11:27:20Z",
-        "body": "<!-- promptless:ci-status -->\nThe `build` check failure on commit `bee4e99` doesn't come from this suggestion, so the PR is unchanged.\n\n* The Sphinx build finishes. The failing step is `make checklinks`, which stops on three `mau.tc` short links that don't resolve:\n  * `https://mau.tc/tester` (`docs/index.rst`, line 55)\n  * `https://mau.tc/contribute` (`docs/index.rst`, line 57)\n  * `https://mau.tc/marketplace-allowlist` (`docs/marketplace/allowlist_what_and_why.rst`, line 12)\n* `mau.tc` also fails to resolve outside CI, so re-running the check won't help for now. `build` fails the same way on #1020, #1013 and #1009.\n* `prose` and Vale pass on this PR.\n\n**What will clear it:** the `mau.tc` domain resolving again, or replacing those three links with their full URLs (or adding them to `linkcheck_ignore`). After that, re-running `build` should pass here and on the other affected PRs. If you share the full URLs, Promptless can open a PR that replaces the short links."
+        "body": "<!-- promptless:ci-status -->\nThe `build` check failure on commit `a67ebf1` doesn't come from this suggestion, so the PR is unchanged. It's the same failure as on the earlier commit `bee4e99`.\n\n* The Sphinx build finishes. The failing step is `make checklinks`, which stops on three `mau.tc` short links that don't resolve:\n  * `https://mau.tc/tester` (`docs/index.rst`, line 55)\n  * `https://mau.tc/contribute` (`docs/index.rst`, line 57)\n  * `https://mau.tc/marketplace-allowlist` (`docs/marketplace/allowlist_what_and_why.rst`, line 12)\n* `mau.tc` also fails to resolve outside CI. Other PRs against `8.0` fail `make checklinks` the same way, including #1020, #1013 and #1009.\n* This PR only changes `docs/rest_api/emails.rst`. The only build warnings for that page are 'duplicate label' warnings from repeated subheadings such as **HTTP Request** and **Response**, and they don't fail the build.\n* `prose` and Vale pass on this PR. Updating the branch from `8.0` won't help, because the newer `8.0` commits don't touch the build or link-check setup.\n\n**What will clear it:** `build` is the only check expected to keep failing. It passes once the `mau.tc` domain resolves again, or once those three links are replaced with their full URLs or added to `linkcheck_ignore`. That fix is separate from this suggestion, and re-running `build` afterwards should pass here and on the other affected PRs. If you share the full URLs, Promptless can open a PR that replaces the short links."
       }
     ],
     "rawDocsReviewComments": [
@@ -2844,7 +2844,7 @@
   },
   "mautic/developer-documentation-new#1006": {
     "docsUpdatedAt": "2026-12-06T20:01:40Z",
-    "codeUpdatedAt": "2026-12-08T10:24:16Z",
+    "codeUpdatedAt": "2026-12-14T16:52:45Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -3165,7 +3165,7 @@
   },
   "mautic/developer-documentation-new#1005": {
     "docsUpdatedAt": "2026-12-08T10:23:41Z",
-    "codeUpdatedAt": "2026-12-08T10:24:16Z",
+    "codeUpdatedAt": "2026-12-14T16:52:45Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -30615,7 +30615,7 @@
   },
   "mautic/user-documentation#1264": {
     "docsUpdatedAt": "2026-12-06T17:08:38Z",
-    "codeUpdatedAt": "2026-12-09T18:00:50Z",
+    "codeUpdatedAt": "2026-12-14T16:50:30Z",
     "rawDocsReviews": [],
     "rawDocsComments": [],
     "rawDocsReviewComments": [],
@@ -30742,7 +30742,7 @@
   },
   "mautic/user-documentation#1263": {
     "docsUpdatedAt": "2026-12-09T19:08:37Z",
-    "codeUpdatedAt": "2026-12-09T18:00:50Z",
+    "codeUpdatedAt": "2026-12-14T16:50:30Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -30879,7 +30879,7 @@
   },
   "mautic/user-documentation#1261": {
     "docsUpdatedAt": "2026-12-06T18:11:05Z",
-    "codeUpdatedAt": "2026-12-08T10:28:12Z",
+    "codeUpdatedAt": "2026-12-14T16:51:13Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -31003,7 +31003,7 @@
   },
   "mautic/user-documentation#1260": {
     "docsUpdatedAt": "2026-12-08T10:33:40Z",
-    "codeUpdatedAt": "2026-12-08T10:28:12Z",
+    "codeUpdatedAt": "2026-12-14T16:51:13Z",
     "rawDocsReviews": [
       {
         "user": {
