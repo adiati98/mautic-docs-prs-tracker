@@ -1273,6 +1273,9 @@ function computeReviewRequests(rawReviewRequests, operatorLogins, appPRAuthor) {
 	return { authorRequestPing, escalationRequest }
 }
 
+// Words that make a code-PR comment a real review request, not just a notice.
+const REVIEW_ASK_PATTERN = /\b(re-?review|review|confirm|verify|check|align|correct|look)/i
+
 // The reminder/response conversation. A "ping" is any comment — by an
 // operator, a teammate, or Promptless on the docs PR (the only bot let in
 // here, since it speaks for the docs PR when it relays "I've addressed your
@@ -1308,7 +1311,7 @@ function computeConversationState({
 	// review" rather than "someone's waiting on a reply to this."
 	const taggedDocsComments = docsComments.map((c) => ({ ...c, _pingSource: "docs" }))
 	const taggedCodeComments = codeComments.map((c) => ({ ...c, _pingSource: "code" }))
-	const pings = appPRAuthor
+	const authorTags = appPRAuthor
 		? [...taggedDocsComments, ...taggedCodeComments].filter(
 				(c) =>
 					c.user.login !== appPRAuthor &&
@@ -1316,6 +1319,19 @@ function computeConversationState({
 					mentions(c.body, appPRAuthor),
 			)
 		: []
+	// On the *code* PR a tag is often just a notice (for example "heads up, we
+	// replaced your docs PRs"). A tag without a review request counts as a
+	// reminder only if the author was already asked to review earlier, so it
+	// reads as a follow-up nudge. On the docs PR any tag counts, as before.
+	const isReviewAsk = (c) => c._pingSource !== "code" || REVIEW_ASK_PATTERN.test(c.body)
+	const askDates = [
+		...authorTags.filter(isReviewAsk).map((c) => new Date(c.created_at)),
+		...(authorRequestPing ? [authorRequestPing.date] : []),
+	]
+	const firstAskDate = askDates.length ? new Date(Math.min(...askDates)) : null
+	const pings = authorTags.filter(
+		(c) => isReviewAsk(c) || (firstAskDate && new Date(c.created_at) > firstAskDate),
+	)
 	// A formal "Request review" click is a comment-free equivalent of the
 	// @-mention pings above — same reminder, different mechanism (see
 	// computeReviewRequests). Folded into the same pool so it drives the same
