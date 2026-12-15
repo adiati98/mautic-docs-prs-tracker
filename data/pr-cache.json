@@ -885,7 +885,7 @@
   },
   "mautic/developer-documentation-new#1023": {
     "docsUpdatedAt": "2026-12-14T16:14:08Z",
-    "codeUpdatedAt": "2026-12-15T15:21:23Z",
+    "codeUpdatedAt": "2026-12-15T16:07:18Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -51910,6 +51910,121 @@
         "requested_team": null
       }
     ],
+    "readyForReviewAt": null
+  },
+  "mautic/developer-documentation-new#1044": {
+    "docsUpdatedAt": "2026-12-15T17:06:10Z",
+    "codeUpdatedAt": "2026-12-15T17:01:30Z",
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-15T17:00:27Z",
+        "body": "",
+        "commit_id": "506ad66562eac5e5093ad4236fb4a93e4b78cc73"
+      }
+    ],
+    "rawDocsComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-15T17:06:10Z",
+        "body": "<!-- promptless:ci-status -->\nThe **build** check failed on commit `506ad66`. Promptless is looking into it and will update this comment with what it finds."
+      }
+    ],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-15T17:00:27Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:ad6cba2e-d8a2-4fc3-b988-dff7a4432ec1 -->\n\n- [LeadList.php:194–197 · ba8b703](<https://github.com/mautic/mautic/blob/ba8b7035d65ebcf0146ecb7b3d15fdb08833470f/app/bundles/LeadBundle/Entity/LeadList.php#L194-L197>) — The Segment API response includes rebuildIntervalMinutes.\n- [LeadList.php:157–160 · ba8b703](<https://github.com/mautic/mautic/blob/ba8b7035d65ebcf0146ecb7b3d15fdb08833470f/app/bundles/LeadBundle/Entity/LeadList.php#L157-L160>) — rebuildIntervalMinutes is writable and must be from 15 to 1440, or null.\n\n<!-- promptless-comment:v1:ad6cba2e-d8a2-4fc3-b988-dff7a4432ec1 -->",
+        "thread": 4933368255
+      }
+    ],
+    "rawCodeComments": [
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "created_at": "2026-12-15T16:54:05Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18667?cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review in progress by coderabbit.ai -->\n\n> [!NOTE]\n> <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-dark.gif\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"><img width=\"491\" alt=\"CodeRabbit ASCII loading animation\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"></picture>\n> \n> Currently processing new changes in this PR. This may take a few minutes, please wait...\n\n<!-- end of auto-generated comment: review in progress by coderabbit.ai -->\n\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18667)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-15T17:01:30Z",
+        "body": "### Promptless documentation updates\n\n- [Document Segment rebuild intervals and the --only-due option (8.0)](https://app.gopromptless.ai/suggestions/0c8f8bec-2f1c-43e6-9723-06f04c5c5826?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) documents the **Rebuild interval (minutes)** Segment option and the `mautic:segments:update --only-due` option. [Docs PR](https://github.com/mautic/user-documentation/pull/1328)\n- [Add rebuildIntervalMinutes to the Segment REST API reference (8.0)](https://app.gopromptless.ai/suggestions/0d636045-bd71-4e32-9b6e-b42402c472f4?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) adds the `rebuildIntervalMinutes` field to the Segment REST API reference. [Docs PR](https://github.com/mautic/developer-documentation-new/pull/1044)\n"
+      }
+    ],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [],
+    "readyForReviewAt": null
+  },
+  "mautic/user-documentation#1328": {
+    "docsUpdatedAt": "2026-12-15T17:00:03Z",
+    "codeUpdatedAt": "2026-12-15T17:01:30Z",
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-15T17:00:02Z",
+        "body": "",
+        "commit_id": "6c693cc1bbb6a839eabdbfcac703a413761b25b1"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-15T17:00:06Z",
+        "body": "",
+        "commit_id": "6c693cc1bbb6a839eabdbfcac703a413761b25b1"
+      }
+    ],
+    "rawDocsComments": [],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-15T17:00:03Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:be1d48b2-f9d8-4840-9d00-0792df65ca2b -->\n\n- [form.html.twig:113–114 · ba8b703](<https://github.com/mautic/mautic/blob/ba8b7035d65ebcf0146ecb7b3d15fdb08833470f/app/bundles/LeadBundle/Resources/views/List/form.html.twig#L113-L114>) — The Segment form shows Rebuild interval (minutes) after the Active option.\n- [messages.ini:782–784 · ba8b703](<https://github.com/mautic/mautic/blob/ba8b7035d65ebcf0146ecb7b3d15fdb08833470f/app/bundles/LeadBundle/Translations/en_US/messages.ini#L782-L784>) — The interval accepts 15 to 1440 minutes; empty means rebuild on every Segment update run.\n- [View source](<https://github.com/mautic/mautic/pull/18667>) — Intervals let a Segment stay current or let a slow Segment rebuild less often.\n- [UpdateLeadListsCommand.php:163 · ba8b703](<https://github.com/mautic/mautic/blob/ba8b7035d65ebcf0146ecb7b3d15fdb08833470f/app/bundles/LeadBundle/Command/UpdateLeadListsCommand.php#L163>) — The Segment update command skips a Segment until its rebuild interval has passed.\n\n<!-- promptless-comment:v1:be1d48b2-f9d8-4840-9d00-0792df65ca2b -->",
+        "thread": 4933362386
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-15T17:00:06Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:6d568399-e906-476b-b19b-b57060be1be4 -->\n\n- [LeadList.php:75–77 · ba8b703](<https://github.com/mautic/mautic/blob/ba8b7035d65ebcf0146ecb7b3d15fdb08833470f/app/bundles/LeadBundle/Entity/LeadList.php#L75-L77>) — The rebuild interval ranges from 15 to 1440 minutes.\n- [LeadList.php:316–331 · ba8b703](<https://github.com/mautic/mautic/blob/ba8b7035d65ebcf0146ecb7b3d15fdb08833470f/app/bundles/LeadBundle/Entity/LeadList.php#L316-L331>) — The interval counts from the start of the last rebuild.\n- [LeadList.php:324–330 · ba8b703](<https://github.com/mautic/mautic/blob/ba8b7035d65ebcf0146ecb7b3d15fdb08833470f/app/bundles/LeadBundle/Entity/LeadList.php#L324-L330>) — An edited Segment rebuilds at once; an unfinished rebuild retries after 15 minutes.\n- [UpdateLeadListsCommand.php:110–131 · ba8b703](<https://github.com/mautic/mautic/blob/ba8b7035d65ebcf0146ecb7b3d15fdb08833470f/app/bundles/LeadBundle/Command/UpdateLeadListsCommand.php#L110-L131>) — With --list-id, the command rebuilds that Segment without checking its interval.\n- [UpdateLeadListsCommand.php:144–155 · ba8b703](<https://github.com/mautic/mautic/blob/ba8b7035d65ebcf0146ecb7b3d15fdb08833470f/app/bundles/LeadBundle/Command/UpdateLeadListsCommand.php#L144-L155>) — --only-due limits the rebuild to active Segments that have a rebuild interval.\n- [UpdateLeadListsCommand.php:96–102 · ba8b703](<https://github.com/mautic/mautic/blob/ba8b7035d65ebcf0146ecb7b3d15fdb08833470f/app/bundles/LeadBundle/Command/UpdateLeadListsCommand.php#L96-L102>) — --only-due uses its own lock and can't combine with --list-id.\n\n<!-- promptless-comment:v1:6d568399-e906-476b-b19b-b57060be1be4 -->",
+        "thread": 4933363302
+      }
+    ],
+    "rawCodeComments": [
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "created_at": "2026-12-15T16:54:05Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18667?cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review in progress by coderabbit.ai -->\n\n> [!NOTE]\n> <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-dark.gif\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"><img width=\"491\" alt=\"CodeRabbit ASCII loading animation\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"></picture>\n> \n> Currently processing new changes in this PR. This may take a few minutes, please wait...\n\n<!-- end of auto-generated comment: review in progress by coderabbit.ai -->\n\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18667)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-15T17:01:30Z",
+        "body": "### Promptless documentation updates\n\n- [Document Segment rebuild intervals and the --only-due option (8.0)](https://app.gopromptless.ai/suggestions/0c8f8bec-2f1c-43e6-9723-06f04c5c5826?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) documents the **Rebuild interval (minutes)** Segment option and the `mautic:segments:update --only-due` option. [Docs PR](https://github.com/mautic/user-documentation/pull/1328)\n- [Add rebuildIntervalMinutes to the Segment REST API reference (8.0)](https://app.gopromptless.ai/suggestions/0d636045-bd71-4e32-9b6e-b42402c472f4?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) adds the `rebuildIntervalMinutes` field to the Segment REST API reference. [Docs PR](https://github.com/mautic/developer-documentation-new/pull/1044)\n"
+      }
+    ],
+    "rawCodeReviews": [],
+    "rawReviewRequests": [],
     "readyForReviewAt": null
   }
 }
