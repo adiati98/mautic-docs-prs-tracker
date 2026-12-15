@@ -26104,7 +26104,7 @@
     "readyForReviewAt": null
   },
   "mautic/user-documentation#1314": {
-    "docsUpdatedAt": "2026-12-15T03:03:06Z",
+    "docsUpdatedAt": "2026-12-15T07:42:34Z",
     "codeUpdatedAt": "2026-12-14T16:01:50Z",
     "rawDocsReviews": [
       {
@@ -26123,7 +26123,7 @@
           "login": "coderabbitai[bot]"
         },
         "created_at": "2026-12-12T13:25:32Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/user-documentation/pull/1314?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\n\n> [!IMPORTANT]\n> ## Review skipped\n> \n> Review was skipped as selected files did not have any reviewable changes.\n> \n> \n> \n> \n> \n> <details>\n> <summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n> <dl>\n> <dd>\n> <br>\n> \n> - **Source mode**: Auto\n> - **Repository**: [mautic/user-documentation](<https://github.com/mautic/user-documentation>)\n> - **Branch**: [7.3](<https://github.com/mautic/user-documentation/tree/7.3>)\n> - **File**: [.coderabbit.yaml](<https://github.com/mautic/user-documentation/blob/7fff513b63e30df488934828a982a0c60ca6af5b/.coderabbit.yaml>)\n> - **Commit**: [7fff513](<https://github.com/mautic/user-documentation/commit/7fff513b63e30df488934828a982a0c60ca6af5b>)\n> - **Layers**: Repository YAML\n> - **Review profile**: CHILL\n> - **Plan**: Advanced\n> - **Run ID**: `f39be4ce-8fbd-449d-a7ec-006f613d27f7`\n> \n> </dd>\n> </dl>\n> </details>\n> \n> <details>\n> <summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n> <dl>\n> <dd>\n> <br>\n> \n> Reviewing files that changed from the base of the PR and between 3a9f7b2e72042bec24b14008bc7cd633bc5e43ea and df875ef0ffa0fd691a3dbdcffb2407c96156a367.\n> \n> </dd>\n> </dl>\n> </details>\n> \n> You can disable this status message by setting the `reviews.review_status` to `false` in the CodeRabbit configuration file.\n> \n> Use the checkbox below for a quick retry:\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: skip review by coderabbit.ai -->\n\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\n### Changes\n\nThe AMQP settings documentation explains how the Path field represents the RabbitMQ virtual host and exchange name. It includes an encoded example and notes that changing the encoded path changes the virtual host.\n\n**AMQP Path documentation**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Document the AMQP Path field** <br> `docs/configuration/settings.rst`|The documentation explains the virtual host and exchange name in the Path field, shows `%2f/emails` and its saved DSN form, and advises retaining the encoded path when editing.|\n\n<!-- change_assessment_start -->\n\n\n**Estimated code review effort:** 1 (Trivial) | ~3 minutes\n\n<!-- change_assessment_commit:\"3a9f7b2e72042bec24b14008bc7cd633bc5e43ea\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p3\",\"manual\":false} -->\n**Change:** Other\n<!-- change_assessment_end -->\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-normal-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Moderate</strong> · previous review <code>3a9f7</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🟡 Moderate** · up to `3a9f7`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"3a9f7b2e72042bec24b14008bc7cd633bc5e43ea\",\"coveredCommitId\":\"3a9f7b2e72042bec24b14008bc7cd633bc5e43ea\",\"kind\":\"reviewed\"} -->\n\n[View Merge Risk details in Change Stack](https://app.coderabbit.ai/change-stack/mautic/user-documentation/pull/1314/overview?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\n<dl>\n<dd>\n<br>\n\n|         Check name         |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :------------------------ | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n|         Title check        | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The title names the main change, a documentation update that explains the encoded RabbitMQ virtual host in the AMQP Path field. The change adds six lines to docs/configuration/settings.rst covering th… |\n|      Description check     | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The description states the purpose, the file changed, and the related issue. It explains the %2f default vhost example, the encoded Path field behavior, and the location of the change. It links the re… |\n|     Linked Issues check    | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n| Out of Scope Changes check | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n\n<details>\n<summary><strong>Full details: Title check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe title names the main change, a documentation update that explains the encoded RabbitMQ virtual host in the AMQP Path field. The change adds six lines to docs/configuration/settings.rst covering the %2f default vhost example and the encoded path warning. The title is specific and matches the changeset, although the '(7.3)' suffix is extra detail.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Description check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe description states the purpose, the file changed, and the related issue. It explains the %2f default vhost example, the encoded Path field behavior, and the location of the change. It links the related issue mautic/mautic#17553. It follows the repository template sections for description and linked issue, but it has no screenshots section. That section is not needed for a documentation-only change.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/user-documentation&utm_content=1314)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/user-documentation/pull/1314?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- recent_review_status_start -->\n\nNo actionable comments were generated in the recent review.\n\n<!-- recent_review_status_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\n### Changes\n\nThe AMQP settings documentation explains how the Path field represents the RabbitMQ virtual host and exchange name. It includes an encoded example and notes that changing the encoded path changes the virtual host.\n\n**AMQP Path documentation**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Document the AMQP Path field** <br> `docs/configuration/settings.rst`|The documentation explains the virtual host and exchange name in the Path field, shows `%2f/emails` and its saved DSN form, and advises retaining the encoded path when editing.|\n\n<!-- change_assessment_start -->\n**Estimated code review effort:** 1 (Trivial) | ~3 minutes\n\n<!-- change_assessment_commit:\"72028f22390586bd4ac07b05320786c89bb91899\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p3\",\"manual\":false} -->\n**Change:** Other\n<!-- change_assessment_end -->\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-normal-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Moderate</strong> · up to <code>72028</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🟡 Moderate** · up to `72028`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"72028f22390586bd4ac07b05320786c89bb91899\",\"coveredCommitId\":\"72028f22390586bd4ac07b05320786c89bb91899\",\"kind\":\"reviewed\"} -->\n\n[View Merge Risk details in Change Stack](https://app.coderabbit.ai/change-stack/mautic/user-documentation/pull/1314/overview?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\n<dl>\n<dd>\n<br>\n\n|         Check name         |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :------------------------ | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n|         Title check        | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The title names the main change, a documentation update that explains the encoded RabbitMQ vhost in the AMQP Path field. It matches the single changed file, docs/configuration/settings.rst, and the PR… |\n|      Description check     | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The description covers the change: the default vhost `/` entered as `%2f`, the encoded Path display, and the need to keep the path encoded when editing. It names the changed file and linked issue maut… |\n|     Linked Issues check    | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n| Out of Scope Changes check | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n\n<details>\n<summary><strong>Full details: Title check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe title names the main change, a documentation update that explains the encoded RabbitMQ vhost in the AMQP Path field. It matches the single changed file, docs/configuration/settings.rst, and the PR description. The version tag (7.3) adds context but does not affect the match.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Description check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe description covers the change: the default vhost `/` entered as `%2f`, the encoded Path display, and the need to keep the path encoded when editing. It names the changed file and linked issue mautic/mautic#17553. It follows the template's Description and Linked issue sections. The Screenshots section is absent, but it applies only to UI changes, and this is a docs-only change. The description does not include testing steps, but the template does not require them.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/user-documentation&utm_content=1314)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->\n<!-- recent_review_start -->\n\n<h6>\n<details>\n<summary><strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"12\" height=\"12\" align=\"absmiddle\" alt=\"\"></picture> Recent review info</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- review_info_content -->\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: [mautic/user-documentation](<https://github.com/mautic/user-documentation>)\n- **Branch**: [7.3](<https://github.com/mautic/user-documentation/tree/7.3>)\n- **File**: [.coderabbit.yaml](<https://github.com/mautic/user-documentation/blob/7fff513b63e30df488934828a982a0c60ca6af5b/.coderabbit.yaml>)\n- **Commit**: [7fff513](<https://github.com/mautic/user-documentation/commit/7fff513b63e30df488934828a982a0c60ca6af5b>)\n- **Layers**: Repository YAML\n- **Review profile**: CHILL\n- **Plan**: Advanced\n- **Run ID**: `51c8f86a-1978-48b9-aef5-bc54d2b24422`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between fb96f04a5225e552dd24691c24faa81fd1a95b3d and 72028f22390586bd4ac07b05320786c89bb91899.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n* `docs/configuration/settings.rst`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/linked-repositories-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/linked-repositories.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Linked repositories identified</strong></summary>\n<dl>\n<dd>\n<br>\n\nCodeRabbit considers these linked repositories for cross-repo context during reviews:\n\n- [`mautic/mautic`](https://github.com/mautic/mautic) _(manual)_ → reviewed against open [PR `#17553` `fix/dsn-keep-encoded-path`](https://github.com/mautic/mautic/pull/17553) instead of the default branch\n\n</dd>\n</dl>\n</details>\n\n**Included review availability:** This review used your included allowance. Your plan provides up to 1 included review per hour; 0 remain after this review.\n\n</dd>\n</dl>\n</details>\n</h6>\n\n<!-- recent_review_end -->"
       },
       {
         "user": {
@@ -26138,6 +26138,13 @@
         },
         "created_at": "2026-12-15T03:03:06Z",
         "body": "I checked this against the current Mautic 7.3 source/PR [mautic/mautic#17553](https://github.com/mautic/mautic/pull/17553). Its `Dsn` implementation preserves the encoded path segment and normalizes hexadecimal escapes when rebuilding the DSN, so entering `%2f/emails` is displayed as `%2F/emails` after saving; both case variants are accepted.\n\nI prepared the requested correction in commit [72028f22](https://github.com/AlexanderZlobinM1/user-documentation/commit/72028f22) on [AlexanderZlobinM1/user-documentation:codex/pr-1314-corrective](https://github.com/AlexanderZlobinM1/user-documentation/tree/codex/pr-1314-corrective). Please cherry-pick it into this PR (or apply the one-line change):\n\n> A path entered as ``%2f/emails`` shows as ``%2F/emails`` after you save it, not as ``emails``. The encoded forms ``%2f`` and ``%2F`` are both valid; Mautic normalizes the hexadecimal letters when it rebuilds the DSN.\n\nLocal checks on the existing PR branch: `git diff --check` passed; Sphinx HTML build succeeded (24 pre-existing warnings); linkcheck succeeded. Vale reports the existing `UTMs` spelling error and existing warnings, with no new error from this line."
+      },
+      {
+        "user": {
+          "login": "BuggerSee"
+        },
+        "created_at": "2026-12-15T07:40:22Z",
+        "body": "Thanks @RCheesley, good catch! I’d pushed a quick fix before I saw @AlexanderZlobinM1’s comment, then swapped it for his commit since he’d already prepared it. So the note now says the path shows as %2F/emails after saving and that both %2f and %2F are valid. Thanks Alexander!"
       }
     ],
     "rawDocsReviewComments": [
@@ -47411,189 +47418,6 @@
     "rawReviewRequests": [],
     "readyForReviewAt": null
   },
-  "mautic/user-documentation#812": {
-    "docsUpdatedAt": "2026-12-04T08:50:42Z",
-    "codeUpdatedAt": "2026-11-25T13:27:21Z",
-    "rawDocsReviews": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-06-30T10:49:39Z",
-        "body": "",
-        "commit_id": "e33a268ad6c658b219ddc830f0384d3dc6953795"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-06-30T10:49:40Z",
-        "body": "",
-        "commit_id": "e33a268ad6c658b219ddc830f0384d3dc6953795"
-      }
-    ],
-    "rawDocsComments": [
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-09-15T11:18:19Z",
-        "body": "@promptless-for-oss please rebase to 7.3 branch."
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-09-15T11:18:34Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/812#issuecomment-5679301840)\n\n<!-- promptless-comment-body:v1:8cc91057-5ec8-42d7-a703-8205fd24f135 -->\n\nOn it — I'll retarget this PR to the 7.3 branch and follow up once it's done.\n\n<!-- promptless-comment:v1:8cc91057-5ec8-42d7-a703-8205fd24f135 -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-09-15T11:21:11Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/812#issuecomment-5679301840)\n\n<!-- promptless-comment-body:v1:a1133d2c-28d9-4589-84b2-902d60a67fbb -->\n\nDone — I've retargeted this PR to the **7.3** branch. Since 7.2 and 7.3 currently point to the same commit, this was a clean base change with no rebase of history and no content changes. The PR is open, draft, and mergeable against 7.3. Thanks!\n\n<!-- promptless-comment:v1:a1133d2c-28d9-4589-84b2-902d60a67fbb -->"
-      }
-    ],
-    "rawDocsReviewComments": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-06-30T10:49:39Z",
-        "body": "PR #16413 updated `tokens_help_bundle.html.twig` and `messages.ini` to drop the `foursquare`, `googleplus`, and `skype` contact field tokens, relabel `twitter` to `X` (keeping the `{contactfield=twitter}` token), and add `{contactfield=tiktok}` and `{contactfield=youtube}`. I mirrored those exact token changes in the Contact fields token table.\n\nSource: https://github.com/mautic/mautic/pull/16413/files#diff-tokens_help_bundle",
-        "thread": 3498128739
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-06-30T10:49:40Z",
-        "body": "PR #16413's `FieldModel.php` default social field set and `messages.ini` field labels (`mautic.lead.field.twitter=\"X\"`, new `tiktok`/`youtube`) confirm the same removals, the Twitter→X relabel, and the TikTok/YouTube additions, so I applied the identical changes to the alphabetical token table.\n\nSource: https://github.com/mautic/mautic/pull/16413",
-        "thread": 3498128812
-      }
-    ],
-    "rawCodeComments": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-06-30T10:50:01Z",
-        "body": "Promptless prepared a documentation update related to this change.\n\nTriggered by this PR (update default Contact social media fields).\n\nUpdated the Contact field token tables in the user docs to match: removed the Foursquare, Google+, and Skype tokens, renamed Twitter to X (the `{contactfield=twitter}` alias is unchanged), and added TikTok and YouTube tokens. Targets the 7.2 user docs branch.\n\nReview: [docs PR #812](https://github.com/mautic/user-documentation/pull/812)\n\nNo developer-documentation change was needed: the developer docs don't document the default field set or the profile-URL parsing logic as an extension surface, and the only mentions of these fields are illustrative REST API example payloads.\n"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "created_at": "2026-06-30T11:04:29Z",
-        "body": "@shinde-rahul The CI checks are not passing. Can you have a look when you get a minute?"
-      },
-      {
-        "user": {
-          "login": "codecov[bot]"
-        },
-        "created_at": "2026-07-01T06:13:20Z",
-        "body": "## [Codecov](https://app.codecov.io/gh/mautic/mautic/pull/16413?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic) Report\n:x: Patch coverage is `68.75000%` with `5 lines` in your changes missing coverage. Please review.\n:white_check_mark: Project coverage is 70.97%. Comparing base ([`4a6b0e1`](https://app.codecov.io/gh/mautic/mautic/commit/4a6b0e12d09de913b0205256467804b8e10188e4?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)) to head ([`d9582ff`](https://app.codecov.io/gh/mautic/mautic/commit/d9582ffbdf88c7484185ce013909cddc1890cc15?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)).\n:warning: Report is 2160 commits behind head on 7.x.\n\n| [Files with missing lines](https://app.codecov.io/gh/mautic/mautic/pull/16413?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic) | Patch % | Lines |\n|---|---|---|\n| [...cFullContactBundle/Controller/PublicController.php](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&filepath=plugins%2FMauticFullContactBundle%2FController%2FPublicController.php&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic#diff-cGx1Z2lucy9NYXV0aWNGdWxsQ29udGFjdEJ1bmRsZS9Db250cm9sbGVyL1B1YmxpY0NvbnRyb2xsZXIucGhw) | 0.00% | [5 Missing :warning: ](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic) |\n\n<details><summary>Additional details and impacted files</summary>\n\n\n\n[![Impacted file tree graph](https://app.codecov.io/gh/mautic/mautic/pull/16413/graphs/tree.svg?width=650&height=150&src=pr&token=JJAV4AZFpm&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)\n\n```diff\n@@             Coverage Diff              @@\n##                7.x   #16413      +/-   ##\n============================================\n+ Coverage     70.96%   70.97%   +0.01%     \n+ Complexity    38269    38267       -2     \n============================================\n  Files          2480     2480              \n  Lines        144164   144168       +4     \n============================================\n+ Hits         102300   102324      +24     \n+ Misses        41864    41844      -20     \n```\n\n| [Files with missing lines](https://app.codecov.io/gh/mautic/mautic/pull/16413?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic) | Coverage Δ | |\n|---|---|---|\n| [app/bundles/LeadBundle/Model/FieldModel.php](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&filepath=app%2Fbundles%2FLeadBundle%2FModel%2FFieldModel.php&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic#diff-YXBwL2J1bmRsZXMvTGVhZEJ1bmRsZS9Nb2RlbC9GaWVsZE1vZGVsLnBocA==) | `82.73% <ø> (ø)` | |\n| [...dles/LeadBundle/Segment/SegmentFilterIconTrait.php](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&filepath=app%2Fbundles%2FLeadBundle%2FSegment%2FSegmentFilterIconTrait.php&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic#diff-YXBwL2J1bmRsZXMvTGVhZEJ1bmRsZS9TZWdtZW50L1NlZ21lbnRGaWx0ZXJJY29uVHJhaXQucGhw) | `97.89% <100.00%> (-2.11%)` | :arrow_down: |\n| [.../bundles/PluginBundle/Helper/IntegrationHelper.php](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&filepath=app%2Fbundles%2FPluginBundle%2FHelper%2FIntegrationHelper.php&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic#diff-YXBwL2J1bmRsZXMvUGx1Z2luQnVuZGxlL0hlbHBlci9JbnRlZ3JhdGlvbkhlbHBlci5waHA=) | `65.14% <100.00%> (+6.86%)` | :arrow_up: |\n| [...cFullContactBundle/Controller/PublicController.php](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&filepath=plugins%2FMauticFullContactBundle%2FController%2FPublicController.php&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic#diff-cGx1Z2lucy9NYXV0aWNGdWxsQ29udGFjdEJ1bmRsZS9Db250cm9sbGVyL1B1YmxpY0NvbnRyb2xsZXIucGhw) | `0.00% <0.00%> (ø)` | |\n\n... and [1 file with indirect coverage changes](https://app.codecov.io/gh/mautic/mautic/pull/16413/indirect-changes?src=pr&el=tree-more&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)\n</details>\n<details><summary> :rocket: New features to boost your workflow: </summary>\n\n- :snowflake: [Test Analytics](https://docs.codecov.com/docs/test-analytics): Detect flaky tests, report on failures, and find test suite problems.\n- :package: [JS Bundle Analysis](https://docs.codecov.com/docs/javascript-bundle-analysis): Save yourself from yourself by tracking and limiting bundle sizes in JS merges.\n</details>"
-      },
-      {
-        "user": {
-          "login": "shinde-rahul"
-        },
-        "created_at": "2026-07-01T06:43:32Z",
-        "body": "@andersonjeccel, please review; CI is green now."
-      },
-      {
-        "user": {
-          "login": "sonarqubecloud[bot]"
-        },
-        "created_at": "2026-07-14T05:59:48Z",
-        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=mautic_mautic&pullRequest=16413) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=mautic_mautic&pullRequest=16413&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=mautic_mautic&pullRequest=16413&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=mautic_mautic&pullRequest=16413&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=mautic_mautic&pullRequest=16413&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=mautic_mautic&pullRequest=16413&metric=new_duplicated_lines_density&view=list)  \n  \n<!-- sqra-placement-anchor -->\n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=mautic_mautic&pullRequest=16413)\n\n"
-      },
-      {
-        "user": {
-          "login": "shinde-rahul"
-        },
-        "created_at": "2026-07-17T08:07:43Z",
-        "body": "CI fixed. "
-      },
-      {
-        "user": {
-          "login": "sonarqubecloud[bot]"
-        },
-        "created_at": "2026-09-01T15:35:42Z",
-        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=mautic_mautic&pullRequest=16413) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [3 New issues](https://sonarcloud.io/project/issues?id=mautic_mautic&pullRequest=16413&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=mautic_mautic&pullRequest=16413&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=mautic_mautic&pullRequest=16413&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=mautic_mautic&pullRequest=16413&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=mautic_mautic&pullRequest=16413&metric=new_duplicated_lines_density&view=list)  \n  \n<!-- sqra-placement-anchor -->\n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=mautic_mautic&pullRequest=16413)\n\n"
-      }
-    ],
-    "rawCodeReviews": [
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-07-01T11:08:14Z",
-        "body": "",
-        "commit_id": "8835aa2fbf68ba3f1696abecca156b7f7d37c99c"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-07-03T17:57:37Z",
-        "body": "Looks good\ntested:\n\n- created contact with old social values\n- ran migration\n- old social fields removed\n- X, TikTok, YouTube fields appear\n- edited contact, values saved\n\n<img width=\"1910\" height=\"1012\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/aee035c5-616a-4252-b426-c455b79ddee0\" />",
-        "commit_id": "91b88d31d1782b0959d321096d9159294f36efe9"
-      },
-      {
-        "user": {
-          "login": "shinde-rahul"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-07-14T06:01:58Z",
-        "body": "",
-        "commit_id": "8835aa2fbf68ba3f1696abecca156b7f7d37c99c"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-07-30T11:08:48Z",
-        "body": "That handles the removed fields, thanks!",
-        "commit_id": "d9582ffbdf88c7484185ce013909cddc1890cc15"
-      },
-      {
-        "user": {
-          "login": "hluchas"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-08-14T13:44:49Z",
-        "body": "Legit. UI works.\nTY!",
-        "commit_id": "d9582ffbdf88c7484185ce013909cddc1890cc15"
-      },
-      {
-        "user": {
-          "login": "escopecz"
-        },
-        "state": "CHANGES_REQUESTED",
-        "submitted_at": "2026-09-01T14:41:42Z",
-        "body": "Shall we add Linkedin to `getSocialProfileUrlRegex` as well?",
-        "commit_id": "d9582ffbdf88c7484185ce013909cddc1890cc15"
-      },
-      {
-        "user": {
-          "login": "patrykgruszka"
-        },
-        "state": "CHANGES_REQUESTED",
-        "submitted_at": "2026-11-25T13:27:21Z",
-        "body": "Isn't this a breaking change? The migration permanently removes the Google+, Foursquare, and Skype contact fields and their stored values. Should this target 8.x instead of 7.x?",
-        "commit_id": "6def04417a0d785c112c1f7027ea3bc27f4225c6"
-      }
-    ],
-    "rawReviewRequests": [],
-    "readyForReviewAt": null
-  },
   "mautic/user-documentation#801": {
     "docsUpdatedAt": "2026-09-15T10:43:40Z",
     "codeUpdatedAt": "2026-07-29T11:03:03Z",
@@ -50062,6 +49886,180 @@
         "submitted_at": "2026-11-23T22:24:34Z",
         "body": "",
         "commit_id": "475bbba0c9d280f35cbcab90c5b8c27081a4a001"
+      }
+    ],
+    "rawReviewRequests": [],
+    "readyForReviewAt": null
+  },
+  "mautic/user-documentation#1326": {
+    "docsUpdatedAt": "2026-12-15T05:26:45Z",
+    "codeUpdatedAt": "2026-12-15T08:02:09Z",
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-15T05:26:45Z",
+        "body": "",
+        "commit_id": "8d37e85812fc08048be2475cd5f0da308e97a9ee"
+      }
+    ],
+    "rawDocsComments": [],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-15T05:26:45Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:c0321277-dad4-4479-8df4-7020647b6ad9 -->\n\n- [tokens\\_help\\_bundle.html.twig:104–121 · 292f0fc](<https://github.com/mautic/mautic/blob/292f0fc33966ba148253c3e8224fbd4b37fdef3c/app/bundles/LeadBundle/Resources/views/Tokens/tokens_help_bundle.html.twig#L104-L121>) — Mautic lists TikTok, X, and YouTube tokens; X uses the {contactfield=twitter} token.\n- [messages.ini:119–123 · 292f0fc](<https://github.com/mautic/mautic/blob/292f0fc33966ba148253c3e8224fbd4b37fdef3c/app/bundles/LeadBundle/Translations/en_US/messages.ini#L119-L123>) — The Twitter field's label is now X, while its alias stays twitter.\n- [Version20260629095751.php:13 · 292f0fc](<https://github.com/mautic/mautic/blob/292f0fc33966ba148253c3e8224fbd4b37fdef3c/app/migrations/Version20260629095751.php#L13>) — Mautic removes the Google+, Foursquare, and Skype default Contact fields.\n- [FieldModel.php:200–214 · 292f0fc](<https://github.com/mautic/mautic/blob/292f0fc33966ba148253c3e8224fbd4b37fdef3c/app/bundles/LeadBundle/Model/FieldModel.php#L200-L214>) — TikTok and YouTube are default social Contact fields with aliases tiktok and youtube.\n\n<!-- promptless-comment:v1:c0321277-dad4-4479-8df4-7020647b6ad9 -->",
+        "thread": 4924700861
+      }
+    ],
+    "rawCodeComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-06-30T10:50:01Z",
+        "body": "Promptless prepared a documentation update related to this change.\n\nTriggered by this PR (update default Contact social media fields).\n\nUpdated the Contact field token tables in the user docs to match: removed the Foursquare, Google+, and Skype tokens, renamed Twitter to X (the `{contactfield=twitter}` alias is unchanged), and added TikTok and YouTube tokens. Targets the 7.2 user docs branch.\n\nReview: [docs PR #812](https://github.com/mautic/user-documentation/pull/812)\n\nNo developer-documentation change was needed: the developer docs don't document the default field set or the profile-URL parsing logic as an extension surface, and the only mentions of these fields are illustrative REST API example payloads.\n"
+      },
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "created_at": "2026-06-30T11:04:29Z",
+        "body": "@shinde-rahul The CI checks are not passing. Can you have a look when you get a minute?"
+      },
+      {
+        "user": {
+          "login": "codecov[bot]"
+        },
+        "created_at": "2026-07-01T06:13:20Z",
+        "body": "## [Codecov](https://app.codecov.io/gh/mautic/mautic/pull/16413?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic) Report\n:x: Patch coverage is `68.75000%` with `5 lines` in your changes missing coverage. Please review.\n:white_check_mark: Project coverage is 70.97%. Comparing base ([`4a6b0e1`](https://app.codecov.io/gh/mautic/mautic/commit/4a6b0e12d09de913b0205256467804b8e10188e4?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)) to head ([`d9582ff`](https://app.codecov.io/gh/mautic/mautic/commit/d9582ffbdf88c7484185ce013909cddc1890cc15?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)).\n:warning: Report is 2160 commits behind head on 7.x.\n\n| [Files with missing lines](https://app.codecov.io/gh/mautic/mautic/pull/16413?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic) | Patch % | Lines |\n|---|---|---|\n| [...cFullContactBundle/Controller/PublicController.php](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&filepath=plugins%2FMauticFullContactBundle%2FController%2FPublicController.php&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic#diff-cGx1Z2lucy9NYXV0aWNGdWxsQ29udGFjdEJ1bmRsZS9Db250cm9sbGVyL1B1YmxpY0NvbnRyb2xsZXIucGhw) | 0.00% | [5 Missing :warning: ](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic) |\n\n<details><summary>Additional details and impacted files</summary>\n\n\n\n[![Impacted file tree graph](https://app.codecov.io/gh/mautic/mautic/pull/16413/graphs/tree.svg?width=650&height=150&src=pr&token=JJAV4AZFpm&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)\n\n```diff\n@@             Coverage Diff              @@\n##                7.x   #16413      +/-   ##\n============================================\n+ Coverage     70.96%   70.97%   +0.01%     \n+ Complexity    38269    38267       -2     \n============================================\n  Files          2480     2480              \n  Lines        144164   144168       +4     \n============================================\n+ Hits         102300   102324      +24     \n+ Misses        41864    41844      -20     \n```\n\n| [Files with missing lines](https://app.codecov.io/gh/mautic/mautic/pull/16413?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic) | Coverage Δ | |\n|---|---|---|\n| [app/bundles/LeadBundle/Model/FieldModel.php](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&filepath=app%2Fbundles%2FLeadBundle%2FModel%2FFieldModel.php&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic#diff-YXBwL2J1bmRsZXMvTGVhZEJ1bmRsZS9Nb2RlbC9GaWVsZE1vZGVsLnBocA==) | `82.73% <ø> (ø)` | |\n| [...dles/LeadBundle/Segment/SegmentFilterIconTrait.php](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&filepath=app%2Fbundles%2FLeadBundle%2FSegment%2FSegmentFilterIconTrait.php&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic#diff-YXBwL2J1bmRsZXMvTGVhZEJ1bmRsZS9TZWdtZW50L1NlZ21lbnRGaWx0ZXJJY29uVHJhaXQucGhw) | `97.89% <100.00%> (-2.11%)` | :arrow_down: |\n| [.../bundles/PluginBundle/Helper/IntegrationHelper.php](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&filepath=app%2Fbundles%2FPluginBundle%2FHelper%2FIntegrationHelper.php&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic#diff-YXBwL2J1bmRsZXMvUGx1Z2luQnVuZGxlL0hlbHBlci9JbnRlZ3JhdGlvbkhlbHBlci5waHA=) | `65.14% <100.00%> (+6.86%)` | :arrow_up: |\n| [...cFullContactBundle/Controller/PublicController.php](https://app.codecov.io/gh/mautic/mautic/pull/16413?src=pr&el=tree&filepath=plugins%2FMauticFullContactBundle%2FController%2FPublicController.php&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic#diff-cGx1Z2lucy9NYXV0aWNGdWxsQ29udGFjdEJ1bmRsZS9Db250cm9sbGVyL1B1YmxpY0NvbnRyb2xsZXIucGhw) | `0.00% <0.00%> (ø)` | |\n\n... and [1 file with indirect coverage changes](https://app.codecov.io/gh/mautic/mautic/pull/16413/indirect-changes?src=pr&el=tree-more&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=mautic)\n</details>\n<details><summary> :rocket: New features to boost your workflow: </summary>\n\n- :snowflake: [Test Analytics](https://docs.codecov.com/docs/test-analytics): Detect flaky tests, report on failures, and find test suite problems.\n- :package: [JS Bundle Analysis](https://docs.codecov.com/docs/javascript-bundle-analysis): Save yourself from yourself by tracking and limiting bundle sizes in JS merges.\n</details>"
+      },
+      {
+        "user": {
+          "login": "shinde-rahul"
+        },
+        "created_at": "2026-07-01T06:43:32Z",
+        "body": "@andersonjeccel, please review; CI is green now."
+      },
+      {
+        "user": {
+          "login": "sonarqubecloud[bot]"
+        },
+        "created_at": "2026-07-14T05:59:48Z",
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=mautic_mautic&pullRequest=16413) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=mautic_mautic&pullRequest=16413&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=mautic_mautic&pullRequest=16413&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=mautic_mautic&pullRequest=16413&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=mautic_mautic&pullRequest=16413&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=mautic_mautic&pullRequest=16413&metric=new_duplicated_lines_density&view=list)  \n  \n<!-- sqra-placement-anchor -->\n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=mautic_mautic&pullRequest=16413)\n\n"
+      },
+      {
+        "user": {
+          "login": "shinde-rahul"
+        },
+        "created_at": "2026-07-17T08:07:43Z",
+        "body": "CI fixed. "
+      },
+      {
+        "user": {
+          "login": "sonarqubecloud[bot]"
+        },
+        "created_at": "2026-09-01T15:35:42Z",
+        "body": "## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=mautic_mautic&pullRequest=16413) **Quality Gate passed**  \nIssues  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [3 New issues](https://sonarcloud.io/project/issues?id=mautic_mautic&pullRequest=16413&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=mautic_mautic&pullRequest=16413&issueStatuses=ACCEPTED)\n\nMeasures  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=mautic_mautic&pullRequest=16413&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=mautic_mautic&pullRequest=16413&metric=new_coverage&view=list)  \n![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=mautic_mautic&pullRequest=16413&metric=new_duplicated_lines_density&view=list)  \n  \n<!-- sqra-placement-anchor -->\n[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=mautic_mautic&pullRequest=16413)\n\n"
+      },
+      {
+        "user": {
+          "login": "shinde-rahul"
+        },
+        "created_at": "2026-12-15T05:21:37Z",
+        "body": "Thanks for flagging this. You’re right: deleting the existing fields and their stored values is a breaking change. I’ll retarget this PR to 8.x and check it against that branch. The earlier translation, LinkedIn, and FullContact feedback is addressed in the current commits."
+      },
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "created_at": "2026-12-15T05:22:09Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/16413?cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review in progress by coderabbit.ai -->\n\n> [!NOTE]\n> <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-dark.gif\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"><img width=\"491\" alt=\"CodeRabbit ASCII loading animation\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"></picture>\n> \n> Currently processing new changes in this PR. This may take a few minutes, please wait...\n\n<!-- end of auto-generated comment: review in progress by coderabbit.ai -->\n\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe change updates default contact social fields. It removes Google Plus, Foursquare, and Skype, changes Twitter’s display label to X, and adds TikTok and YouTube. It updates profile URL parsing, FullContact mapping, token help, segment icons, and translations. An irreversible migration updates existing installations by changing field records and schema.\n\n**Suggested labels:** `custom-fields`, `segments`, `translations`, `installation`, `plugin`, `db-migrations`, `automated-tests`, `forms`, `user-interface`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"292f0fc33966ba148253c3e8224fbd4b37fdef3c\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n|  Check name |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :--------- | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Pr Template | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | PR `#16413` (mautic/mautic, head shinde-rahul, base 8.x) uses the repository template. Checked against .github/PULL_REQUEST_TEMPLATE.md. 1. Template table present. The five required rows appear: \"Bug fi… |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nPR `#16413` (mautic/mautic, head shinde-rahul, base 8.x) uses the repository template. Checked against .github/PULL_REQUEST_TEMPLATE.md. 1. Template table present. The five required rows appear: \"Bug fix?\", \"New feature/enhancement?\", \"Deprecations?\", \"BC breaks?\", \"Automated tests included?\". 2. Each row has one answer, not the placeholder: - Bug fix? ❌ - New feature/enhancement? ✔️ - Deprecations? ❌ - BC breaks? ✔️ - Automated tests included? ✔️ 3. \"## Description\" heading is followed by a full explanation of the change (\"What changed\", \"Why this is needed\", \"How it works\", \"Impact\"). 4. \"### 📋 Steps to test this PR:\" heading is followed by eight numbered steps. The template's first Codespaces step was replaced. The second step is not empty. The merge-up exemption does not apply. The title is \"feat(contact): update default social media fields\", not a merge of one release branch into another.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=16413)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-15T05:27:53Z",
+        "body": "### Promptless documentation updates\n\n- [Update default Contact social field tokens (X, TikTok, YouTube) for Mautic 8](https://app.gopromptless.ai/suggestions/09dfcd88-7e6d-43f4-b377-4eecec56b360?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) updates the Contact field token tables in the 8.0 user docs: removes the Foursquare, Google+ and Skype tokens, shows Twitter as X (`{contactfield=twitter}` unchanged), and adds TikTok and YouTube tokens. It replaces the earlier 7.3 docs PR #812, closed after this PR moved to 8.x. [Docs PR](https://github.com/mautic/user-documentation/pull/1326)"
+      }
+    ],
+    "rawCodeReviews": [
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-01T11:08:14Z",
+        "body": "",
+        "commit_id": "8835aa2fbf68ba3f1696abecca156b7f7d37c99c"
+      },
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-07-03T17:57:37Z",
+        "body": "Looks good\ntested:\n\n- created contact with old social values\n- ran migration\n- old social fields removed\n- X, TikTok, YouTube fields appear\n- edited contact, values saved\n\n<img width=\"1910\" height=\"1012\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/aee035c5-616a-4252-b426-c455b79ddee0\" />",
+        "commit_id": "91b88d31d1782b0959d321096d9159294f36efe9"
+      },
+      {
+        "user": {
+          "login": "shinde-rahul"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-07-14T06:01:58Z",
+        "body": "",
+        "commit_id": "8835aa2fbf68ba3f1696abecca156b7f7d37c99c"
+      },
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-07-30T11:08:48Z",
+        "body": "That handles the removed fields, thanks!",
+        "commit_id": "d9582ffbdf88c7484185ce013909cddc1890cc15"
+      },
+      {
+        "user": {
+          "login": "hluchas"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-08-14T13:44:49Z",
+        "body": "Legit. UI works.\nTY!",
+        "commit_id": "d9582ffbdf88c7484185ce013909cddc1890cc15"
+      },
+      {
+        "user": {
+          "login": "escopecz"
+        },
+        "state": "CHANGES_REQUESTED",
+        "submitted_at": "2026-09-01T14:41:42Z",
+        "body": "Shall we add Linkedin to `getSocialProfileUrlRegex` as well?",
+        "commit_id": "d9582ffbdf88c7484185ce013909cddc1890cc15"
+      },
+      {
+        "user": {
+          "login": "patrykgruszka"
+        },
+        "state": "CHANGES_REQUESTED",
+        "submitted_at": "2026-11-25T13:27:21Z",
+        "body": "Isn't this a breaking change? The migration permanently removes the Google+, Foursquare, and Skype contact fields and their stored values. Should this target 8.x instead of 7.x?",
+        "commit_id": "6def04417a0d785c112c1f7027ea3bc27f4225c6"
+      },
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-15T05:35:20Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n## Review comments\n\n#### Inline Comments\n\n<dl><dd>\n\n<details>\n<summary>&nbsp;&nbsp;<sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/major-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/major.svg\" /><img width=\"36\" height=\"16\" alt=\"Major\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/major.svg\" /></picture></sub> · 3</summary>\n\n<dl><dd>\n\n<ol>\n<li><a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/16413/commits/292f0fc33966ba148253c3e8224fbd4b37fdef3c/runs/8df3760f-bdc8-4ff9-b1fc-d4e110e6d88b/files?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment&amp;file=app%2Fmigrations%2FVersion20260629095751.php#finding-cabe7dd1155f346266222b8b\">Document the destructive change in UPGRADE-8.0.md.</a><!-- actionable-inline:02d6ef24a90da3f9d57c66d869747e5d93ab08a9aecb3f7a38d182c72180ca09 --></li>\n<li><a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/16413/commits/292f0fc33966ba148253c3e8224fbd4b37fdef3c/runs/8df3760f-bdc8-4ff9-b1fc-d4e110e6d88b/files?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment&amp;file=app%2Fmigrations%2FVersion20260629095751.php#finding-c6fda1a61970e5dd530f7828\">Check segment dependencies before dropping these columns.</a><!-- actionable-inline:7e9178e2fec9c4d0596d6d58cc202e1d9d9255c7e8a6dfb931ee77b19bd57d2f --></li>\n<li><a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/16413/commits/292f0fc33966ba148253c3e8224fbd4b37fdef3c/runs/8df3760f-bdc8-4ff9-b1fc-d4e110e6d88b/files?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment&amp;file=app%2Fbundles%2FPluginBundle%2FTests%2FHelper%2FIntegrationHelperTest.php#finding-6867e34f2efeb83a87d407b3\">Pass the two required repository dependencies.</a><!-- actionable-inline:9813bb88ebed0c97ee7e248badf9f8cfe39fa97837c103aa7b7708706cfe8751 --></li>\n</ol>\n\n</dd></dl>\n\n</details>\n\n<details>\n<summary>&nbsp;&nbsp;<sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/minor-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/minor.svg\" /><img width=\"37\" height=\"16\" alt=\"Minor\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/minor.svg\" /></picture></sub> · 3</summary>\n\n<dl><dd>\n\n<ol>\n<li><a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/16413/commits/292f0fc33966ba148253c3e8224fbd4b37fdef3c/runs/8df3760f-bdc8-4ff9-b1fc-d4e110e6d88b/files?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment&amp;file=app%2Fmigrations%2FVersion20260629095751.php#finding-59129b209ed3ee6dce25a5e6\">Handle company-field alias collisions explicitly.</a><!-- actionable-inline:75ad5ad510e05740350077ad3687f0524180a40fbb090032615ff40daf9878c8 --></li>\n<li><a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/16413/commits/292f0fc33966ba148253c3e8224fbd4b37fdef3c/runs/8df3760f-bdc8-4ff9-b1fc-d4e110e6d88b/files?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment&amp;file=app%2Fmigrations%2FVersion20260629095751.php#finding-794447978366f19df325660e\">Check every migration change before skipping.</a><!-- actionable-inline:e7f8cdda04ac33d2f2f8b39f72a81ba39edc4325b4fb965acc231639ed9c236d --></li>\n<li><a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/16413/commits/292f0fc33966ba148253c3e8224fbd4b37fdef3c/runs/8df3760f-bdc8-4ff9-b1fc-d4e110e6d88b/files?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment&amp;file=app%2Fbundles%2FPluginBundle%2FHelper%2FIntegrationHelper.php#finding-0edc0fc598f27a8c10a0af96\">Restrict the pattern to the X hostname.</a><!-- actionable-inline:4fbcf98162aebd19b6add1faa00013696fb890330e6bb8bc42f24db3c5690f5f --></li>\n</ol>\n\n</dd></dl>\n\n</details>\n\n</dd></dl>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=253cfd72-2a8e-4a44-8e01-3915f0643ce5 attempt=246ffb95-3851-44e7-b409-385164f4d519 batch=1/1 -->",
+        "commit_id": "292f0fc33966ba148253c3e8224fbd4b37fdef3c"
       }
     ],
     "rawReviewRequests": [],
