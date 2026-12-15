@@ -885,7 +885,7 @@
   },
   "mautic/developer-documentation-new#1023": {
     "docsUpdatedAt": "2026-12-14T16:14:08Z",
-    "codeUpdatedAt": "2026-12-14T21:02:34Z",
+    "codeUpdatedAt": "2026-12-15T15:21:23Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -1275,6 +1275,24 @@
         "state": "APPROVED",
         "submitted_at": "2026-12-14T15:52:40Z",
         "body": "Hi Predrag,\n\nThanks for turning this round so quickly! I've retested the latest two commits on a Mautic 7 instance and it's all looking good.\n\nThe circular parent check is sorted. We set up an email that's its own translation parent, one that's its own variant parent, and a few pairs pointing at each other (translation, variant and a mix of the two), and the details page, edit form, a send, a click and the open pixel all carried on fine. Turning tracking off on either email in a pair also turns it off for the other one, so \"off anywhere means off\" still holds. Your new unit tests for the self and two-email loops pass, along with the rest of the tracking tests, CS Fixer, Rector and PHPStan.\n\nThe Read card now says new opens aren't counted rather than showing a bare 0%, and the translation or variant form shows the hint under the switch only when the parent is off. Lovely! I also checked the earlier fixes still hold, so clicks on older copies just redirect with no hit, IP address or cookie, translations and variants follow their parent, and the resubscribe page leaves out the analytics code. Thanks too for opening mautic/mautic#18592 for the unsubscribe cookies and the preference centre hit.\n\nThanks to Jan for merging `8.x` in and moving the base over, which is where this ships. I've been through the 8.x diff and the field now has its `#[ORM\\Column]` attribute, the migration has come across with it and CI is all green. My testing was on the Mautic 7 version before that merge, so I'm going on the green CI and a read of the diff for the port itself.\n\nA few small things that could go in a follow-up, none of which need to hold this up.\n\n- The hint under the switch isn't linked to it, so a screen reader user on the switch won't hear it. Adding `aria-describedby=\"email-tracking-off-inherited\"` to the switch (or moving the text into the field's help option) would sort that.\n- The API returns the child's own stored `trackingEnabled`, so a translation of an email with tracking off still reports `true`. A read-only field with the effective value, or a line in mautic/developer-documentation-new#1023, would stop integrators telling someone tracking is on when it isn't.\n- A short docblock on `createUnsavedRedirectEntity()` saying those redirects must never be saved would be handy, as their ids come from a hash of the URL.\n- mautic/mautic#18265 is still open and touches a lot of the same files. A trial merge of the two was clean, but whichever lands second will need a quick retest of `convertUrlsToTokens()`.\n\nThanks again for sticking with this through all the rounds, the loop handling is much neater now and it's a really careful piece of privacy work!\n\nI tested and reviewed this change with the help of Claude (an AI assistant), and I've been through the findings myself before posting.\n\nSīlavāpi\n",
+        "commit_id": "bb7d5f6e22ed153468f7bb27936eded5b203d087"
+      },
+      {
+        "user": {
+          "login": "patrykgruszka"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-15T15:21:23Z",
+        "body": "",
+        "commit_id": "bb7d5f6e22ed153468f7bb27936eded5b203d087"
+      },
+      {
+        "user": {
+          "login": "escopecz"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-15T16:07:18Z",
+        "body": "",
         "commit_id": "bb7d5f6e22ed153468f7bb27936eded5b203d087"
       }
     ],
@@ -26966,7 +26984,7 @@
   },
   "mautic/user-documentation#1297": {
     "docsUpdatedAt": "2026-12-11T08:41:09Z",
-    "codeUpdatedAt": "2026-12-14T21:02:34Z",
+    "codeUpdatedAt": "2026-12-15T16:07:18Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -27348,6 +27366,24 @@
         "state": "APPROVED",
         "submitted_at": "2026-12-14T15:52:40Z",
         "body": "Hi Predrag,\n\nThanks for turning this round so quickly! I've retested the latest two commits on a Mautic 7 instance and it's all looking good.\n\nThe circular parent check is sorted. We set up an email that's its own translation parent, one that's its own variant parent, and a few pairs pointing at each other (translation, variant and a mix of the two), and the details page, edit form, a send, a click and the open pixel all carried on fine. Turning tracking off on either email in a pair also turns it off for the other one, so \"off anywhere means off\" still holds. Your new unit tests for the self and two-email loops pass, along with the rest of the tracking tests, CS Fixer, Rector and PHPStan.\n\nThe Read card now says new opens aren't counted rather than showing a bare 0%, and the translation or variant form shows the hint under the switch only when the parent is off. Lovely! I also checked the earlier fixes still hold, so clicks on older copies just redirect with no hit, IP address or cookie, translations and variants follow their parent, and the resubscribe page leaves out the analytics code. Thanks too for opening mautic/mautic#18592 for the unsubscribe cookies and the preference centre hit.\n\nThanks to Jan for merging `8.x` in and moving the base over, which is where this ships. I've been through the 8.x diff and the field now has its `#[ORM\\Column]` attribute, the migration has come across with it and CI is all green. My testing was on the Mautic 7 version before that merge, so I'm going on the green CI and a read of the diff for the port itself.\n\nA few small things that could go in a follow-up, none of which need to hold this up.\n\n- The hint under the switch isn't linked to it, so a screen reader user on the switch won't hear it. Adding `aria-describedby=\"email-tracking-off-inherited\"` to the switch (or moving the text into the field's help option) would sort that.\n- The API returns the child's own stored `trackingEnabled`, so a translation of an email with tracking off still reports `true`. A read-only field with the effective value, or a line in mautic/developer-documentation-new#1023, would stop integrators telling someone tracking is on when it isn't.\n- A short docblock on `createUnsavedRedirectEntity()` saying those redirects must never be saved would be handy, as their ids come from a hash of the URL.\n- mautic/mautic#18265 is still open and touches a lot of the same files. A trial merge of the two was clean, but whichever lands second will need a quick retest of `convertUrlsToTokens()`.\n\nThanks again for sticking with this through all the rounds, the loop handling is much neater now and it's a really careful piece of privacy work!\n\nI tested and reviewed this change with the help of Claude (an AI assistant), and I've been through the findings myself before posting.\n\nSīlavāpi\n",
+        "commit_id": "bb7d5f6e22ed153468f7bb27936eded5b203d087"
+      },
+      {
+        "user": {
+          "login": "patrykgruszka"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-15T15:21:23Z",
+        "body": "",
+        "commit_id": "bb7d5f6e22ed153468f7bb27936eded5b203d087"
+      },
+      {
+        "user": {
+          "login": "escopecz"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-15T16:07:18Z",
+        "body": "",
         "commit_id": "bb7d5f6e22ed153468f7bb27936eded5b203d087"
       }
     ],
