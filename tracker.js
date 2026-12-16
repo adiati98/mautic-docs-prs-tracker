@@ -6330,6 +6330,14 @@ const SUBPAGE_CSS = `  :root{
     background:color-mix(in srgb, var(--ink) 9%, var(--surface));
     color:var(--ink-2);border-color:var(--ring);
   }
+  .tag.merged{
+    background:color-mix(in srgb, #8250df 12%, var(--surface));
+    color:color-mix(in srgb, #8250df 70%, var(--ink));
+  }
+  .tag.open{
+    background:transparent;color:var(--ink-3);
+    border-color:var(--ring);border-style:dashed;
+  }
   .ago{font-size:11px;color:var(--ink-3);white-space:nowrap}
 
   .empty{
@@ -6615,13 +6623,24 @@ function generatePrivacyHTML(prData, { now }) {
 			})
 			.join("")
 
+	// Where the docs PR stands next to its code PR. Merged comes first because
+	// that is the PR a reviewer can look at now. An open code PR gets a quiet
+	// dashed pill: it only means "wait", so it must not look like good news
+	// (green) or a warning (yellow).
+	const codeStateTags = (pr) => {
+		const tags = []
+		if (pr.appPRNumber && pr.codeMerged) tags.push(`<span class="tag merged">Code PR merged</span>`)
+		if (pr.isDraft) tags.push(`<span class="tag back">Draft</span>`)
+		if (pr.appPRNumber && !pr.codeMerged && !pr.codeClosed) tags.push(`<span class="tag open">Code PR open</span>`)
+		return tags.join("")
+	}
+
 	const renderRow = (row) => {
 		const { pr, pp, copyOf } = row
 		const key = `privacy:${cacheKey(pr.sourceRepo, pr.number)}`
 		// A tick resets when the row's state moves on (approved, updated).
 		const status = `${pp.approved ? 1 : 0}|${pp.updatedAfterApproval ? 1 : 0}|${row.waitingOn.length}`
 		const rowLabel = `${pr.repoShort} #${pr.number}: ${pr.title}`
-		const draft = pr.isDraft ? ` <span class="tag back">Draft</span>` : ""
 		const branch = copyOf?.baseBranch ? ` (${escapeHtml(copyOf.baseBranch)})` : ""
 		const copyNote = copyOf
 			? `<div class="copy">Copy of <a href="${copyOf.url}" target="_blank" rel="noopener noreferrer">#${copyOf.number}</a>${branch}</div>`
@@ -6629,9 +6648,10 @@ function generatePrivacyHTML(prData, { now }) {
 		return `
         <tr data-key="${escapeHtml(key)}" data-status="${status}">
           <td class="chk"><input type="checkbox" aria-label="Mark ${escapeHtml(rowLabel)} as done"></td>
-          <td data-label="Docs PR"><a href="${pr.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(pr.repoShort)} #${pr.number}</a> ${escapeHtml(pr.title)}${draft}${copyNote}</td>
+          <td data-label="Docs PR"><a href="${pr.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(pr.repoShort)} #${pr.number}</a> ${escapeHtml(pr.title)}${copyNote}</td>
           <td data-label="Code PR">${codePRLink(pr)}</td>
-          <td data-label="Status"><span class="marks">${statusTags(row)}</span></td>
+          <td data-label="Status"><span class="marks">${codeStateTags(pr)}</span></td>
+          <td data-label="Review"><span class="marks">${statusTags(row)}</span></td>
         </tr>`
 	}
 
@@ -6645,12 +6665,13 @@ function generatePrivacyHTML(prData, { now }) {
 					.sort(
 						(a, b) =>
 							Number(b.waitingOn.length > 0) - Number(a.waitingOn.length > 0) ||
+							Number(Boolean(b.pr.codeMerged)) - Number(Boolean(a.pr.codeMerged)) ||
 							a.pr.number - b.pr.number,
 					)
 				return `
       <h5 class="repo-head">${escapeHtml(repo)} <span class="repo-count">${repoRows.length}</span></h5>
       <table>
-        <thead><tr><th scope="col"><span class="sr-only">Done</span></th><th scope="col">Docs PR</th><th scope="col">Code PR</th><th scope="col">Status</th></tr></thead>
+        <thead><tr><th scope="col"><span class="sr-only">Done</span></th><th scope="col">Docs PR</th><th scope="col">Code PR</th><th scope="col">Status</th><th scope="col">Review</th></tr></thead>
         <tbody>${repoRows.map(renderRow).join("")}</tbody>
       </table>`
 			})
@@ -6765,9 +6786,9 @@ ${pageNavHtml("privacy")}
           <li><b>Waiting for review</b>: this docs PR has not been approved yet.</li>
           <li><b>Updated or waiting for a reply after approval</b>: after the approval, the docs PR got new commits, or someone is waiting for your reply. Please look at it again. If there is a question, please reply. If the docs changed, please read the new changes, then approve again.</li>
           <li><b>Approved, waiting to merge</b>: one of you approved it, or the Education Team added the <code>${escapeHtml(CONTENT_APPROVED_LABEL)}</code> label to keep the record in case the approval gets dismissed. It stays here until it's merged.</li>
-          <li><b>Draft</b>: the code PR is not merged yet, so the docs can still change.</li>
         </ul>
       </li>
+      <li>The <b>Status</b> column shows where the code PR is. <b>Code PR merged</b> means the code is in, so the docs are ready to review. These rows are listed first. <b>Draft</b> means the docs PR is still a draft, so the docs can still change. <b>Code PR open</b> means the code PR is not merged yet. Some older docs PRs are not drafts but still show this. Please review those after the code PR merges.</li>
       <li><b>👀 X is waiting on you</b> means someone asked for a re-review, tagged you, or replied in a review thread you wrote in, after your approval. Please reply, or approve again. The mark goes away once you do. If the comment is on another copy of the docs PR (a backport or another branch), that copy gets its own row, marked "Copy of #…".</li>
       <li>Check a box to track your own progress. It saves only in <b>your own browser</b>.</li>
       <li>The page updates on a schedule, not right away.</li>
