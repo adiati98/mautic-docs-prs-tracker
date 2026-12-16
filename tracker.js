@@ -6780,16 +6780,21 @@ ${pageNavHtml("privacy")}
     <p>These are the documentation PRs for your code PRs in the Mautic privacy project. Please review them on GitHub.</p>
     <p class="intro-lead">How this page works:</p>
     <ul>
-      <li><b>Waiting for review</b>: nobody in the project has approved this docs PR yet.</li>
-      <li><b>Updated or waiting for a reply after approval</b>: after the approval, the docs PR changed, or someone is waiting for a reply (see 👀 below). Please take another look. Reply to any question, and approve again if the docs changed and are still correct.</li>
-      <li><b>Approved, waiting to merge</b>: one of you approved it, or the Education Team added the <code>${escapeHtml(CONTENT_APPROVED_LABEL)}</code> label once you approved to keep the record in case it gets dismissed. It stays here until it's merged.</li>
-      <li><b>👀 X is waiting on you</b>: after an approval, someone asked for a re-review, tagged you, or replied in a review thread you wrote in. Please reply, or approve again. It goes away once you do. Bots don't count. If the comment is on another copy of the docs PR (a backport or another branch), that copy gets its own row, marked "Copy of #…".</li>
-      <li><b>Status</b> column: <b>Code PR merged</b> means the code is in, so the docs are ready to review. <b>Draft</b> means the docs PR is still a draft, so the docs can still change. <b>Code PR open</b> means the code PR is not merged yet. Some older docs PRs are not drafts but still show this. Please review those after the code PR merges. Docs PRs whose code PR is merged are listed first.</li>
-      <li>Each name below lists the docs PRs for <b>that person's code PRs</b>. Click your name to jump to the docs for your own code. A docs PR the other person reviewed still shows under the code PR's author, with their name on the "Approved by" tag.</li>
-      <li>Check a box to track your progress. It saves in <b>your own browser</b> only. The page updates on a schedule, not right away.</li>
+      <li>Click your name below to jump to the docs PRs for your own code PRs. A docs PR the other person reviewed still shows under the code PR's author, with their name on the "Approved by" tag.</li>
+      <li>Each docs PR is in one of these sections:
+        <ul>
+          <li><b>Waiting for review</b>: this docs PR has not been approved yet.</li>
+          <li><b>Updated or waiting for a reply after approval</b>: after the approval, the docs PR got new commits, or someone is waiting for your reply. Please look at it again. If there is a question, please reply. If the docs changed, please read the new changes, then approve again.</li>
+          <li><b>Approved, waiting to merge</b>: one of you approved it, or the Education Team added the <code>${escapeHtml(CONTENT_APPROVED_LABEL)}</code> label to keep the record in case the approval gets dismissed. It stays here until it's merged.</li>
+        </ul>
+      </li>
+      <li>The <b>Status</b> column shows where the code PR is. <b>Code PR merged</b> means the code is in, so the docs are ready to review. These rows are listed first. <b>Draft</b> means the docs PR is still a draft, so the docs can still change. <b>Code PR open</b> means the code PR is not merged yet. Some older docs PRs are not drafts but still show this. Please review those after the code PR merges.</li>
+      <li><b>👀 X is waiting on you</b> means someone asked for a re-review, tagged you, or replied in a review thread you wrote in, after your approval. Please reply, or approve again. The mark goes away once you do. If the comment is on another copy of the docs PR (a backport or another branch), that copy gets its own row, marked "Copy of #…".</li>
+      <li>Check a box to track your own progress. It saves only in <b>your own browser</b>.</li>
+      <li>The page updates on a schedule, not right away.</li>
     </ul>
     <p class="intro-lead">Please approve with a formal GitHub review:</p>
-    <p>Use <b>Review changes → Approve → Submit review</b> on the PR. An approval written only in a comment does not count.</p>
+    <p>Use <b>Review changes → Approve → Submit review</b> on the PR. An approval written only in a comment does not count, and this page will not see it.</p>
   </div>
 ${toc}
 ${people.map(renderPerson).join("")}
