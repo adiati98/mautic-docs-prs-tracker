@@ -17387,7 +17387,7 @@
     "readyForReviewAt": null
   },
   "mautic/developer-documentation-new#687": {
-    "docsUpdatedAt": "2026-11-29T15:50:53Z",
+    "docsUpdatedAt": "2026-12-16T09:27:51Z",
     "codeUpdatedAt": "2026-10-05T10:33:12Z",
     "rawDocsReviews": [
       {
@@ -17560,6 +17560,33 @@
         "submitted_at": "2026-11-20T16:36:33Z",
         "body": "",
         "commit_id": "5c65aec55c9524f6d9f19fb47ccd7d8bab6a0740"
+      },
+      {
+        "user": {
+          "login": "escopecz"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-16T09:18:55Z",
+        "body": "",
+        "commit_id": "5c65aec55c9524f6d9f19fb47ccd7d8bab6a0740"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-16T09:19:43Z",
+        "body": "",
+        "commit_id": "5c65aec55c9524f6d9f19fb47ccd7d8bab6a0740"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-16T09:23:28Z",
+        "body": "",
+        "commit_id": "d3105a4d299678ec5804c65c57fc6f647fdd8dc3"
       }
     ],
     "rawDocsComments": [
@@ -17638,7 +17665,7 @@
           "login": "coderabbitai[bot]"
         },
         "created_at": "2026-10-13T08:23:25Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/developer-documentation-new/pull/687?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe plugin documentation now describes Doctrine ORM PHP 8 attribute mapping and updates cross-references for ORM documentation, language packs, and plugin structure.\n\n**Changes: Plugin documentation**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**ORM attribute mapping** <br> `.github/styles/config/vocabularies/Mautic/accept.txt`, `docs/links/doctrine_docs_orm_attributes.py`, `docs/plugins/database.rst`, `docs/plugins/mautic_vs_symfony.rst`|The guides describe PHP 8 attributes as a mapping option and update the `World` example to use ORM attributes. The Mautic vocabulary and cross-reference data include ORM.|\n|**Plugin documentation references** <br> `docs/links/mautic_language_packer.py`, `docs/links/mautic_language_packs.py`, `docs/plugins/mautic_vs_symfony.rst`, `docs/plugins/database.rst`|The plugin guides update directory and translation references. New cross-reference entries point to the Mautic language packager and translation packs.|\n\n<!-- change_assessment_start -->\n\n\n**Estimated code review effort:** 2 (Simple) | ~10 minutes\n\n<!-- change_assessment_commit:\"b47717397adc756ac93963e3f3c481fa8671455f\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Other\n<!-- change_assessment_end -->\n\n**Suggested reviewers:** `adiati98`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-low-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Low</strong> · up to <code>b4771</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🔵 Low** · up to `b4771`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"b47717397adc756ac93963e3f3c481fa8671455f\",\"coveredCommitId\":\"b47717397adc756ac93963e3f3c481fa8671455f\",\"kind\":\"reviewed\"} -->\n\nThis PR updates the plugin documentation for Doctrine ORM 3 attribute mapping. A few examples and descriptions would still mislead plugin developers: a downloaded static-mapping sample that fails on DBAL 4, mismatched table names between two examples, and an incorrect description of how the Translator is built. These are fixable documentation edits with no production impact, but they should be addressed before the pages are relied on for Mautic 8.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\n<dl>\n<dd>\n<br>\n\n|         Check name         |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :------------------------ | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n|         Title check        | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The title names the main change: updating the plugin entity-mapping docs for Doctrine ORM 3 so they describe PHP 8 attributes instead of docblock annotations. The changeset matches this. It edits data… |\n|     Linked Issues check    | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n| Out of Scope Changes check | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n|      Description check     | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The description covers the required structure of the template. It has a Description section that explains the Mautic 8 entity-mapping change, the files touched, and the reason for each edit. It has a … |\n\n<details>\n<summary><strong>Full details: Title check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe title names the main change: updating the plugin entity-mapping docs for Doctrine ORM 3 so they describe PHP 8 attributes instead of docblock annotations. The changeset matches this. It edits database.rst to replace the annotations section with an attributes section, and it updates mautic_vs_symfony.rst to describe attributes. The title is long (92 characters) and includes a parenthetical version reference, but it is specific and accurate.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Description check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe description covers the required structure of the template. It has a Description section that explains the Mautic 8 entity-mapping change, the files touched, and the reason for each edit. It has a Linked issue section that cites mautic/mautic#17361, but it uses 'Related upstream change' rather than the required 'Closes `#N`' keyword form, so the link does not auto-close anything. It has a Screenshots section that states the change is documentation only. The description does not include a 'how to test' or reviewer guidance, though the template's comment asks for it. The Review feedback section refers to a PR thread rather than summarizing the fixes, which is acceptable.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests (beta)</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-7044622160\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/developer-documentation-new&utm_content=687)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/developer-documentation-new/pull/687?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe plugin documentation now describes Doctrine ORM PHP 8 attribute mapping and updates cross-references for ORM documentation, language packs, and plugin structure.\n\n**Changes: Plugin documentation**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**ORM attribute mapping** <br> `.github/styles/config/vocabularies/Mautic/accept.txt`, `docs/links/doctrine_docs_orm_attributes.py`, `docs/plugins/database.rst`, `docs/plugins/mautic_vs_symfony.rst`|The guides describe PHP 8 attributes as a mapping option and update the `World` example to use ORM attributes. The Mautic vocabulary and cross-reference data include ORM.|\n|**Plugin documentation references** <br> `docs/links/mautic_language_packer.py`, `docs/links/mautic_language_packs.py`, `docs/plugins/mautic_vs_symfony.rst`, `docs/plugins/database.rst`|The plugin guides update directory and translation references. New cross-reference entries point to the Mautic language packager and translation packs.|\n\n<!-- change_assessment_start -->\n\n\n\n\n**Estimated code review effort:** 2 (Simple) | ~10 minutes\n\n<!-- change_assessment_commit:\"b47717397adc756ac93963e3f3c481fa8671455f\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Other\n<!-- change_assessment_end -->\n\n**Suggested reviewers:** `adiati98`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-low-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Low</strong> · up to <code>b4771</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🔵 Low** · up to `b4771`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"b47717397adc756ac93963e3f3c481fa8671455f\",\"coveredCommitId\":\"b47717397adc756ac93963e3f3c481fa8671455f\",\"kind\":\"reviewed\"} -->\n\nThis PR updates the plugin documentation for Doctrine ORM 3 attribute mapping. A few examples and descriptions would still mislead plugin developers: a downloaded static-mapping sample that fails on DBAL 4, mismatched table names between two examples, and an incorrect description of how the Translator is built. These are fixable documentation edits with no production impact, but they should be addressed before the pages are relied on for Mautic 8.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\n<dl>\n<dd>\n<br>\n\n|         Check name         |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :------------------------ | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n|         Title check        | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The title names the main change: updating the plugin entity-mapping docs for Doctrine ORM 3 so they describe PHP 8 attributes instead of docblock annotations. The changeset matches this. It edits data… |\n|     Linked Issues check    | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n| Out of Scope Changes check | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n|      Description check     | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The description explains the purpose: Mautic 8 moves to Doctrine ORM 3 and DBAL 4, so the developer docs must replace DocBlock annotation mapping with PHP 8 attributes. It lists each changed file and … |\n\n<details>\n<summary><strong>Full details: Title check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe title names the main change: updating the plugin entity-mapping docs for Doctrine ORM 3 so they describe PHP 8 attributes instead of docblock annotations. The changeset matches this. It edits database.rst to replace the annotations section with an attributes section, and it updates mautic_vs_symfony.rst to describe attributes. The title is long (92 characters) and includes a parenthetical version reference, but it is specific and accurate.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Description check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe description explains the purpose: Mautic 8 moves to Doctrine ORM 3 and DBAL 4, so the developer docs must replace DocBlock annotation mapping with PHP 8 attributes. It lists each changed file and what changed in it. It links the upstream issue and reviewer feedback, and states that screenshots do not apply. It follows the template's Description, Linked issue, and Screenshots sections. The Linked issue section does not use the required \"Closes #\" keyword, because the upstream change is related but not closed by this PR. The description has no testing steps. That gap is minor for a documentation-only change, so the check passes.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests (beta)</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-7044622160\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/developer-documentation-new&utm_content=687)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
       },
       {
         "user": {
@@ -17674,6 +17701,13 @@
         },
         "created_at": "2026-11-20T16:37:25Z",
         "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/687#issuecomment-7044833809)\n\n<!-- promptless-comment-body:v1:1520b5b9-b779-456c-bd7c-746d17d67856 -->\n\nI checked CodeRabbit's comments against `mautic/mautic` `8.x`. All three open suggestions were correct, so I applied them. The older October comment about a missing `:ref:` label was already fixed.\n\n1. **Mautic 4 sample (line 28): applied.** The page included `Entity/World.php` from the `mautic-4` branch of `mautic/plugin-helloworld`. That file uses `Type::STRING` and `Type::BOOLEAN`, which Doctrine DBAL 4, the version Mautic 8 ships (4.4.4 in `composer.lock`), no longer has. The sample repository has no Mautic 8 branch, so I replaced the included file with an inline `loadMetadata()` sample that uses `Types::STRING` and `Types::BOOLEAN`. I also removed `docs/code_samples/helloworld_entity_world.py`, because no page uses that downloaded sample anymore.\n2. **Different table names (line 203): applied.** The attribute example now maps the same `World` entity as the other samples: table `hello_world`, an `is_enabled` index, and the same `id`, `world`, and `is_enabled` columns.\n3. **Translator description (line 97): applied, reworded.** On `8.x`, Mautic's `Translator` doesn't extend Symfony's `Translator`. It implements Symfony's translator interfaces and passes each call to an injected Translator service. I adjusted CodeRabbit's wording so it also passes the project's Vale capitalization rule for \"Translator.\"\n\nVale reports no new findings on the changed files, and a local Sphinx build completes with no warnings on either page.\n\n\n<!-- promptless-comment:v1:1520b5b9-b779-456c-bd7c-746d17d67856 -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-16T09:26:04Z",
+        "body": "<!-- promptless:ci-status -->\nThe `build` check failure on commit `d3105a4` doesn't come from this suggestion, so I left the PR unchanged.\n\nOnly the \"Check links\" step (`make checklinks`) failed. The link checker couldn't resolve the `mau.tc` short-link domain and reported three broken links. None of them is on a page this PR changes:\n\n* `https://mau.tc/tester` and `https://mau.tc/contribute` in `docs/index.rst`\n* `https://mau.tc/marketplace-allowlist` in `docs/marketplace/allowlist_what_and_why.rst`\n\nOther PRs against `8.0` fail on the same three links. PR #1043 replaces them and is waiting for review. CI tests each PR merged with its base branch, so once #1043 is merged into `8.0`, re-running this check should clear the failure with no change to this PR. The `prose` (Vale) check passed on this commit.\n"
       }
     ],
     "rawDocsReviewComments": [
@@ -17836,6 +17870,30 @@
         "created_at": "2026-11-20T16:36:33Z",
         "body": "**Sources**\n\n<!-- promptless-comment-body:v1:cd01595d-95fa-4730-a494-0377864f59ba -->\n\n- [composer.lock:1863–1864 · c8cefa7](<https://github.com/mautic/mautic/blob/c8cefa7237a7f933c6e5bbb48a7cf022e4e57cc6/composer.lock#L1863-L1864>) — Mautic 8 ships Doctrine DBAL 4, so the samples use the Types::STRING and Types::BOOLEAN constants.\n- [ClassMetadataBuilder.php:66–75 · c8cefa7](<https://github.com/mautic/mautic/blob/c8cefa7237a7f933c6e5bbb48a7cf022e4e57cc6/app/bundles/CoreBundle/Doctrine/Mapping/ClassMetadataBuilder.php#L66-L75>) — addId() maps an unsigned, auto-generated integer id, which the attribute example mirrors.\n- [Type.php:22–30 · fb9e0ff](<https://github.com/doctrine/dbal/blob/fb9e0ffe15e1590e24dc61c0c0a23f9a33ee42ce/src/Types/Type.php#L22-L30>) — DBAL 4's Type class no longer defines type-name constants such as Type::STRING, so the old sample fails.\n- [composer.json:37 · 3bae397](<https://github.com/mautic/mautic/blob/3bae397937f472032dfadc8bfece9fe0384f2364/app/composer.json#L37>) — This merged commit pins app/composer.json to doctrine/orm ^3.7 with no doctrine/annotations dependency, establishing that Mautic 8 runs on Doctrine ORM 3.\n- [AttributeAndStaticPhpDriver.php:14 · 3bae397](<https://github.com/mautic/mautic/blob/3bae397937f472032dfadc8bfece9fe0384f2364/app/bundles/CoreBundle/Doctrine/Mapping/AttributeAndStaticPhpDriver.php#L14>) — This driver, which Mautic swaps in for every entity manager's metadata driver, composes only the ORM 3 attribute driver and the legacy static loadMetadata() driver with no annotation-driver branch, establishing that plugin entities using @ORM docblock annotations are not read.\n\n<!-- promptless-comment:v1:cd01595d-95fa-4730-a494-0377864f59ba -->",
         "thread": 4645034948
+      },
+      {
+        "user": {
+          "login": "escopecz"
+        },
+        "created_at": "2026-12-16T09:18:55Z",
+        "body": "I'm unsure why we have the example entity above without attributes and this one with attributes. Shall we join it into 1 example? Attributes is the way to go.",
+        "thread": 4943364992
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-16T09:19:43Z",
+        "body": "<!-- promptless-comment-body:v1:b32b99c6-632d-4952-b5db-a74acbf61faa -->\n\nThanks, good point. I'm merging the two into a single entity example that uses PHP attributes, and I'll reply here when the suggestion is updated.\n\n<!-- promptless-comment:v1:b32b99c6-632d-4952-b5db-a74acbf61faa -->",
+        "thread": 4943364992
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-16T09:23:28Z",
+        "body": "<!-- promptless-comment-body:v1:b81ae319-b266-447c-92d9-04bdeee9b1b8 -->\n\nAgreed, done in d3105a4. The page now has one `World` entity example that maps everything with attributes, and the \"Entity attributes\" section comes first. The separate `loadMetadata()` example is gone. The \"Entity PHP static function mapping\" section now only explains when to add `loadMetadata()` - for mapping that Mautic's `ClassMetadataBuilder` helpers build, such as `addCategory()` - and keeps the helper reference below it.\n\n\n<!-- promptless-comment:v1:b81ae319-b266-447c-92d9-04bdeee9b1b8 -->",
+        "thread": 4943364992
       }
     ],
     "rawCodeComments": [
@@ -24009,7 +24067,7 @@
     "readyForReviewAt": null
   },
   "mautic/user-documentation#1318": {
-    "docsUpdatedAt": "2026-12-14T12:16:42Z",
+    "docsUpdatedAt": "2026-12-16T10:06:37Z",
     "codeUpdatedAt": "2026-12-14T12:15:18Z",
     "rawDocsReviews": [
       {
@@ -24020,17 +24078,84 @@
         "submitted_at": "2026-12-12T20:16:01Z",
         "body": "",
         "commit_id": "d4f93d25c1a152a0cc2199bc016fc13f3c010291"
+      },
+      {
+        "user": {
+          "login": "RCheesley"
+        },
+        "state": "CHANGES_REQUESTED",
+        "submitted_at": "2026-12-16T10:02:21Z",
+        "body": "Hi @promptless-for-oss,\n\nThanks for picking this up so quickly after mautic/mautic#18598 merged, and for citing the exact code and the test. That made it easy to check!\n\nI tested this on a local Mautic 7.3 with a Segment Email and a started A/B test. The first new paragraph is right. With an active schedule the winner went to all the remaining Contacts on the next `mautic:broadcasts:send` run, and without one it didn't go anywhere. I've got one thing I'd like changed.\n\nThe second new paragraph (L237) tells people to select **Cancel schedule** after the test started, and then to schedule the Email again. In 7.3 neither step is possible from the screen. **Cancel schedule** only appears in the schedule dialog you reach from **Reschedule sending**, and that button only shows before the test starts. Once the test is running the A/B panel has no schedule controls. After **Make winner** the Email still counts as an A/B Email, so it has no **Send** or **Schedule** button either, only **A/B Test Stats**. A reader following this would get stuck (the sources you cited show the behaviour, but not where a user would click).\n\nCould you replace those two paragraphs with the text in my inline comment, please? It says what an active schedule is (published, start date passed, stop date not passed), and that making a winner doesn't create a schedule, without sending people to a button they can't find. Please also apply the same change to mautic/user-documentation#1319.\n\nOne small optional extra - \"eligible Contacts\" could say that with **Continue sending** turned off, only Contacts who were already in the Segment when sending started are included. Only add it if you can back it with code.\n\nI tested and reviewed this change with the help of Claude (an AI assistant), and I've been through the findings myself before posting. Thanks!",
+        "commit_id": "d4f93d25c1a152a0cc2199bc016fc13f3c010291"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-16T10:03:26Z",
+        "body": "",
+        "commit_id": "d4f93d25c1a152a0cc2199bc016fc13f3c010291"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-16T10:03:30Z",
+        "body": "",
+        "commit_id": "d4f93d25c1a152a0cc2199bc016fc13f3c010291"
       }
     ],
-    "rawDocsComments": [],
+    "rawDocsComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-16T10:03:22Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1318#pullrequestreview-6368759940)\n\n<!-- promptless-comment-body:v1:84f483d3-2b61-4f58-bbd0-5c092f631e1b -->\n\nThanks for testing this on 7.3. I'm replacing the two paragraphs with your suggested text here and in #1319, and I'll add the **Continue sending** detail only if the code backs it.\n\n<!-- promptless-comment:v1:84f483d3-2b61-4f58-bbd0-5c092f631e1b -->"
+      }
+    ],
     "rawDocsReviewComments": [
       {
         "user": {
           "login": "promptless-for-oss"
         },
         "created_at": "2026-12-12T20:16:01Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:b74c0f22-117c-4827-9263-cc369dafff90 -->\n\n- [messages.ini:1 · 6dc89e3](<https://github.com/mautic/mautic/blob/6dc89e3eeb7ba0071eba0c1fa70e7f9e50609230/app/bundles/EmailBundle/Translations/en_US/messages.ini#L1>) — With an active broadcast schedule, the winner goes to remaining eligible Contacts on the next broadcast send.\n- [EmailControllerFunctionalTest.php:894–939 · 6dc89e3](<https://github.com/mautic/mautic/blob/6dc89e3eeb7ba0071eba0c1fa70e7f9e50609230/app/bundles/EmailBundle/Tests/Controller/EmailControllerFunctionalTest.php#L894-L939>) — Making a winner leaves a cancelled schedule unset, so the Email must be scheduled again to send.\n- [messages.ini:332 · 6dc89e3](<https://github.com/mautic/mautic/blob/6dc89e3eeb7ba0071eba0c1fa70e7f9e50609230/app/bundles/EmailBundle/Translations/en_US/messages.ini#L332>) — The Email schedule control is labeled Cancel schedule.\n\n<!-- promptless-comment:v1:b74c0f22-117c-4827-9263-cc369dafff90 -->",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:b74c0f22-117c-4827-9263-cc369dafff90 -->\n\n- [EmailRepository.php:929–932 · e8374d8](<https://github.com/mautic/mautic/blob/e8374d8a427b60a8b7a2a85137e0d53ca112dbaa/app/bundles/EmailBundle/Entity/EmailRepository.php#L929-L932>) — Broadcast sends pick up only published Segment Emails whose start date has passed and stop date hasn't.\n- [EmailModel.php:1049 · e8374d8](<https://github.com/mautic/mautic/blob/e8374d8a427b60a8b7a2a85137e0d53ca112dbaa/app/bundles/EmailBundle/Model/EmailModel.php#L1049>) — Without Continue sending, pending Contacts are limited to Segment members added by the Email's start date.\n- [EmailRepository.php:1125–1128 · e8374d8](<https://github.com/mautic/mautic/blob/e8374d8a427b60a8b7a2a85137e0d53ca112dbaa/app/bundles/EmailBundle/Entity/EmailRepository.php#L1125-L1128>) — Mautic excludes Contacts added to the Segment after the start date when Continue sending is off.\n- [messages.ini:334 · e8374d8](<https://github.com/mautic/mautic/blob/e8374d8a427b60a8b7a2a85137e0d53ca112dbaa/app/bundles/EmailBundle/Translations/en_US/messages.ini#L334>) — The schedule dialog labels this option Continue sending emails to contacts added to the segment after sending has started?\n- [EmailModel.php:2577–2580 · e8374d8](<https://github.com/mautic/mautic/blob/e8374d8a427b60a8b7a2a85137e0d53ca112dbaa/app/bundles/EmailBundle/Model/EmailModel.php#L2577-L2580>) — The winner keeps the original Email's start date, stop date and Continue sending setting.\n- [EmailControllerFunctionalTest.php:894–939 · 6dc89e3](<https://github.com/mautic/mautic/blob/6dc89e3eeb7ba0071eba0c1fa70e7f9e50609230/app/bundles/EmailBundle/Tests/Controller/EmailControllerFunctionalTest.php#L894-L939>) — Making a winner doesn't create a schedule, so an Email without one doesn't send to remaining Contacts.\n\n<!-- promptless-comment:v1:b74c0f22-117c-4827-9263-cc369dafff90 -->",
         "thread": 4900412424
+      },
+      {
+        "user": {
+          "login": "RCheesley"
+        },
+        "created_at": "2026-12-16T10:02:20Z",
+        "body": "@promptless-for-oss please replace this line, and the paragraph after it, with the suggestion below. \"Active send schedule\" needs a plain definition, and in 7.3 **Cancel schedule** can't be reached after the test starts, so the second paragraph sends readers to a control they can't find.\n```suggestion\nIf the Email has an active send schedule, Mautic sends the winning Email to the remaining eligible Contacts the next time the ``mautic:broadcasts:send`` command runs. An Email has an active send schedule when it's published, its start date has passed and its stop date, if you set one, hasn't passed.\n\nMaking a variant the winner doesn't create or restart a schedule. If the Email had no active schedule when you made the winner, Mautic doesn't send it to the remaining Contacts.\n```",
+        "thread": 4943956401
+      },
+      {
+        "user": {
+          "login": "RCheesley"
+        },
+        "created_at": "2026-12-16T10:02:20Z",
+        "body": "@promptless-for-oss this paragraph goes away with the change above. In 7.3, **Cancel schedule** only appears in the dialog behind **Reschedule sending**, which the A/B panel shows only before the test starts. After **Make winner** the Email has no **Send** or **Schedule** button. Please don't point readers at those steps unless you can cite a way to do it.",
+        "thread": 4943956445
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-16T10:03:26Z",
+        "body": "<!-- promptless-comment-body:v1:51cadad7-547b-413d-b4ce-2ce39ddf028a -->\n\nUnderstood: replace both paragraphs with your suggested text. I'm applying it now and will reply here when it's pushed.\n\n<!-- promptless-comment:v1:51cadad7-547b-413d-b4ce-2ce39ddf028a -->",
+        "thread": 4943956401
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-16T10:03:30Z",
+        "body": "<!-- promptless-comment-body:v1:330ef4ed-771e-4008-b5b6-61ea0361a891 -->\n\nAgreed, this paragraph points to controls a reader can't reach after the test starts. It goes away with the replacement from your other comment, and I'll confirm here once that's pushed.\n\n<!-- promptless-comment:v1:330ef4ed-771e-4008-b5b6-61ea0361a891 -->",
+        "thread": 4943956445
       }
     ],
     "rawCodeComments": [
@@ -49090,7 +49215,7 @@
     "readyForReviewAt": null
   },
   "mautic/developer-documentation-new#1035": {
-    "docsUpdatedAt": "2026-12-15T13:59:10Z",
+    "docsUpdatedAt": "2026-12-16T09:14:01Z",
     "codeUpdatedAt": "2026-12-16T07:49:25Z",
     "rawDocsReviews": [
       {
@@ -49109,6 +49234,15 @@
         "state": "COMMENTED",
         "submitted_at": "2026-12-15T09:31:51Z",
         "body": "",
+        "commit_id": "e5bc9945ebfd864342f6d0feb8369d4d01f54301"
+      },
+      {
+        "user": {
+          "login": "TomasVotruba"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-12-16T09:14:00Z",
+        "body": "Yes, correct update",
         "commit_id": "e5bc9945ebfd864342f6d0feb8369d4d01f54301"
       }
     ],
@@ -50262,7 +50396,7 @@
     "readyForReviewAt": null
   },
   "mautic/developer-documentation-new#1036": {
-    "docsUpdatedAt": "2026-12-15T13:33:45Z",
+    "docsUpdatedAt": "2026-12-16T09:09:33Z",
     "codeUpdatedAt": null,
     "rawDocsReviews": [
       {
@@ -50291,9 +50425,33 @@
         "submitted_at": "2026-12-15T13:33:51Z",
         "body": "",
         "commit_id": "16eca6da53254206b2bd1d444b5c6e087b5d32a1"
+      },
+      {
+        "user": {
+          "login": "RCheesley"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-12-16T09:07:39Z",
+        "body": "We have a temporary outage on the domain but I think that it makes sense for us to use the full URL.",
+        "commit_id": "16eca6da53254206b2bd1d444b5c6e087b5d32a1"
       }
     ],
-    "rawDocsComments": [],
+    "rawDocsComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-16T09:09:25Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/1036#pullrequestreview-6367827761)\n\n<!-- promptless-comment-body:v1:cadf849a-ffc3-4853-859f-1d79a04b4491 -->\n\nThanks for the approval. The PR keeps the full URLs for all three links (Mautic Tester Docs, Contribute to Mautic, and the Marketplace allowlist application form), so it needs no further changes and the link check no longer depends on the `mau.tc` domain.\n\n\n<!-- promptless-comment:v1:cadf849a-ffc3-4853-859f-1d79a04b4491 -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-16T09:09:33Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/1036#pullrequestreview-6367827761)\n\n<!-- promptless-comment-body:v1:9e51df75-1794-439a-a78e-62352a238d23 -->\n\nPromptless resolved this discussion.\n\n<!-- promptless-comment:v1:9e51df75-1794-439a-a78e-62352a238d23 -->"
+      }
+    ],
     "rawDocsReviewComments": [
       {
         "user": {
