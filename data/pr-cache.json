@@ -52815,7 +52815,7 @@
   },
   "mautic/developer-documentation-new#1045": {
     "docsUpdatedAt": "2026-12-16T23:39:02Z",
-    "codeUpdatedAt": "2026-12-16T23:44:32Z",
+    "codeUpdatedAt": "2026-12-17T09:17:12Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -52859,6 +52859,13 @@
         },
         "created_at": "2026-12-16T23:40:06Z",
         "body": "### Promptless documentation updates\n\n- [docs: [8.0] Update CustomButtonEvent method signatures](https://app.gopromptless.ai/suggestions/fa83c46c-49b8-483f-829e-6737f7641c57?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) updates the `CustomButtonEvent` method signatures on the 8.0 \"UI\" Plugin extensions page to match this PR. [Docs PR](https://github.com/mautic/developer-documentation-new/pull/1045)"
+      },
+      {
+        "user": {
+          "login": "escopecz"
+        },
+        "created_at": "2026-12-17T09:17:12Z",
+        "body": "Thanks, @TomasVotruba! I found a regression in e4d1347b while testing email dynamic content in DDEV.\n\nWhen the contact array contains `['id' => null]`, [TokenSubscriber](https://github.com/mautic/mautic/blob/e4d1347b74aec94b3249011a72daf6381884e67b/app/bundles/EmailBundle/EventListener/TokenSubscriber.php#L88-L92) passes that ID to [PrimaryCompanyHelper::mergePrimaryCompanyWithProfileFields()](https://github.com/mautic/mautic/blob/e4d1347b74aec94b3249011a72daf6381884e67b/app/bundles/LeadBundle/Helper/PrimaryCompanyHelper.php#L23-L28). The helper accepts `null` and forwards it to `CompanyLeadRepository::getCompaniesByLeadId()`, which now requires `int|string`. With the 8.x repository, the profile fields come back unchanged and the dynamic content renders. On this PR both checks throw a `TypeError`.\n\nCould you guard the lookup in the helper and add a regression test for the null ID? I tried this locally and all three checks passed, including the new Lead entity case.\n\n```php\nif (null === $contactId) {\n    return $profileFields;\n}\n```\n\nCould you also complete the `UPGRADE-8.0.md` entries CodeRabbit flagged? In particular, plugin authors need to know about the new `Email::getSessionId()` return type and the stricter parameters on public methods they call directly, including those on final classes."
       }
     ],
     "rawCodeReviews": [
