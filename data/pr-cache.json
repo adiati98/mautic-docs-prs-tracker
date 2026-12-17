@@ -29373,7 +29373,7 @@
   },
   "mautic/user-documentation#1280": {
     "docsUpdatedAt": "2026-12-15T13:38:47Z",
-    "codeUpdatedAt": "2026-12-16T11:36:57Z",
+    "codeUpdatedAt": "2026-12-17T23:21:07Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -29506,6 +29506,15 @@
         "state": "COMMENTED",
         "submitted_at": "2026-12-16T11:36:57Z",
         "body": "Please rebase this onto 8.x and retarget it, since it is a feature; only DetailControllerTest.php conflicts. The points @RCheesley raised are still open on the current head. One addition: the version links should get `target=\"_blank\"` and `rel=\"noopener noreferrer\"` like the other outbound buttons on the page.",
+        "commit_id": "f52d9aba31fd0f6ef37e6ffa7b80ab9256a48f7e"
+      },
+      {
+        "user": {
+          "login": "gcomneno"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-17T23:21:07Z",
+        "body": "Hi Anderson, Rachel and Predrag,\n\nI've independently reviewed and tested the current head (`f52d9ab`) and wanted to share some additional evidence regarding the existing review points.\n\n**Shared tag helper**\n\nI performed differential rendering against the PR baseline using Twig 3.31.1 and PHP 8.4.24.\n\n- 12/12 differential cases passed.\n- Duplicate `href` attributes were reproduced in all nine linked baseline cases and eliminated in the candidate.\n- Normalized markup remained equivalent across all twelve cases.\n- Three deliberate mutations (duplicate href, incorrect destination and missing additional attributes) were successfully detected by the test harness.\n\n**Single-pipe constraints**\n\nInterestingly, the live public catalogue currently exposes several compound single-pipe constraints as individual filter options, including:\n\n- `^3.0|^4.0`\n- `^3.2|^4.0`\n- `^5.2|^6.0|^7.0`\n\nI tested five representative live filter options, including the first two compound constraints, and all five were correctly selected through the query parameter format introduced by this PR.\n\nThe upstream `MauticVersionConstraintFormatter::split()` also splits on double pipes only.\n\nThis suggests that splitting single-pipe expressions may require coordination with the public catalogue to preserve filter compatibility.\n\n**Caret labels**\n\nRachel's question about the `v7.0+` convention can be answered from the upstream formatter and its tests:\n\nhttps://github.com/mautic/mautic-public-marketplace/blob/e4cbba7cfe1df75bde2ae4394dec58017086cabc/tests/Formatter/MauticVersionConstraintFormatterTest.php\n\nThe catalogue explicitly expects `v4.4+` for `^4.4.0`, so the wording follows an existing convention, although documenting its meaning would certainly help.\n\nThe public placeholder also returned HTTP 200 with the expected JPEG content type. This does not address the offline and CSP concerns already raised.\n\nMy isolated experiments did not exercise Mautic's application-level sanitization, accessibility behaviour or the complete functional suite.\n\nI'm leaving this as a comment rather than an approval while the remaining review points and the retarget to `8.x` are addressed.\n\nThis review was conducted with the assistance of ChatGPT, with the experiments executed locally and their results checked before posting.\n\nThanks for the work on this improvement!",
         "commit_id": "f52d9aba31fd0f6ef37e6ffa7b80ab9256a48f7e"
       }
     ],
@@ -52962,7 +52971,7 @@
   },
   "mautic/user-documentation#1332": {
     "docsUpdatedAt": "2026-12-16T15:31:38Z",
-    "codeUpdatedAt": "2026-12-16T15:31:31Z",
+    "codeUpdatedAt": "2026-12-17T21:09:57Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -53047,7 +53056,7 @@
   },
   "mautic/user-documentation#1331": {
     "docsUpdatedAt": "2026-12-16T15:31:40Z",
-    "codeUpdatedAt": "2026-12-16T15:31:31Z",
+    "codeUpdatedAt": "2026-12-17T21:09:57Z",
     "rawDocsReviews": [
       {
         "user": {
