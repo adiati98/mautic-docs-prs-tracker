@@ -740,6 +740,22 @@ function extractBackportParentNumber(text, sourceRepo, includePortAlone = true) 
 	return null
 }
 
+// Promptless opens a copy with one sentence that says it all: "Brings the Focus
+// Item tracking-consent docs from #1135 (7.3) to the `8.0` branch" or
+// "Cherry-picks the Focus Item cookie docs from #1165 (7.3) to the 8.0
+// branch". No fixed verb, so it is read by its shape instead: "from #N (A) to
+// [the] B branch". Only trusted when B is the branch this PR really targets
+// and A is a different one, so a sentence about some other branch pair never
+// names a parent for this PR. Returns { number, repo } or null.
+function extractCopyStatementParent(text, baseBranch, sourceRepo) {
+	if (!text || !baseBranch) return null
+	const m = text.match(
+		/\bfrom\s+(?:PR\s*)?(?<![\w/])#(\d+)\s*\(\s*`?([\w.]+)`?\s*\)\s+to\s+(?:the\s+)?`?([\w.]+)`?\s+branch\b/i,
+	)
+	if (!m || m[3] !== baseBranch || m[2] === baseBranch) return null
+	return { number: Number(m[1]), repo: sourceRepo }
+}
+
 // A bare "#NNN" not glued to a repo qualifier — GitHub's shorthand for a
 // same-repo issue/PR, with no backport-ish word required next to it. Used
 // only where a title's own "— branch X" suffix already establishes this PR
@@ -880,11 +896,9 @@ async function findBackportParent({
 
 	// Signal 1 — an explicit reference wins outright: it names the parent, so
 	// there's nothing to guess at.
-	const referenced = extractBackportParentNumber(
-		`${title}\n${body || ""}`,
-		repo,
-		allowPortAloneWord,
-	)
+	const referenced =
+		extractCopyStatementParent(body, baseBranch, repo) ??
+		extractBackportParentNumber(`${title}\n${body || ""}`, repo, allowPortAloneWord)
 	const byReference = await confirm(referenced)
 	if (byReference) return byReference
 
@@ -2036,7 +2050,7 @@ async function main() {
 		// — that would otherwise read as a mis-targeted PR.
 		const mismatchedBranch =
 			!codeClosed && codeExpectedBranch !== null && codeExpectedBranch !== baseBranch
-		const backportParent =
+		let backportParent =
 			inheritedBackportParent ??
 			(mismatchedBranch && !featureNotInBranch
 				? await findBackportParent({
@@ -2049,6 +2063,32 @@ async function main() {
 						allowPortAloneWord: !isDependabotPR && !isManualDependencyBackport,
 					})
 				: null)
+		// A copy can sit on the right branch for its own code PR and still be a
+		// copy: when the change was ported to a newer line, that line often has
+		// its own code PR, so the branch matches and nothing above looks for a
+		// parent. Ported PRs usually say so ("Cherry-picks ... from #1165") and
+		// keep the parent's title, bar a branch suffix like "(8.0)". Either
+		// signal finds a candidate; it only counts once it is confirmed as a
+		// real, earlier PR in the same repo on a different branch (see
+		// findBackportParent).
+		if (!backportParent && !mismatchedBranch) {
+			backportParent = await findBackportParent({
+				repo: pr.sourceRepo,
+				number: pr.number,
+				title: pr.title,
+				body: pr.body,
+				baseBranch,
+				expectedBranch: null,
+				createdAt: pr.created_at,
+				allowTitleMatch: !isDependabotPR && !isManualDependencyBackport,
+				// A bare "port" is too weak here: with a code PR of its own and the
+				// right branch, nothing else says this is a copy, and a sentence
+				// like "the 8.0 port of #1165 adds a section nearby" only names a
+				// neighbouring PR. Real copies say "cherry-pick" or "backport", or
+				// share the parent's title.
+				allowPortAloneWord: false,
+			})
+		}
 		// A follow-up corrects docs that are already published, so it belongs
 		// on the branch of the PR it follows — even when the code fix landed
 		// on an older line and reached this one by a merge forward.
