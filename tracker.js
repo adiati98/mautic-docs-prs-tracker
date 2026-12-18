@@ -1244,6 +1244,16 @@ function computeReviewRequests(rawReviewRequests, operatorLogins, appPRAuthor) {
 	const authorRequestPing = earliestAuthorRequest
 		? { date: new Date(earliestAuthorRequest.created_at), actor: earliestAuthorRequest.actor.login }
 		: null
+	// The most recent click is what restarts the clock when the same person is
+	// asked again (a re-review). The earliest one above still anchors "when was
+	// the author first asked".
+	const latestAuthorRequest = authorRequests.reduce(
+		(best, e) => (!best || new Date(e.created_at) > new Date(best.created_at) ? e : best),
+		null,
+	)
+	const authorRequestLatest = latestAuthorRequest
+		? { date: new Date(latestAuthorRequest.created_at), actor: latestAuthorRequest.actor.login }
+		: null
 
 	const escalationRequests = operatorRequests.filter(
 		(e) =>
@@ -1270,7 +1280,7 @@ function computeReviewRequests(rawReviewRequests, operatorLogins, appPRAuthor) {
 		}
 	}
 
-	return { authorRequestPing, escalationRequest }
+	return { authorRequestPing, authorRequestLatest, escalationRequest }
 }
 
 // Words that make a code-PR comment a real review request, not just a notice.
@@ -1299,6 +1309,7 @@ function computeConversationState({
 	operatorLogins,
 	appPRAuthor,
 	authorRequestPing,
+	authorRequestLatest,
 	escalationTargetLogins,
 	escalationDate,
 }) {
@@ -1337,10 +1348,10 @@ function computeConversationState({
 	// computeReviewRequests). Folded into the same pool so it drives the same
 	// remind/follow-up/escalate clock without any downstream code needing to
 	// know which mechanism was used.
-	if (authorRequestPing) {
+	if (authorRequestLatest) {
 		pings.push({
-			user: { login: authorRequestPing.actor },
-			created_at: authorRequestPing.date.toISOString(),
+			user: { login: authorRequestLatest.actor },
+			created_at: authorRequestLatest.date.toISOString(),
 			_pingSource: "review-request",
 		})
 	}
@@ -1405,6 +1416,18 @@ function computeConversationState({
 		? operatorLogins.has(lastPingActor.toLowerCase())
 		: false
 
+	// A "Request review" click on someone who already reviewed this docs PR
+	// before the click is a request to review it again, not a first review.
+	const lastPingIsReReview =
+		lastPingSource === "review-request" &&
+		Boolean(appPRAuthor) &&
+		docsReviews.some(
+			(r) =>
+				r.user.login === appPRAuthor &&
+				["COMMENTED", "APPROVED", "CHANGES_REQUESTED"].includes(r.state) &&
+				new Date(r.submitted_at) < lastPingDate,
+		)
+
 	const lastOperatorTouchDate = latestDate([
 		...allComments
 			.filter((c) => operatorLogins.has(c.user.login.toLowerCase()))
@@ -1467,6 +1490,7 @@ function computeConversationState({
 		lastPingActor,
 		lastPingSource,
 		lastPingByOperator,
+		lastPingIsReReview,
 		lastOperatorTouchDate,
 		lastAuthorEventDate,
 		lastAuthorDocsEventDate,
@@ -2348,7 +2372,7 @@ async function main() {
 						new Date(e.submitted_at || e.created_at) > lastApprovalDate,
 				))
 
-		const { authorRequestPing, escalationRequest } = computeReviewRequests(
+		const { authorRequestPing, authorRequestLatest, escalationRequest } = computeReviewRequests(
 			rawReviewRequests,
 			operatorLogins,
 			appPRAuthor,
@@ -2359,6 +2383,7 @@ async function main() {
 			lastPingActor,
 			lastPingSource,
 			lastPingByOperator,
+			lastPingIsReReview,
 			lastOperatorTouchDate,
 			lastAuthorEventDate,
 			lastAuthorDocsEventDate,
@@ -2371,6 +2396,7 @@ async function main() {
 			operatorLogins,
 			appPRAuthor,
 			authorRequestPing,
+			authorRequestLatest,
 			escalationTargetLogins: new Set(ESCALATION_TARGETS.logins),
 			escalationDate: escalationRequest ? escalationRequest.date : null,
 		})
@@ -2458,6 +2484,12 @@ async function main() {
 		// review, so this PR waits instead (see the category override below).
 		const backportParentMerged = backportParent !== null && backportParent.merged
 		if (backportParentMerged) finalReviewActionable = true
+		// The code author was asked to review again after their approval (a
+		// re-review). Their old approval no longer covers what changed, so the
+		// maintainer's final review waits until they answer.
+		if (lastPingIsReReview && hasHumanPingSinceApproval && !handedBack) {
+			finalReviewActionable = false
+		}
 		// Just a label check — no clock, no "since when". You put the label on
 		// (or a bot did); this just makes sure it doesn't go unnoticed.
 		let needsRebaseFlag = hasNeedsRebaseLabel
@@ -2895,6 +2927,7 @@ async function main() {
 			lastPingActor,
 			lastPingSource,
 			lastPingByOperator,
+			lastPingIsReReview,
 			// The author already approved the content; the latest ping is a
 			// comment made after that (a question, a nudge), not a request to
 			// review. The copy says "commented", not "reminded to review".
@@ -3378,6 +3411,10 @@ function metaLine(pr) {
 				parts.push(
 					`Core Team (<b>${escapeHtml(pr.lastPingActor)}</b>) asked the author to review, no reply since`,
 				)
+			} else if (pr.lastPingIsReReview) {
+				parts.push(
+					`<b>${escapeHtml(pr.lastPingActor)}</b> asked the author to re-review ${daysAgoText(pr.lastPingDate)}, no reply since`,
+				)
 			} else if (pr.askedAfterApproval) {
 				parts.push(
 					`author approved · <b>${escapeHtml(pr.lastPingActor)}</b> commented ${daysAgoText(pr.lastPingDate)}, no reply since`,
@@ -3427,6 +3464,8 @@ function metaLine(pr) {
 			parts.push(
 				pr.handedBack
 					? `Core Team (<b>${escapeHtml(pr.lastPingActor)}</b>) asked the author, waiting for a reply`
+					: pr.lastPingIsReReview
+						? `<b>${escapeHtml(pr.lastPingActor)}</b> asked the author to re-review, waiting for a reply`
 					: pr.askedAfterApproval
 						? `author approved · <b>${escapeHtml(pr.lastPingActor)}</b> commented, waiting for a reply`
 					: pr.pingEverSent && !pr.lastPingByOperator
@@ -3735,6 +3774,9 @@ function chipsFor(pr) {
 	}
 	const handback = handbackChip(pr)
 	if (handback) chips.push(handback)
+
+	const reReview = reReviewChip(pr)
+	if (reReview) chips.push(reReview)
 
 	const reminded = remindedOpenChip(pr)
 	if (reminded) chips.push(reminded)
@@ -4318,6 +4360,17 @@ const NAMED_BY_OWN_CHIP = new Set([
 	"needs-escalate-core-team",
 ])
 
+// A maintainer used GitHub's "Request review" on a code author who had
+// already reviewed this docs PR, and the author hasn't answered yet. Names
+// both people, since the report is shared.
+function reReviewChip(pr) {
+	if (!pr.lastPingIsReReview || pr.handedBack || !hasOutstandingDocsPing(pr)) return null
+	return {
+		cls: "manual",
+		text: `Need re-review from ${escapeHtml(pr.appPRAuthor)} — asked by ${escapeHtml(pr.lastPingActor)}`,
+	}
+}
+
 function remindedOpenChip(pr) {
 	// Otherwise, skip this only when the category's own metaLine text
 	// already names the same outstanding tag (e.g.
@@ -4386,6 +4439,8 @@ function waitingChipsFor(pr) {
 	if (backportTo) chips.push(backportTo)
 	const community = communityChip(pr)
 	if (community) chips.push(community)
+	const reReview = reReviewChip(pr)
+	if (reReview) chips.push(reReview)
 	if (pr.category === "waiting-escalation-response") {
 		chips.push({
 			cls: "muted",
@@ -4662,7 +4717,7 @@ function reminderMark(pr) {
 		// Need review, via the fall-through below, so a review request is never
 		// downgraded to "reply to a comment" by one.)
 		if (pr.lastPingSource === "review-request") {
-			return { kind: "review", sortDate: pr.lastPingDate }
+			return { kind: "review", reReview: pr.lastPingIsReReview, sortDate: pr.lastPingDate }
 		}
 		return { kind: "respond", who: pr.lastPingActor, sortDate: pr.lastPingDate }
 	}
@@ -6081,7 +6136,7 @@ function renderAuthorGroup(group) {
 			const markHtml = suppressReviewMark
 				? ""
 				: mark.kind === "review"
-					? `<span class="mark review">Need review</span>`
+					? `<span class="mark review">${mark.reReview ? "Need re-review" : "Need review"}</span>`
 					: `<span class="mark respond">Response to comment from ${escapeHtml(mark.who)}</span>`
 			const rowLabel = `${pr.repoShort} #${pr.number}: ${pr.title}`
 			const status = escapeHtml(statusSignature(pr))
@@ -7489,7 +7544,7 @@ ${pageNavHtml("guide")}
   <section class="guide-sec" id="reminders-page">
     <h2>The reminders page</h2>
     <p class="sec-lede"><a href="https://adiati98.github.io/mautic-docs-prs-tracker/tracker-reminders.html">Docs PR review reminders</a> is a separate page meant to be shared directly with code PR authors.</p>
-    <p>It lists every docs PR whose linked code PR has merged and where the ball is genuinely in the code author's court, grouped by author. Once the code author approves the docs PR, it disappears from this page - nothing left to ask them. Every row here gets one of two marks: <b>Need review</b> (the code PR has already merged, so this docs PR needs the code author's review), or <b>Response to comment from X</b> (the code PR author hasn't replied to X's comment yet).</p>
+    <p>It lists every docs PR whose linked code PR has merged and where the ball is genuinely in the code author's court, grouped by author. Once the code author approves the docs PR, it disappears from this page - nothing left to ask them. Every row here gets one of three marks: <b>Need review</b> (the code PR has already merged, so this docs PR needs the code author's review), <b>Need re-review</b> (a maintainer used GitHub's Request review button on a code author who already reviewed this docs PR, so it needs their review again), or <b>Response to comment from X</b> (the code PR author hasn't replied to X's comment yet).</p>
     <p>Sometimes Promptless opens several docs PRs with the same content for one code PR, one per branch. The page then lists only the docs PR that targets the code PR's branch, so the code author reviews the content once. The copies for other branches still appear on the main report.</p>
   </section>
 
