@@ -32314,7 +32314,7 @@
   },
   "mautic/user-documentation#1282": {
     "docsUpdatedAt": "2026-12-15T13:38:26Z",
-    "codeUpdatedAt": "2026-12-18T18:06:49Z",
+    "codeUpdatedAt": "2026-12-21T11:08:09Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -32463,110 +32463,14 @@
         "submitted_at": "2026-12-18T17:53:45Z",
         "body": "",
         "commit_id": "ae289908f4c9aea5e2d55f74244ae415c653c42c"
-      }
-    ],
-    "rawReviewRequests": [],
-    "readyForReviewAt": null
-  },
-  "mautic/user-documentation#1281": {
-    "docsUpdatedAt": "2026-12-07T16:36:42Z",
-    "codeUpdatedAt": "2026-12-18T18:06:49Z",
-    "rawDocsReviews": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-12-07T16:36:42Z",
-        "body": "",
-        "commit_id": "d4803e53993799a7b31fef397ab2014bfaa15c6d"
-      }
-    ],
-    "rawDocsComments": [],
-    "rawDocsReviewComments": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-07T16:36:42Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:d5b1d4cb-655c-413c-9768-7d65d8377a33 -->\n\n- [detail.html.twig:128–139 · 3a1cf1f](<https://github.com/mautic/mautic/blob/3a1cf1f3b836d046ca54c04b44e7319b2e8d551e/app/bundles/MarketplaceBundle/Resources/views/Package/detail.html.twig#L128-L139>) — The Description section appears directly below the package header, above the tabs.\n- [section--description.html.twig:16–22 · 3a1cf1f](<https://github.com/mautic/mautic/blob/3a1cf1f3b836d046ca54c04b44e7319b2e8d551e/app/bundles/MarketplaceBundle/Resources/views/Package/Details/section--description.html.twig#L16-L22>) — The section has a bordered content block headed Description.\n- [section--description.html.twig:8–13 · 3a1cf1f](<https://github.com/mautic/mautic/blob/3a1cf1f3b836d046ca54c04b44e7319b2e8d551e/app/bundles/MarketplaceBundle/Resources/views/Package/Details/section--description.html.twig#L8-L13>) — When the author provides expected outcomes, an Expected outcomes heading appears below the description.\n- [section--description.html.twig:7 · 3a1cf1f](<https://github.com/mautic/mautic/blob/3a1cf1f3b836d046ca54c04b44e7319b2e8d551e/app/bundles/MarketplaceBundle/Resources/views/Package/Details/section--description.html.twig#L7>) — Packages without a detailed description show their short description instead.\n- [details--tab\\_overview.html.twig:1–11 · 3a1cf1f](<https://github.com/mautic/mautic/blob/3a1cf1f3b836d046ca54c04b44e7319b2e8d551e/app/bundles/MarketplaceBundle/Resources/views/Package/Details/details--tab_overview.html.twig#L1-L11>) — The Overview tab shows the command-line install command, except for Campaign packages.\n\n<!-- promptless-comment:v1:d5b1d4cb-655c-413c-9768-7d65d8377a33 -->",
-        "thread": 4828581362
-      }
-    ],
-    "rawCodeComments": [
-      {
-        "user": {
-          "login": "coderabbitai[bot]"
-        },
-        "created_at": "2026-12-07T15:26:04Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: 5364a5fc7784942a6a3631091e2e7f8f261d4490\n> - Latest commit, not reviewed: ae289908f4c9aea5e2d55f74244ae415c653c42c\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · previous review <code>5364a</code>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `5364a`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"5364a5fc7784942a6a3631091e2e7f8f261d4490\",\"coveredCommitId\":\"5364a5fc7784942a6a3631091e2e7f8f261d4490\",\"kind\":\"reviewed\"} -->\n\n[View Merge Risk details in Change Stack](https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18529/overview?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n<!-- final_review_risk_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe package detail page now includes a description section. It renders the latest version’s detailed description as purified Markdown, or the package description when the detailed description is empty. It renders purified expected outcomes when present. Functional test assertions and an English translation were updated, and a fallback test was removed.\n\n**Suggested labels:** `user-interface`, `translations`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"5364a5fc7784942a6a3631091e2e7f8f261d4490\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n|  Check name |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :--------- | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Pr Template | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The PR description meets all four points of the \"PR template\" check. 1. Template table: all five rows are present. \"Bug fix?\" is ❌, \"New feature/enhancement?\" is ✔️, \"Deprecations?\" is ❌, \"BC breaks?\"… |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR description meets all four points of the \"PR template\" check. 1. Template table: all five rows are present. \"Bug fix?\" is ❌, \"New feature/enhancement?\" is ✔️, \"Deprecations?\" is ❌, \"BC breaks?\" is ❌, and \"Automated tests included?\" is ✔️. The table matches `.github/PULL_REQUEST_TEMPLATE.md`. 2. Answers: each row has exactly one of ✔️ or ❌. None is left as the placeholder \"✔️❌\" or empty. 3. Description: a \"## Description\" heading is followed by text that explains the change. It states that package details show the detailed description and expected outcomes, with the short description as fallback. 4. Steps: the \"### 📋 Steps to test this PR:\" heading is followed by four steps. Step 1 is the template's Codespaces step. Step 2 onward are PR-specific (open VIP Customer Scoring, check the description, open a package without a detailed description). Step 2 is not empty. The merge-up exemption does not apply. The title is \"Show detailed package descriptions\", not a merge of one release branch into another.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18529)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->\n\n<!-- verify_invitation_start -->\n### CodeRabbit Verify\n\n<!-- verify-organization-approval -->\n<!-- verify-funding-notice:start -->\nVerify needs a billing update. Ask a billing admin to review Agent access. [Open billing](<https://app.coderabbit.ai/settings/billing?orgId=0434808a-784b-48cd-bc50-cece553a9035&orgProvider=github>)\n<!-- verify-funding-notice:end -->\n<!-- verify_invitation_end -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18529?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-07T16:40:45Z",
-        "body": "### Promptless documentation updates\n\n- [Document the Description section on Marketplace package detail pages](https://app.gopromptless.ai/suggestions/365e51ca-dbca-4643-8725-32b24048ff3a?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) updates the Marketplace page on the 7.3 user docs to describe the new **Description** section and **Expected outcomes**. [Docs PR](https://github.com/mautic/user-documentation/pull/1281)\n- [Document the Description section on Marketplace package detail pages (8.0)](https://app.gopromptless.ai/suggestions/33bbe2ba-89fd-4853-8f0d-5b4cbdf4e6d4?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) makes the same update on the 8.0 user docs. [Docs PR](https://github.com/mautic/user-documentation/pull/1282)\n"
-      },
-      {
-        "user": {
-          "login": "coderabbitai[bot]"
-        },
-        "created_at": "2026-12-08T20:36:46Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n@andersonjeccel CodeRabbit paused automatic reviews for this PR after reaching the reviewed commit limit. Later commits may go unreviewed while reviews are paused. Comment `@coderabbitai resume` to resume automatic reviews.\n\n<!-- This is an auto-generated comment by CodeRabbit -->"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "created_at": "2026-12-18T17:53:59Z",
-        "body": "@vukovicpredrag Updated, can you check again?"
-      }
-    ],
-    "rawCodeReviews": [
-      {
-        "user": {
-          "login": "coderabbitai[bot]"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-12-07T16:31:26Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n## Actionable comments\n\n<details>\n<summary><sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/outside-diff-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/outside-diff.svg\" /><img width=\"107\" height=\"16\" alt=\"Outside diff\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/outside-diff.svg\" /></picture></sub> 1</summary>\n<br>\n\n<dl><dd>\n<ol>\n<li><div><strong>Do not show an empty Overview tab for campaigns.</strong></div>\n<div><code>app/bundles/MarketplaceBundle/Resources/views/Package/detail.html.twig</code>, lines <code>188–189</code> · <strong>🎯 Functional Correctness</strong> · <strong>⚡ Quick win</strong></div>\n<div>For <code>mautic-resource</code> packages, <code>details--tab_overview.html.twig</code> now renders no content. Its only remaining block excludes that package type. This tab list still selects Overview by default, so campaign pages open an empty pane.</div>\n<div>Omit Overview for resource packages and let Details become the first tab. Keep Overview for packages that show CLI instructions.</div>\n<!-- cr-comment:v1:eaa7b1debb828b64cb5cd41b --></li>\n</ol>\n</dd></dl>\n</details>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=7b107629-8ba6-4737-a493-8d735b0910a2 attempt=fc4725bd-0af1-4172-a6fe-fb2f917c1c20 batch=1/1 -->",
-        "commit_id": "3a1cf1f3b836d046ca54c04b44e7319b2e8d551e"
       },
       {
         "user": {
           "login": "vukovicpredrag"
         },
         "state": "COMMENTED",
-        "submitted_at": "2026-12-09T20:29:22Z",
-        "body": "",
-        "commit_id": "6f5d5081d49a8064202fbe7d449b75a04a30cd73"
-      },
-      {
-        "user": {
-          "login": "RCheesley"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-12-10T00:14:19Z",
-        "body": "Hi Anderson,\n\nI pulled this down on 7.x today (PHP 8.5, MariaDB 10.11, DDEV) and tested it with VIP Customer Scoring and the GrapesJS builder plugin. The detailed description and Expected outcomes show up nicely under the banner, the short description is the fallback when there's no detailed one, and campaign packages no longer open on an empty Overview tab. It also fixes something that's been bugging me - the short description used to appear twice on packages like the builder plugin (once under the banner, once in Overview) and now it's there once. Lovely!\n\nThe Marketplace tests all pass locally (88 tests) and I checked that the updated tests fail against the old templates, so they're doing their job.\n\nA few things I'd like sorted before this goes in\n\n1. On wider screens the Description column sits in the middle of the page and doesn't line up with the banner above or the tags below. The row uses `justify-content-between` and is waiting for a second column that isn't in this PR, so the one column gets pushed to the centre (at 1440px the banner starts at 260px and the description at 427px). Could you drop that class for now, or only apply it when the side column has something in it?\n2. Predrag's point about the empty state still stands. With no detailed and no short description we get a Description heading with nothing under it. Wrapping the block in a check for description or outcomes would do it, with a small test for that case.\n3. The two `ignore_missing` includes (`section--versions` and `section--review-summary`) point at templates that aren't in 7.x or in this PR. I'd rather they arrived with the PR that adds those templates, so this one stands on its own.\n4. The new stylesheet sets its own heading sizes in pixels. DESIGN.md asks for tokens and for a quick check before adding custom visual CSS, so could the Markdown headings map onto the existing heading tokens? While you're in that file, long URLs and tables in a description run off the edge at phone width (that was already the case before your change, to be fair) and `overflow-wrap` on the container would fix it.\n5. The Description title comes from the content block component as a `div` with `aria-level` but no `role=\"heading\"`, so screen readers don't announce it as a heading. That one lives in the shared component and I'm happy for it to be a separate PR.\n\nTwo smaller questions. The Description heading renders at the same size as the package name (48px) and the stars, downloads and last updated tags now sit below the whole description - is that where they end up once the rest of your series lands? A line in the PR description about how this fits with the other Marketplace PRs would help testers a lot.\n\nOn docs, Promptless has opened a user docs PR (mautic/user-documentation#1281), so could you link it in the table in place of \"N/A\"?\n\nThanks for all the care you're putting into the Marketplace detail page, it's so much easier to see what a package does now!\n\nA quick note - I tested and reviewed this with the help of Claude (an AI assistant), and I've been through the findings myself before posting.\n\n### Screenshots\n\nVIP Customer Scoring at 1440px\n\n| Before (7.x) | After (this PR) |\n|---|---|\n| <img alt=\"Before: package detail page at 1440px, short description under the banner\" src=\"https://github.com/user-attachments/assets/abb1640f-547e-43e1-bca3-bd1f96364b63\" /> | <img alt=\"After: package detail page at 1440px, Description section under the banner\" src=\"https://github.com/user-attachments/assets/584c17f5-b465-4868-9ac9-e502c2f87008\" /> |\n\nThe Description column sitting away from the left edge (point 1)\n\n<img alt=\"After: Description and Expected outcomes indented towards the centre of the page at 1440px\" src=\"https://github.com/user-attachments/assets/f89b8b70-da69-4860-be43-91fb38dba7c5\" />\n\nThe description at 375px\n\n| Before (7.x) | After (this PR) |\n|---|---|\n| <img alt=\"Before: description inside the Overview tab at 375px\" src=\"https://github.com/user-attachments/assets/2c44f83d-b352-4e5a-a90d-a2f0199a2be1\" /> | <img alt=\"After: description in the new section at 375px\" src=\"https://github.com/user-attachments/assets/406bd7fa-4b1e-4d0d-b651-3ab4800a6a91\" /> |\n\nGrapesJS builder plugin (short description only) at 1440px\n\n| Before (7.x) | After (this PR) |\n|---|---|\n| <img alt=\"Before: short description shown twice, under the banner and in Overview\" src=\"https://github.com/user-attachments/assets/a45d19ca-c948-43ab-90d7-1ac52bd0c5f1\" /> | <img alt=\"After: short description shown once under Description\" src=\"https://github.com/user-attachments/assets/556cdb51-dd39-4be8-9fcb-bf72bba7c4f0\" /> |\n",
-        "commit_id": "6f5d5081d49a8064202fbe7d449b75a04a30cd73"
-      },
-      {
-        "user": {
-          "login": "RCheesley"
-        },
-        "state": "CHANGES_REQUESTED",
-        "submitted_at": "2026-12-10T00:16:25Z",
-        "body": "Hi Anderson,\n\nI pulled this down on 7.x today (PHP 8.5, MariaDB 10.11, DDEV) and tested it with VIP Customer Scoring and the GrapesJS builder plugin. The detailed description and Expected outcomes show up nicely under the banner, the short description is the fallback when there's no detailed one, and campaign packages no longer open on an empty Overview tab. It also fixes something that's been bugging me - the short description used to appear twice on packages like the builder plugin (once under the banner, once in Overview) and now it's there once. Lovely!\n\nThe Marketplace tests all pass locally (88 tests) and I checked that the updated tests fail against the old templates, so they're doing their job.\n\nA few things I'd like sorted before this goes in\n\n1. On wider screens the Description column sits in the middle of the page and doesn't line up with the banner above or the tags below. The row uses `justify-content-between` and is waiting for a second column that isn't in this PR, so the one column gets pushed to the centre (at 1440px the banner starts at 260px and the description at 427px). Could you drop that class for now, or only apply it when the side column has something in it?\n2. Predrag's point about the empty state still stands. With no detailed and no short description we get a Description heading with nothing under it. Wrapping the block in a check for description or outcomes would do it, with a small test for that case.\n3. The two `ignore_missing` includes (`section--versions` and `section--review-summary`) point at templates that aren't in 7.x or in this PR. I'd rather they arrived with the PR that adds those templates, so this one stands on its own.\n4. The new stylesheet sets its own heading sizes in pixels. DESIGN.md asks for tokens and for a quick check before adding custom visual CSS, so could the Markdown headings map onto the existing heading tokens? While you're in that file, long URLs and tables in a description run off the edge at phone width (that was already the case before your change, to be fair) and `overflow-wrap` on the container would fix it.\n5. The Description title comes from the content block component as a `div` with `aria-level` but no `role=\"heading\"`, so screen readers don't announce it as a heading. That one lives in the shared component and I'm happy for it to be a separate PR.\n\nTwo smaller questions. The Description heading renders at the same size as the package name (48px) and the stars, downloads and last updated tags now sit below the whole description - is that where they end up once the rest of your series lands? A line in the PR description about how this fits with the other Marketplace PRs would help testers a lot.\n\nOn docs, Promptless has opened a user docs PR (mautic/user-documentation#1281), so could you link it in the table in place of \"N/A\"?\n\nThanks for all the care you're putting into the Marketplace detail page, it's so much easier to see what a package does now!\n\nA quick note - I tested and reviewed this with the help of Claude (an AI assistant), and I've been through the findings myself before posting.\n\n### Screenshots\n\nVIP Customer Scoring at 1440px\n\n| Before (7.x) | After (this PR) |\n|---|---|\n| <img alt=\"Before: package detail page at 1440px, short description under the banner\" src=\"https://github.com/user-attachments/assets/abb1640f-547e-43e1-bca3-bd1f96364b63\" /> | <img alt=\"After: package detail page at 1440px, Description section under the banner\" src=\"https://github.com/user-attachments/assets/584c17f5-b465-4868-9ac9-e502c2f87008\" /> |\n\nThe Description column sitting away from the left edge (point 1)\n\n<img alt=\"After: Description and Expected outcomes indented towards the centre of the page at 1440px\" src=\"https://github.com/user-attachments/assets/f89b8b70-da69-4860-be43-91fb38dba7c5\" />\n\nThe description at 375px\n\n| Before (7.x) | After (this PR) |\n|---|---|\n| <img alt=\"Before: description inside the Overview tab at 375px\" src=\"https://github.com/user-attachments/assets/2c44f83d-b352-4e5a-a90d-a2f0199a2be1\" /> | <img alt=\"After: description in the new section at 375px\" src=\"https://github.com/user-attachments/assets/406bd7fa-4b1e-4d0d-b651-3ab4800a6a91\" /> |\n\nGrapesJS builder plugin (short description only) at 1440px\n\n| Before (7.x) | After (this PR) |\n|---|---|\n| <img alt=\"Before: short description shown twice, under the banner and in Overview\" src=\"https://github.com/user-attachments/assets/a45d19ca-c948-43ab-90d7-1ac52bd0c5f1\" /> | <img alt=\"After: short description shown once under Description\" src=\"https://github.com/user-attachments/assets/556cdb51-dd39-4be8-9fcb-bf72bba7c4f0\" /> |\n",
-        "commit_id": "6f5d5081d49a8064202fbe7d449b75a04a30cd73"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-12-18T17:53:45Z",
-        "body": "",
+        "submitted_at": "2026-12-21T11:00:30Z",
+        "body": "The empty state is fixed now, thanks. A few things are still open for me:\n\n- This targets 8.x now, but the checks last ran against 7.x, and the failing composer install check comes from that old base. Could you rebase it onto 8.x?\n- On wide screens the description starts well to the right of the banner. Dropping `justify-content-between` from the row lines it up.\n- Could you add a small test for a package with no description and no outcomes, so the empty state stays covered?\n\nThe two `ignore_missing` includes and the pixel heading sizes from the review by @RCheesley also still look open on the latest commit.\n\n<img width=\"864\" height=\"428\" alt=\"Description starts to the right of the banner at 1440px\" src=\"https://github.com/user-attachments/assets/a023910d-99e6-4534-bbb8-0ea44b7d7026\" />",
         "commit_id": "ae289908f4c9aea5e2d55f74244ae415c653c42c"
       }
     ],
@@ -35570,7 +35474,7 @@
   },
   "mautic/user-documentation#1248": {
     "docsUpdatedAt": "2026-12-18T17:31:45Z",
-    "codeUpdatedAt": "2026-12-18T17:49:25Z",
+    "codeUpdatedAt": "2026-12-21T11:08:07Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -35777,6 +35681,15 @@
         "submitted_at": "2026-12-14T21:51:27Z",
         "body": "Looks good",
         "commit_id": "3a8784c5c9d6568c4851c1a60587203d7534d396"
+      },
+      {
+        "user": {
+          "login": "vukovicpredrag"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-21T11:02:54Z",
+        "body": "The save error is fixed and a second row for the same language is no longer saved. One thing is left: when I add the same language twice and save, the rows turn red but the \"Each language can only be added once.\" message is not shown anywhere, so it is not clear what to fix.\r\n\r\nCould you show the message under the field, and check for it in the test? Thanks!\r\n\r\n<img width=\"1440\" height=\"714\" alt=\"Two rows for the same language are marked red without a message\" src=\"https://github.com/user-attachments/assets/213a8d0d-73fe-47b7-9e00-65600068d25a\" />",
+        "commit_id": "96194d5e0a8762024260a7d2ae87dd463b2090f8"
       }
     ],
     "rawReviewRequests": [],
