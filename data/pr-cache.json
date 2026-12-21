@@ -32291,7 +32291,7 @@
     "readyForReviewAt": null
   },
   "mautic/user-documentation#1283": {
-    "docsUpdatedAt": "2026-12-21T16:00:07Z",
+    "docsUpdatedAt": "2026-12-21T17:00:02Z",
     "codeUpdatedAt": "2026-12-10T18:56:19Z",
     "rawDocsReviews": [
       {
@@ -32369,6 +32369,27 @@
         },
         "created_at": "2026-12-21T16:00:07Z",
         "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1283#issuecomment-7917829136)\n\n<!-- promptless-comment-body:v1:0dd4947a-460e-4851-8319-3c30c5639d83 -->\n\nThanks, @adiati98. I checked each point in the `8.x` code and in a running Mautic 8.x instance, and all of them hold. The second paragraph in `docs/categories/categories-overview.rst` now uses your text as written, and the first paragraph is unchanged.\n\n**Code:**\n- `CategoryType` sets the **Color** field to `required => false`.\n- `Mautic.activateColorPicker` attaches jQuery MiniColors 2.3.6 to the field and removes the `#` on blur.\n- On blur, MiniColors checks only that the value starts with hex characters. A value it can't read falls back to an empty default. `abcxyz` passes that check and is read as `abc`, which gives `000abc`.\n\n**Running Mautic 8.x:**\n- Clicking **Color** opens a color picker.\n- `Blue` and `12345` empty the field, and the Category saves without a color.\n- `abcxyz` becomes `000abc`, `#abc` becomes `aabbcc`, and `4e5d9d` stays as it is. Each one saves with no error.\n- The 'Enter a valid 3- or 6-digit hex color.' error appeared only when I submitted the form through JavaScript, so the field never lost focus. Clicking **Save** moves focus away from the field, so the error doesn't appear in normal use, and the docs no longer mention it.\n\nCitations for these points are on the PR, and it's ready for your review.\n\n\n<!-- promptless-comment:v1:0dd4947a-460e-4851-8319-3c30c5639d83 -->"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-12-21T16:57:31Z",
+        "body": "@promptless-for-oss I'm intrigued. I don't see the code PR mentioned anything about error message. How did you conclude the previous 2nd paragraph?"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-21T16:58:31Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1283#issuecomment-7919863187)\n\n<!-- promptless-comment-body:v1:4fb066b3-dfe2-43f4-8d18-7b985ddea505 -->\n\nThanks, @adiati98. Good question. I'm tracing where the error message and the 'doesn't save' wording in the earlier second paragraph came from, and I'll reply here with what I find.\n\n<!-- promptless-comment:v1:4fb066b3-dfe2-43f4-8d18-7b985ddea505 -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-21T17:00:02Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1283#issuecomment-7919863187)\n\n<!-- promptless-comment-body:v1:8fff7228-7c52-4f0e-8c3a-81a6fa1bb2fb -->\n\n@adiati98 Good question. The PR description doesn't mention the error, but the diff for mautic/mautic#18274 does. That's where it came from. Here are the pieces, at merge commit `e775a5f`:\n\n* **Validation rule:** [`Category.php` line 85](https://github.com/mautic/mautic/blob/e775a5f700cff7db49cd44dd6b56c6ddcd486025/app/bundles/CategoryBundle/Entity/Category.php#L85) adds a `Regex` constraint to the color field. It accepts only a 3- or 6-digit hex value, with or without `#`, or an empty value. Its message key is `mautic.category.color.invalid`.\n* **Message text:** [`validators.ini` line 2](https://github.com/mautic/mautic/blob/e775a5f700cff7db49cd44dd6b56c6ddcd486025/app/bundles/CategoryBundle/Translations/en_US/validators.ini#L2) sets that key to 'Enter a valid 3- or 6-digit hex color.'\n* **Upgrade note:** [`UPGRADE-8.0.md` line 658](https://github.com/mautic/mautic/blob/e775a5f700cff7db49cd44dd6b56c6ddcd486025/UPGRADE-8.0.md#L658) says that saving a Category with another value, such as `Blue` or `rgb(255, 0, 0)`, \"fails with `Enter a valid 3- or 6-digit hex color.`, both in the category form and through the API.\"\n* **Tests:** `testEditCategoryRejectsNonHexColor` submits `rgb(255, 0, 0)` through the edit form and checks that the message appears and no color is saved. `testApiRejectsNonHexCategoryColor` checks the same for the API.\n\nThe first draft relied on these sources, and so did my check of your rewording on December 10. What I missed is that the form tests submit the form directly on the server, so the browser's JavaScript never runs. In the real UI, the **Color** field uses the MiniColors picker (`data-toggle=\"color\"` in `CategoryType.php`), which rewrites whatever you type into a hex value or empties it when you leave the field. That's why your testing never showed the error. The validation and the message are real, but in practice only API requests, or form submissions that skip the picker, reach them. That's why the second paragraph changed. I should have checked the UI behavior and pointed to these sources in the first draft. Sorry for the back-and-forth.\n\n\n<!-- promptless-comment:v1:8fff7228-7c52-4f0e-8c3a-81a6fa1bb2fb -->"
       }
     ],
     "rawDocsReviewComments": [
