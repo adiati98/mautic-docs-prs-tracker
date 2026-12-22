@@ -15942,7 +15942,7 @@
   },
   "mautic/developer-documentation-new#778": {
     "docsUpdatedAt": "2026-11-29T15:52:40Z",
-    "codeUpdatedAt": "2026-12-19T16:33:03Z",
+    "codeUpdatedAt": "2026-12-21T21:50:51Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -16039,6 +16039,13 @@
         },
         "created_at": "2026-12-19T16:33:03Z",
         "body": "Thanks for adding the functional tests with real records and clarifying the `start` documentation. The owner and role lookups worked as expected in DDEV.\n\nCould you restore the original [CommonRepository::buildLimiterClauses()](https://github.com/mautic/mautic/blob/ff2f9cdc5380112076d9e2cf8a8e4ef6b1e88fba/app/bundles/CoreBundle/Entity/CommonRepository.php#L1346-L1363) and put `final` back on the eight classes? I tried both changes together locally. All 52 controller tests still passed with 589 assertions.\n\nThe shared limiter change affects ordinary list endpoints too. On both `/api/roles` and `/api/users`, `limit=0.5` returned zero rows with the original limiter and all 34 rows on ff2f9cdc. The cast truncates the value to zero, so the positive-limit check skips pagination. Keeping validation in the two lookup endpoints avoids introducing this behavior elsewhere.\n\n**Before · original shared limiter**\n\n![DDEV API responses with the original limiter](https://raw.githubusercontent.com/escopecz/mautic/973e1ed578ec88d157afb6504db90399b1c54dba/before.png)\n\n**After · ff2f9cdc**\n\n![DDEV API responses showing all 34 rows for a fractional limit](https://raw.githubusercontent.com/escopecz/mautic/973e1ed578ec88d157afb6504db90399b1c54dba/after.png)"
+      },
+      {
+        "user": {
+          "login": "biozshock"
+        },
+        "created_at": "2026-12-21T21:50:51Z",
+        "body": "@escopecz , Please, stop using the tool you made a screenshot from. The commit https://github.com/mautic/mautic/commit/ff2f9cdc5380112076d9e2cf8a8e4ef6b1e88fba contains the line https://github.com/mautic/mautic/commit/ff2f9cdc5380112076d9e2cf8a8e4ef6b1e88fba#diff-356a514e47972045d8e80719028958a4cc4bf76bcdd235ce4b4bd2415895f9ccR120, for line #3 in your screenshot. Some other lines will also be different. Definitely will not have a 500 with any of those."
       }
     ],
     "rawCodeReviews": [
