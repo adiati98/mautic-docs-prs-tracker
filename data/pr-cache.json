@@ -36485,7 +36485,7 @@
     "readyForReviewAt": null
   },
   "mautic/user-documentation#1243": {
-    "docsUpdatedAt": "2026-12-02T18:17:20Z",
+    "docsUpdatedAt": "2026-12-22T13:03:26Z",
     "codeUpdatedAt": "2026-12-14T10:37:46Z",
     "rawDocsReviews": [
       {
@@ -36514,7 +36514,7 @@
           "login": "promptless-for-oss"
         },
         "created_at": "2026-11-25T20:56:46Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:9e81e967-3985-4f53-99a2-f074a20ad03c -->\n\n- [StageController.php:104–107 · 8af5aea](<https://github.com/mautic/mautic/blob/8af5aea80915b890e2dbbf7fa94d50feb58d095b/app/bundles/StageBundle/Controller/StageController.php#L104-L107>) — Mautic loads the funnel's Stages only on a full page load and only for Users who can view other Users' Contacts.\n- [list.html.twig:11–26 · 8af5aea](<https://github.com/mautic/mautic/blob/8af5aea80915b890e2dbbf7fa94d50feb58d095b/app/bundles/StageBundle/Resources/views/Stage/list.html.twig#L11-L26>) — The funnel appears above the Stages list only when there are at least two Stages to show.\n- [StageRepository.php:46–62 · 8af5aea](<https://github.com/mautic/mautic/blob/8af5aea80915b890e2dbbf7fa94d50feb58d095b/app/bundles/StageBundle/Entity/StageRepository.php#L46-L62>) — The funnel shows active Stages in ascending weight order, independent of the list's search, filters, and paging.\n- [StageRepositoryTest.php:45–94 · 8af5aea](<https://github.com/mautic/mautic/blob/8af5aea80915b890e2dbbf7fa94d50feb58d095b/app/bundles/StageBundle/Tests/Entity/StageRepositoryTest.php#L45-L94>) — A Stage with a future activation date or a past deactivation date doesn't appear in the funnel.\n- [7.charts.js:385–396 · 8af5aea](<https://github.com/mautic/mautic/blob/8af5aea80915b890e2dbbf7fa94d50feb58d095b/app/bundles/CoreBundle/Assets/js/7.charts.js#L385-L396>) — Each band shows its Contact count and, from the second band, a percentage of the previous band's count.\n- [7.charts.js:425–428 · 8af5aea](<https://github.com/mautic/mautic/blob/8af5aea80915b890e2dbbf7fa94d50feb58d095b/app/bundles/CoreBundle/Assets/js/7.charts.js#L425-L428>) — Hovering over a band shows a tooltip with the Stage name and Contact count.\n\n<!-- promptless-comment:v1:9e81e967-3985-4f53-99a2-f074a20ad03c -->",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:9e81e967-3985-4f53-99a2-f074a20ad03c -->\n\n- [StageController.php:104–107 · 8af5aea](<https://github.com/mautic/mautic/blob/8af5aea80915b890e2dbbf7fa94d50feb58d095b/app/bundles/StageBundle/Controller/StageController.php#L104-L107>) — Mautic loads the funnel's Stages only on a full page load and only for Users who can view other Users' Contacts.\n- [list.html.twig:11–26 · 8af5aea](<https://github.com/mautic/mautic/blob/8af5aea80915b890e2dbbf7fa94d50feb58d095b/app/bundles/StageBundle/Resources/views/Stage/list.html.twig#L11-L26>) — The funnel appears above the Stages list only when there are at least two Stages to show.\n- [StageRepository.php:46–62 · 8af5aea](<https://github.com/mautic/mautic/blob/8af5aea80915b890e2dbbf7fa94d50feb58d095b/app/bundles/StageBundle/Entity/StageRepository.php#L46-L62>) — The funnel shows active Stages in ascending weight order, independent of the list's search, filters, and paging.\n- [StageRepositoryTest.php:45–94 · 8af5aea](<https://github.com/mautic/mautic/blob/8af5aea80915b890e2dbbf7fa94d50feb58d095b/app/bundles/StageBundle/Tests/Entity/StageRepositoryTest.php#L45-L94>) — A Stage with a future activation date or a past deactivation date doesn't appear in the funnel.\n- [7.charts.js:385–396 · 8af5aea](<https://github.com/mautic/mautic/blob/8af5aea80915b890e2dbbf7fa94d50feb58d095b/app/bundles/CoreBundle/Assets/js/7.charts.js#L385-L396>) — Each band shows its Contact count and, from the second band, a percentage of the previous band's count.\n- [7.charts.js:425–428 · 8af5aea](<https://github.com/mautic/mautic/blob/8af5aea80915b890e2dbbf7fa94d50feb58d095b/app/bundles/CoreBundle/Assets/js/7.charts.js#L425-L428>) — Hovering over a band shows a tooltip with the Stage name and Contact count.\n- [StageController.php:122 · 1c515c5](<https://github.com/mautic/mautic/blob/1c515c5096e5a7cf154144dd9b3f9f7f0931d27c/app/bundles/StageBundle/Controller/StageController.php#L122>) — The funnel loads only when the User's Role grants View Others on Contacts.\n- [messages.ini:570 · 1c515c5](<https://github.com/mautic/mautic/blob/1c515c5096e5a7cf154144dd9b3f9f7f0931d27c/app/bundles/CoreBundle/Translations/en_US/messages.ini#L570>) — The Roles permission label for viewing other Users' records is View Others.\n- [chart.html.twig:1–18 · 1c515c5](<https://github.com/mautic/mautic/blob/1c515c5096e5a7cf154144dd9b3f9f7f0931d27c/app/bundles/CoreBundle/Resources/views/Helper/chart.html.twig#L1-L18>) — When every Stage's Contact count is zero, the chart area shows 'No data found' instead of the funnel.\n- [messages.ini:40 · 1c515c5](<https://github.com/mautic/mautic/blob/1c515c5096e5a7cf154144dd9b3f9f7f0931d27c/app/bundles/DashboardBundle/Translations/en_US/messages.ini#L40>) — The empty-chart message reads 'No data found'.\n\n<!-- promptless-comment:v1:9e81e967-3985-4f53-99a2-f074a20ad03c -->",
         "thread": 4700776764
       }
     ],
@@ -38627,7 +38627,7 @@
     "readyForReviewAt": null
   },
   "mautic/user-documentation#1191": {
-    "docsUpdatedAt": "2026-12-22T11:33:21Z",
+    "docsUpdatedAt": "2026-12-22T13:03:53Z",
     "codeUpdatedAt": "2026-12-14T10:37:46Z",
     "rawDocsReviews": [
       {
@@ -38787,6 +38787,27 @@
         },
         "created_at": "2026-12-22T11:33:21Z",
         "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1191#issuecomment-7948849013)\n\n<!-- promptless-comment-body:v1:df26c439-eb2f-45cc-ba3b-e28ddef6bac7 -->\n\n@adiati98 I confirmed both points in the Mautic 7.3 code and in a local Mautic 7.3 instance, and updated `docs/stages/stages.rst` in commit 4dc86584.\n\n**1. View Others permission: confirmed, changed as you wrote it.** `StageController` loads the funnel only when the user has `lead:leads:viewother`. On the Roles form, that Contacts permission is labeled \"View Others\" in the en_US translations. The list item now reads: \"Your Role has the **View Others** permission for Contacts.\"\n\n**2. 'No data found': confirmed, changed with two small wording differences.** The shared chart template draws the funnel only when the Stage counts add up to more than zero. Otherwise it shows a grey bar with a bar-chart icon and \"No data found\". I saw the same thing in a fresh 7.3.0 install with two active Stages and no Contacts. The bar sits between the title and the search box. The new sentence comes right after \"The funnel shows the Contact counts from when the Stages list loaded.\" and reads: \"If no active Stage has any Contacts yet, the funnel area shows 'No data found'.\"\n- 'No data found' is in single quotes, not bold. The style guide uses single quotes for system messages the reader only reads, and bold for things the reader clicks or types into.\n- \"active Stage\" is lowercase, to match the rest of the section.\n- I also changed \"refresh them\" in the next sentence to \"refresh the counts\". After the new sentence, \"them\" could be read as the Contacts.\n\nOne note: admins and Roles with **Full** on Contacts also pass this permission check. The list item names only **View Others**, as you asked. Let me know if you'd like it to mention **Full** too.\n\nVale reports no new findings. I added sources for both points to the PR's Sources comment.\n\n\n<!-- promptless-comment:v1:df26c439-eb2f-45cc-ba3b-e28ddef6bac7 -->"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-12-22T12:58:06Z",
+        "body": "@promptless-for-oss pleas apply the latest changes here to #1243, and update this branch with the base branch."
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-22T12:58:51Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1191#issuecomment-7951766835)\n\n<!-- promptless-comment-body:v1:6934cb61-f867-4db6-8654-671cb82c9b90 -->\n\nThanks, @adiati98. I'm applying the latest changes from this PR to #1243 and updating this branch with the base branch. I'll reply here when both are done.\n\n<!-- promptless-comment:v1:6934cb61-f867-4db6-8654-671cb82c9b90 -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-22T13:03:53Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1191#issuecomment-7951766835)\n\n<!-- promptless-comment-body:v1:66c9e897-464f-487d-912f-ef54bd8da6c1 -->\n\n@adiati98 Both are done:\n\n* #1243 (8.0) now has the latest changes from this PR: the retaken screenshot with the **Search stages** toolbar, the percentage sentence split in two, the **View Others** permission wording, and the 'No data found' message. I checked them against `8.x`, which now has the funnel code, and updated the #1243 description to match.\n* This branch now includes the latest `7.3`. The merge had no conflicts, and this PR still only changes the funnel section and its screenshot.\n\nThe 8.0 PR reuses the screenshot taken on 7.3. The Stages list looks the same on `8.x`, so it should match.\n\n\n<!-- promptless-comment:v1:66c9e897-464f-487d-912f-ef54bd8da6c1 -->"
       }
     ],
     "rawDocsReviewComments": [
@@ -49228,7 +49249,7 @@
   },
   "mautic/user-documentation#1028": {
     "docsUpdatedAt": "2026-12-16T19:35:35Z",
-    "codeUpdatedAt": "2026-12-17T09:03:13Z",
+    "codeUpdatedAt": "2026-12-22T12:37:09Z",
     "rawDocsReviews": [
       {
         "user": {
