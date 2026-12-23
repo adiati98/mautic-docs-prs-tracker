@@ -108,7 +108,7 @@
     "readyForReviewAt": "2026-12-20T13:17:20Z"
   },
   "mautic/developer-documentation-new#1047": {
-    "docsUpdatedAt": "2026-12-23T17:07:08Z",
+    "docsUpdatedAt": "2026-12-23T17:26:58Z",
     "codeUpdatedAt": "2026-12-19T13:48:25Z",
     "rawDocsReviews": [
       {
@@ -164,6 +164,15 @@
         "submitted_at": "2026-12-23T17:07:07Z",
         "body": "@promptless-for-oss please fix these three points. I ran a check with a Claude skill (the mautic-skills code map). Please verify each one before changing the docs.\n\n1. `docs/plugins/event_listeners.rst`, around line 129: the text says a subscriber keyed on \"the old constant or the raw string\" silently receives nothing. `app/bundles/CoreBundle/` seems to have no `CoreEvents.php` file anymore, so an old constant can't fail silently. Suggested text: \"A subscriber still keyed on the raw string silently receives nothing - no error, no log entry.\"\n\n2. `docs/plugin_extensions/channels.rst`, around line 23: the text says you can find several events through the `ChannelEvents` class. That class now seems to hold only `ON_CAMPAIGN_BATCH_ACTION`. Suggested text: \"To register a Channel and its features, listen to the `Mautic\\ChannelBundle\\Event\\ChannelEvent` event.\"\n\n3. `emails.rst`, around line 55: the sentence changed in this PR seems to repeat `UPGRADE-8.0.md` (around lines 259-260) in the Mautic code repository. Please recheck that file on `8.x`. If the information is listed there, don't repeat it on this page. Refer readers to `UPGRADE-8.0.md` instead.\n\nPlease leave the rest of these files unchanged.",
         "commit_id": "f69aef1829c82b1e0d1e4836624e7edc3d9ad37b"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-23T17:10:35Z",
+        "body": "",
+        "commit_id": "a3129b9a831aa34aaf33ddf161241321790b7907"
       }
     ],
     "rawDocsComments": [
@@ -180,6 +189,41 @@
         },
         "created_at": "2026-12-23T16:15:27Z",
         "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/1047#pullrequestreview-6482751150)\n\n<!-- promptless-comment-body:v1:a5dbb68c-f9e6-4c3e-a845-ff43d04729a5 -->\n\n@adiati98 I fixed the Vale findings in commit f69aef1.\n\n* `docs/plugin_extensions/forms.rst`, line 16: The `Vale.Terms` error and `Mautic.FeatureList` suggestion came from the lowercase `/plugins/event_listeners` path in the `:doc:` link. The path has to stay lowercase or the link breaks, so I moved that paragraph inside the page's existing `vale off` block. `emails.rst` and `sms.rst` handle the same link this way.\n* `docs/plugin_extensions/emails.rst`: To fix the `Google.Colons` warning, I reworded the sentence to \"throws a PHP fatal 'Undefined constant' error\".\n\nA local Vale run shows no errors or warnings on the lines this PR changes, but CI hasn't finished on the new commit yet. My local Vale version didn't reproduce the `forms.rst` finding, so I fixed it from the CI annotation. Older findings on lines this PR doesn't touch are unchanged.\n\n\n<!-- promptless-comment:v1:a5dbb68c-f9e6-4c3e-a845-ff43d04729a5 -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-23T17:07:56Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/1047#pullrequestreview-6483594781)\n\n<!-- promptless-comment-body:v1:bddad825-6894-408f-88a1-57dd39193005 -->\n\nThanks, @adiati98. I'm checking each of the three points against the `8.x` code before I change anything, and I'll leave the rest of these files as they are. I'll reply here with what I find for each point.\n\n<!-- promptless-comment:v1:bddad825-6894-408f-88a1-57dd39193005 -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-23T17:11:51Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/1047#pullrequestreview-6483594781)\n\n<!-- promptless-comment-body:v1:7cd34a3c-a257-4b18-8102-25ffb1580163 -->\n\n@adiati98 I checked all three points against `mautic/mautic` `8.x`. Each one held up, so I applied all three in commit `a3129b9` and left the rest of the files unchanged.\n\n1. **`docs/plugins/event_listeners.rst`:** Confirmed. `app/bundles/CoreBundle/CoreEvents.php` is gone from `8.x`; commit `5142fe4333` (\"[dead-code] remove unused CoreEvents\") removed it. The line now uses your wording: \"A subscriber still keyed on the raw string silently receives nothing - no error, no log entry.\"\n2. **`docs/plugin_extensions/channels.rst`:** Confirmed. On `8.x`, `ChannelEvents` holds only `ON_CAMPAIGN_BATCH_ACTION`. The line now reads: \"To register a Channel and its features, listen to the ``Mautic\\ChannelBundle\\Event\\ChannelEvent`` event.\" The code example below it already uses `ChannelEvent::class`, so it stays as is.\n3. **`emails.rst`:** Confirmed. `UPGRADE-8.0.md` on `8.x` already maps `EMAIL_ON_DISPLAY` to `EmailDisplayEvent` and `EMAIL_ON_BUILD` to `EmailOnBuildEvent` (lines 259-260), and says `EMAIL_ON_SEND` stays. I replaced the paragraph with \"For the ``EmailEvents`` constants that Mautic 8 removes, see :xref:`UPGRADE_GUIDE_8`.\" The note's first paragraph still tells readers to key subscribers on the event classes.\n\nVale reports nothing on the changed lines. I updated the PR description to match. I can't re-request your review from this account, so please take another look when you're ready.\n\nhttps://github.com/mautic/developer-documentation-new/pull/1047\n\n\n<!-- promptless-comment:v1:7cd34a3c-a257-4b18-8102-25ffb1580163 -->"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-12-23T17:22:37Z",
+        "body": "@promptless-for-oss please add back one warning in `docs/plugin_extensions/emails.rst`. I ran a check with Claude against the code on `8.x`. Please verify this against the code before changing the docs.\r\n\r\nThe removed paragraph warned about `EmailEvents::EMAIL_ON_SEND`. `UPGRADE-8.0.md` seems to say only that this constant is kept, not that a subscriber keyed on it no longer runs. Please check where `EmailSendEvent` is dispatched in `app/bundles/EmailBundle/Helper/MailHelper.php`. Suggested text to add at the end of the first paragraph of the note:\r\n\r\n\"The ``EmailEvents::EMAIL_ON_SEND`` constant still exists, but Mautic doesn't dispatch the send event under that name, so a subscriber keyed on it never runs.\"\r\n\r\nPlease leave the rest of the file unchanged."
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-23T17:23:45Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/1047#issuecomment-8001983524)\n\n<!-- promptless-comment-body:v1:99a2e257-8b21-4583-8e80-338fd5eb587f -->\n\nThanks, @adiati98. I'm checking where `EmailSendEvent` is dispatched in `MailHelper.php` on `8.x` first. If the code confirms it, I'll add that sentence to the note in `docs/plugin_extensions/emails.rst` and leave the rest of the file as it is. If it doesn't, I'll reply here with what the code shows.\n\n<!-- promptless-comment:v1:99a2e257-8b21-4583-8e80-338fd5eb587f -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-23T17:26:58Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/1047#issuecomment-8001983524)\n\n<!-- promptless-comment-body:v1:1f4d15f3-0805-4f6d-8410-d9617e0d352d -->\n\nThanks, @adiati98. I checked this against the `mautic/mautic` `8.x` code, and you're right, so I added your sentence word for word at the end of the note's first paragraph in `docs/plugin_extensions/emails.rst`. The rest of the file is unchanged.\n\nWhat the code shows (`8.x` at `b0e6438`):\n\n* `app/bundles/EmailBundle/Helper/MailHelper.php` lines 1428-1429 run `$this->dispatcher->dispatch(new EmailSendEvent($this))` with no event name, so the event goes out under `EmailSendEvent::class` only. Apart from tests, that's the only place the event is created.\n* `EmailEvents::EMAIL_ON_SEND` (`'mautic.email_on_send'`) is still defined in `EmailEvents.php`, but the code only uses it as a Webhook type identifier, in `WebhookSubscriber.php` and `WebhookRepository.php`. Mautic's own `WebhookSubscriber` listens with `#[AsEventListener(event: EmailSendEvent::class)]`.\n\nGitHub didn't let me re-request your review because the PR comes from a fork, so please take another look when you can.\n\n\n<!-- promptless-comment:v1:1f4d15f3-0805-4f6d-8410-d9617e0d352d -->"
       }
     ],
     "rawDocsReviewComments": [
@@ -188,7 +232,7 @@
           "login": "promptless-for-oss"
         },
         "created_at": "2026-12-19T11:54:26Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:7fb92a6a-39c7-4ff3-996b-f3b349833cd9 -->\n\nSources are pinned to the merged mautic/mautic#18736 commit on `8.x`, because 8.0 is not tagged yet.\n\n- [StageEvents.php:10–18 · 9e0994e](<https://github.com/mautic/mautic/blob/9e0994e8c55031f88ee44739dd15cd4c048545b2/app/bundles/StageBundle/StageEvents.php#L10-L18>) — StageEvents keeps only the ON_CAMPAIGN_BATCH_ACTION string constant; StageBuilderEvent has no constant.\n- [WebhookEvents.php:10–19 · 9e0994e](<https://github.com/mautic/mautic/blob/9e0994e8c55031f88ee44739dd15cd4c048545b2/app/bundles/WebhookBundle/WebhookEvents.php#L10-L19>) — WebhookEvents defines no constant for the Webhook builder, queue, or request events.\n\n<!-- promptless-comment:v1:7fb92a6a-39c7-4ff3-996b-f3b349833cd9 -->",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:7fb92a6a-39c7-4ff3-996b-f3b349833cd9 -->\n\nSources are pinned to the merged mautic/mautic#18736 commit on `8.x`, because 8.0 is not tagged yet.\n\n- [StageEvents.php:10–18 · 9e0994e](<https://github.com/mautic/mautic/blob/9e0994e8c55031f88ee44739dd15cd4c048545b2/app/bundles/StageBundle/StageEvents.php#L10-L18>) — StageEvents keeps only the ON_CAMPAIGN_BATCH_ACTION string constant; StageBuilderEvent has no constant.\n- [WebhookEvents.php:10–19 · 9e0994e](<https://github.com/mautic/mautic/blob/9e0994e8c55031f88ee44739dd15cd4c048545b2/app/bundles/WebhookBundle/WebhookEvents.php#L10-L19>) �� WebhookEvents defines no constant for the Webhook builder, queue, or request events.\n- [View source](<https://github.com/mautic/mautic/commit/5142fe43333defe662546fc5fc1ae8cb0067d227>) — Mautic 8 removes the CoreEvents class, so only raw string event names can fail silently.\n\n<!-- promptless-comment:v1:7fb92a6a-39c7-4ff3-996b-f3b349833cd9 -->",
         "thread": 4987699034
       },
       {
@@ -204,8 +248,16 @@
           "login": "promptless-for-oss"
         },
         "created_at": "2026-12-23T16:14:36Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:861f7a84-a743-4d29-ad53-55a4fc0926f3 -->\n\n- [EmailEvents.php:7–23 · 9e0994e](<https://github.com/mautic/mautic/blob/9e0994e8c55031f88ee44739dd15cd4c048545b2/app/bundles/EmailBundle/EmailEvents.php#L7-L23>) — Mautic 8 defines EMAIL_ON_SEND but no EMAIL_ON_BUILD or EMAIL_ON_DISPLAY constant, so references to those fail.\n\n<!-- promptless-comment:v1:861f7a84-a743-4d29-ad53-55a4fc0926f3 -->",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:861f7a84-a743-4d29-ad53-55a4fc0926f3 -->\n\n- [EmailEvents.php:7–23 · 9e0994e](<https://github.com/mautic/mautic/blob/9e0994e8c55031f88ee44739dd15cd4c048545b2/app/bundles/EmailBundle/EmailEvents.php#L7-L23>) — Mautic 8 defines EMAIL_ON_SEND but no EMAIL_ON_BUILD or EMAIL_ON_DISPLAY constant, so references to those fail.\n- [UPGRADE-8.0.md:252–274 · b0e6438](<https://github.com/mautic/mautic/blob/b0e64389e5a155940be4054edd9f9d5c61a83392/UPGRADE-8.0.md#L252-L274>) — The Mautic 8 upgrade guide lists the removed EmailEvents constants and their event classes.\n\n<!-- promptless-comment:v1:861f7a84-a743-4d29-ad53-55a4fc0926f3 -->",
         "thread": 5035259899
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-23T17:10:35Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:124424e3-c7be-4abc-92cd-c80d79fa1135 -->\n\n- [ChannelEvents.php:7–15 · b0e6438](<https://github.com/mautic/mautic/blob/b0e64389e5a155940be4054edd9f9d5c61a83392/app/bundles/ChannelBundle/ChannelEvents.php#L7-L15>) — On Mautic 8, ChannelEvents holds only the Campaign batch action constant, not the Channel registration event.\n- [UPGRADE-8.0.md:1061–1082 · b0e6438](<https://github.com/mautic/mautic/blob/b0e64389e5a155940be4054edd9f9d5c61a83392/UPGRADE-8.0.md#L1061-L1082>) — Mautic 8 dispatches Channel registration as the ChannelEvent event class.\n\n<!-- promptless-comment:v1:124424e3-c7be-4abc-92cd-c80d79fa1135 -->",
+        "thread": 5035956826
       }
     ],
     "rawCodeComments": [
