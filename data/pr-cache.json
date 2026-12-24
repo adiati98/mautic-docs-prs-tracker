@@ -24045,8 +24045,8 @@
     "readyForReviewAt": null
   },
   "mautic/user-documentation#1338": {
-    "docsUpdatedAt": "2026-12-21T00:13:17Z",
-    "codeUpdatedAt": "2026-12-21T00:09:19Z",
+    "docsUpdatedAt": "2026-12-24T08:50:34Z",
+    "codeUpdatedAt": "2026-12-24T08:50:50Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -24056,17 +24056,63 @@
         "submitted_at": "2026-12-20T23:28:51Z",
         "body": "",
         "commit_id": "45ee24c55dac8c2eea010b46f87828d0bf5480af"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-24T08:49:36Z",
+        "body": "",
+        "commit_id": "62dcffb820502ae06d0939ca91c62d3bf37c5e0f"
       }
     ],
-    "rawDocsComments": [],
+    "rawDocsComments": [
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-12-24T08:44:28Z",
+        "body": "@promptless-for-oss please make two changes. I checked this pull request against the code at the merge commit of `mautic/mautic#18745`. The claims about `mautic:install` are checked in the code only, not in a running application.\r\n\r\nPlease validate each point before you change the docs. Check it against the codebase, and also in a running Mautic instance if it is about the screen or about how Mautic behaves. Change the docs only if you confirm it.\r\n\r\n1. In `docs/getting_started/how_to_install_mautic.rst`, the new paragraph says to see **Mautic's Requirements** for the full list of requirements. That page on mautic.org does not list `bcmath` today. Please verify that `bcmath` is required in `app/bundles/InstallBundle/Configurator/Step/CheckStep.php`. Then please name it in the paragraph and stop calling the linked page the full list. Please also change \"If a requirement isn't met\" from passive to active voice. Suggested text:\r\n\r\n\"Whichever step you start from, the command first verifies that the server meets the installation requirements, such as the required PHP extensions. Mautic 8.0 also requires the ``bcmath`` PHP extension. If the server doesn't meet a requirement, the command lists the missing requirements, cancels the installation, and exits with code ``1``. Fix each listed requirement, then run the command again. For other server requirements, see :xref:`Mautic's Requirements`.\"\r\n\r\n2. People who update to Mautic 8.0 also need `bcmath`. Please verify this in `UPGRADE-8.0.md`. Then please add this sentence to `docs/getting_started/how_to_update_mautic.rst`, after the paragraph that starts \"Before you update\":\r\n\r\n\"Mautic 8.0 requires the ``bcmath`` PHP extension. Install and enable it before you update.\"\r\n\r\nI reviewed this change with the help of Claude, and I checked the findings and suggestions myself before posting here."
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-24T08:45:17Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1338#issuecomment-8027000378)\n\n<!-- promptless-comment-body:v1:47535ef3-f0a8-425e-ae82-96e8f73c3f33 -->\n\nThanks, @adiati98. I'm checking both points against the code before I change anything: the `bcmath` check in `CheckStep.php` and the `bcmath` entry in `UPGRADE-8.0.md`. I'll reply here with what I confirmed and what I changed.\n\n<!-- promptless-comment:v1:47535ef3-f0a8-425e-ae82-96e8f73c3f33 -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-24T08:47:10Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1338#issuecomment-8027000378)\n\n<!-- promptless-comment-body:v1:a5bb56f7-ed2b-4a65-bdfd-40346100c28d -->\n\nUpdate: the code confirms both points so far. At the merge commit of mautic/mautic#18745, `CheckStep::checkRequirements()` treats `bcmath` as a required extension, and `UPGRADE-8.0.md` lists `bcmath` under platform requirements. Next, I'm running `mautic:install` at that commit with `bcmath` turned off to confirm what it does before I edit the docs.\n\n<!-- promptless-comment:v1:a5bb56f7-ed2b-4a65-bdfd-40346100c28d -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-24T08:50:33Z",
+        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1338#issuecomment-8027000378)\n\n<!-- promptless-comment-body:v1:ce936b8e-8b0c-48e5-9f61-6c6441504c06 -->\n\n@adiati98 I confirmed both points in the code and in a running Mautic instance, so I applied your suggested text exactly as written. The change is in the latest commit on this PR (62dcffb).\n\n**1. Install page**\n- `CheckStep::checkRequirements()` at the merge commit of mautic/mautic#18745 adds `bcmath` to the required checks, with the message 'Install and enable the bcmath extension.' The PHP extension list on the mautic.org Requirements page doesn't include it.\n- I installed Mautic at that commit on PHP 8.4 and ran `bin/console mautic:install` with `bcmath` turned off. Starting at step `0`, `1`, and `3`, every run printed 'Missing requirements: - Install and enable the bcmath extension.' and 'Install canceled', then exited with code `1`. With `bcmath` turned on, the requirements check passed.\n\n**2. Update page**\n- `UPGRADE-8.0.md` lists `bcmath` under \"Platform requirements\", both at the merge commit and on the current `8.x`. `ip2location/ip2location-php` 9 needs it for IPv6 lookups.\n- With `bcmath` turned off, `composer check-platform-reqs` reports `ext-bcmath` as missing, so an update fails without it too.\n\nVale reports no new issues in either changed file. CI hasn't run on the new commit yet.\n\nTwo things for you to decide:\n- Our saved rule from PR #1041 keeps requirements on the Requirements page only. I followed your more specific request here. The PR description still asks maintainers to add `bcmath` to the mautic.org Requirements page.\n- Our saved rule from PR #688 says not to name the docs branch's own version in prose. Both new sentences say \"Mautic 8.0\". Do you want the install-page sentence to read \"The command also requires the ``bcmath`` PHP extension.\" so it still reads correctly if the page carries over to 9.0?\n\n\n<!-- promptless-comment:v1:ce936b8e-8b0c-48e5-9f61-6c6441504c06 -->"
+      }
+    ],
     "rawDocsReviewComments": [
       {
         "user": {
           "login": "promptless-for-oss"
         },
         "created_at": "2026-12-20T23:28:51Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:db75c3bb-ab46-43e4-bee4-2a9188a7e22c -->\n\nSources are pinned to the `mautic/mautic` 8.x merge commit of mautic/mautic#18745, because 8.0.0 is not tagged yet.\n\n- [InstallCommand.php:231–237 · ba0b04f](<https://github.com/mautic/mautic/blob/ba0b04f5751c579e4ad6c0074647dba901b21ee2/app/bundles/InstallBundle/Command/InstallCommand.php#L231-L237>) — Starting mautic:install at a later step still verifies the installation requirements first.\n- [InstallCommand.php:359–366 · ba0b04f](<https://github.com/mautic/mautic/blob/ba0b04f5751c579e4ad6c0074647dba901b21ee2/app/bundles/InstallBundle/Command/InstallCommand.php#L359-L366>) — Missing requirements are listed, the installation is canceled, and the command exits with code 1.\n- [CheckStep.php:134–144 · ba0b04f](<https://github.com/mautic/mautic/blob/ba0b04f5751c579e4ad6c0074647dba901b21ee2/app/bundles/InstallBundle/Configurator/Step/CheckStep.php#L134-L144>) — The installation requirements include required PHP extensions, including bcmath.\n\n<!-- promptless-comment:v1:db75c3bb-ab46-43e4-bee4-2a9188a7e22c -->",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:db75c3bb-ab46-43e4-bee4-2a9188a7e22c -->\n\nSources are pinned to the `mautic/mautic` 8.x merge commit of mautic/mautic#18745, because 8.0.0 is not tagged yet.\n\n- [InstallCommand.php:231–237 · ba0b04f](<https://github.com/mautic/mautic/blob/ba0b04f5751c579e4ad6c0074647dba901b21ee2/app/bundles/InstallBundle/Command/InstallCommand.php#L231-L237>) — Starting mautic:install at a later step still verifies the installation requirements first.\n- [InstallCommand.php:359–366 · ba0b04f](<https://github.com/mautic/mautic/blob/ba0b04f5751c579e4ad6c0074647dba901b21ee2/app/bundles/InstallBundle/Command/InstallCommand.php#L359-L366>) — Missing requirements are listed, the installation is canceled, and the command exits with code 1.\n- [CheckStep.php:134–144 · ba0b04f](<https://github.com/mautic/mautic/blob/ba0b04f5751c579e4ad6c0074647dba901b21ee2/app/bundles/InstallBundle/Configurator/Step/CheckStep.php#L134-L144>) — The installation requirements include required PHP extensions, including bcmath.\n- [CheckStep.php:142–144 · ba0b04f](<https://github.com/mautic/mautic/blob/ba0b04f5751c579e4ad6c0074647dba901b21ee2/app/bundles/InstallBundle/Configurator/Step/CheckStep.php#L142-L144>) — The installer's requirements check fails when the bcmath PHP extension isn't loaded.\n\n<!-- promptless-comment:v1:db75c3bb-ab46-43e4-bee4-2a9188a7e22c -->",
         "thread": 4995585990
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2026-12-24T08:49:37Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:cd8a22be-bd33-4e8f-8f97-9605d2b85c9f -->\n\n- [UPGRADE-8.0.md:6 · ba0b04f](<https://github.com/mautic/mautic/blob/ba0b04f5751c579e4ad6c0074647dba901b21ee2/UPGRADE-8.0.md#L6>) — Mautic 8.0 requires the bcmath PHP extension.\n\n<!-- promptless-comment:v1:cd8a22be-bd33-4e8f-8f97-9605d2b85c9f -->",
+        "thread": 5044195776
       }
     ],
     "rawCodeComments": [
@@ -24089,7 +24135,7 @@
           "login": "promptless-for-oss"
         },
         "created_at": "2026-12-20T23:30:07Z",
-        "body": "### Promptless documentation updates\n\n- [Explain that mautic:install stops with exit code 1 on missing requirements (8.0)](https://app.gopromptless.ai/suggestions/f4826158-136c-4b6e-bc70-a0dde503a11c?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) notes that `bin/console mautic:install` checks requirements whichever step it starts from and stops with exit code `1` when one is missing. [Docs PR](https://github.com/mautic/user-documentation/pull/1338)"
+        "body": "### Promptless documentation updates\n\n- [Explain that mautic:install stops with exit code 1 on missing requirements (8.0)](https://app.gopromptless.ai/suggestions/f4826158-136c-4b6e-bc70-a0dde503a11c?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) notes that `bin/console mautic:install` checks requirements whichever step it starts from and stops with exit code `1` when one is missing. It also tells readers that Mautic 8.0 requires the `bcmath` PHP extension, on both the install and update pages. [Docs PR](https://github.com/mautic/user-documentation/pull/1338)"
       }
     ],
     "rawCodeReviews": [
@@ -36989,148 +37035,6 @@
       }
     ],
     "readyForReviewAt": "2026-12-03T12:19:17Z"
-  },
-  "mautic/user-documentation#1205": {
-    "docsUpdatedAt": "2026-12-24T07:07:32Z",
-    "codeUpdatedAt": "2026-12-14T10:37:43Z",
-    "rawDocsReviews": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-13T19:21:51Z",
-        "body": "",
-        "commit_id": "e199f3ee28333f59c51c149da8c9c8c6b51b6a2e"
-      }
-    ],
-    "rawDocsComments": [
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-12-24T07:05:24Z",
-        "body": "@promptless-for-oss please update this branch with the base branch."
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-24T07:05:51Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1205#issuecomment-8024411201)\n\n<!-- promptless-comment-body:v1:edf43e5c-b1d8-43b9-88e6-568447ab9028 -->\n\nI'm updating this branch with the latest `8.0` base branch now and will reply here when it's done.\n\n<!-- promptless-comment:v1:edf43e5c-b1d8-43b9-88e6-568447ab9028 -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-12-24T07:07:32Z",
-        "body": "In reply to [this discussion](https://github.com/mautic/user-documentation/pull/1205#issuecomment-8024411201)\n\n<!-- promptless-comment-body:v1:fe8039a7-004d-4565-9223-3820b4bce4be -->\n\nDone - I merged the latest `8.0` into this branch with no conflicts. The PR still changes only the two **Consent-managed** tab label lines in `docs/configuration/tracking_script.rst`, and it's ready for review again.\n\n<!-- promptless-comment:v1:fe8039a7-004d-4565-9223-3820b4bce4be -->"
-      }
-    ],
-    "rawDocsReviewComments": [
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-13T19:21:51Z",
-        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:29d2a5b6-cc89-487e-9445-7cbe82ab1600 -->\n\n- [messages.ini:218–219 · 3f2d5eb](<https://github.com/mautic/mautic/blob/3f2d5eb66ae4980b61665241fb4baaad5a4b1615/app/bundles/PageBundle/Translations/en_US/messages.ini#L218-L219>) — The Consent-managed tab shows the essential script in an Essential script block under the Before consent heading.\n- [messages.ini:221–222 · 3f2d5eb](<https://github.com/mautic/mautic/blob/3f2d5eb66ae4980b61665241fb4baaad5a4b1615/app/bundles/PageBundle/Translations/en_US/messages.ini#L221-L222>) — The Consent-managed tab shows the tracking add-on in a Tracking add-on block under the After consent heading.\n\n<!-- promptless-comment:v1:29d2a5b6-cc89-487e-9445-7cbe82ab1600 -->",
-        "thread": 4567614982
-      }
-    ],
-    "rawCodeComments": [
-      {
-        "user": {
-          "login": "coderabbitai[bot]"
-        },
-        "created_at": "2026-11-13T19:18:20Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18201?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: 663f8bc6e23d5a602e4676fd8b150a0bb96f1e9a\n> - Latest commit, not reviewed: dfe52cf6bab8c686f15b2e89cfed98e72eb578db\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe CoreBundle adds a code-block component with line numbering, optional wrapping, copy controls, and expandable content. The tracking configuration tabs use the component to display scripts. Related English labels and descriptions are updated.\n\n**Suggested labels:** `feature`, `user-interface`, `translations`, `landing-pages`, `configuration`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"663f8bc6e23d5a602e4676fd8b150a0bb96f1e9a\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · previous review <code>663f8</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `663f8`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"663f8bc6e23d5a602e4676fd8b150a0bb96f1e9a\",\"coveredCommitId\":\"663f8bc6e23d5a602e4676fd8b150a0bb96f1e9a\",\"kind\":\"reviewed\"} -->\n\nThis change adds a code-block component for the tracking scripts and escapes icon-only button tooltip titles. No concrete merge-blocking issue was identified. Tests are included for the changed tracking tab behavior.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18201)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->"
-      },
-      {
-        "user": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-13T19:22:49Z",
-        "body": "### Promptless documentation updates\n\n- [Update Consent-managed tab labels in tracking script docs](https://app.gopromptless.ai/suggestions/b8b2c110-3633-4043-9bf4-6314d7cd6b96) updates the two copy steps on the 7.3 tracking script page to the new \"Before consent\" and \"After consent\" headings. [Docs PR](https://github.com/mautic/user-documentation/pull/1204)\n- [Update Consent-managed tab labels in tracking script docs (8.0)](https://app.gopromptless.ai/suggestions/3e579074-0a6f-408c-9ebb-947e5d9027a9) makes the same label updates on the 8.0 tracking script page. [Docs PR](https://github.com/mautic/user-documentation/pull/1205)\n"
-      },
-      {
-        "user": {
-          "login": "adiati98"
-        },
-        "created_at": "2026-12-08T10:41:34Z",
-        "body": "Hi @andersonjeccel,\r\n\r\nPromptless created a PR based on the changes in this PR. Can you please review the contents and see if they're align with your changes? TIA! ✨ \r\n\r\nhttps://github.com/mautic/user-documentation/pull/1204"
-      }
-    ],
-    "rawCodeReviews": [
-      {
-        "user": {
-          "login": "coderabbitai[bot]"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-13T19:24:41Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n**Actionable comments posted: 2**\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=d6405ced-4ab7-4dd4-9374-b7c2b2677bb4 attempt=ff0e78d5-b5e5-4c58-9aa3-5fa4723cb222 batch=1/1 -->",
-        "commit_id": "3f2d5eb66ae4980b61665241fb4baaad5a4b1615"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-13T21:54:30Z",
-        "body": "",
-        "commit_id": "2d224295f75d8939f10028f47404d4cf0688e9f9"
-      },
-      {
-        "user": {
-          "login": "andersonjeccel"
-        },
-        "state": "COMMENTED",
-        "submitted_at": "2026-11-13T23:51:02Z",
-        "body": "",
-        "commit_id": "2d224295f75d8939f10028f47404d4cf0688e9f9"
-      },
-      {
-        "user": {
-          "login": "vukovicpredrag"
-        },
-        "state": "APPROVED",
-        "submitted_at": "2026-11-24T15:03:58Z",
-        "body": "Looks good",
-        "commit_id": "dfe52cf6bab8c686f15b2e89cfed98e72eb578db"
-      }
-    ],
-    "rawReviewRequests": [
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-30T15:00:10Z",
-        "requested_reviewer": null,
-        "requested_team": {
-          "slug": "education-team-leaders"
-        }
-      },
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-30T15:00:10Z",
-        "requested_reviewer": {
-          "login": "adiati98"
-        },
-        "requested_team": null
-      },
-      {
-        "actor": {
-          "login": "promptless-for-oss"
-        },
-        "created_at": "2026-11-30T15:00:10Z",
-        "requested_reviewer": {
-          "login": "favour-chibueze"
-        },
-        "requested_team": null
-      }
-    ],
-    "readyForReviewAt": "2026-11-30T15:00:09Z"
   },
   "mautic/user-documentation#1203": {
     "docsUpdatedAt": "2026-11-13T18:09:56Z",
