@@ -1207,7 +1207,7 @@ function extractMentions(body) {
 // §4 — operator's own docs-PR review done. Also names whichever operator got
 // there first — in team mode, that's what tells a second maintainer someone
 // already looked, instead of them finding out only by the review chip's
-// absence (see reviewInProgressChip).
+// absence (see openReviewChip).
 //
 // A PR's own author never counts: nobody can review their own PR, so a
 // maintainer's comment on a PR they wrote (a follow-up question, an
@@ -1233,6 +1233,30 @@ function computeOperatorReviewDate(docsReviews, docsComments, operatorLogins, do
 		null,
 	)
 	return { date: earliest ? earliest.date : null, actor: earliest ? earliest.actor : null }
+}
+
+// A maintainer's review of this docs PR that hasn't ended in an approval, so
+// the next maintainer can see it before opening the PR. Only submitted GitHub
+// reviews count: a plain comment is often a reminder, not a review. Any
+// maintainer's approval ends it (DISMISSED was an approval, see
+// isApprovalLike); an approval from anyone else doesn't. "Request changes"
+// outranks a later "Comment" review, as it does on GitHub.
+function computeOpenReview(docsReviews, operatorLogins, docsAuthor) {
+	const reviews = docsReviews
+		.filter(
+			(r) =>
+				operatorLogins.has(r.user.login.toLowerCase()) && r.user.login !== docsAuthor,
+		)
+		.sort((a, b) => new Date(a.submitted_at) - new Date(b.submitted_at))
+	let open = null
+	for (const r of reviews) {
+		if (r.state === "APPROVED" || r.state === "DISMISSED") open = null
+		else if (r.state === "CHANGES_REQUESTED")
+			open = { login: r.user.login, changesRequested: true }
+		else if (r.state === "COMMENTED" && !open?.changesRequested)
+			open = { login: r.user.login, changesRequested: false }
+	}
+	return open
 }
 
 // GitHub's "Reviewers → Request review" is a formal, comment-free equivalent
@@ -1442,14 +1466,16 @@ function computeConversationState({
 				new Date(r.submitted_at) < lastPingDate,
 		)
 
-	const lastOperatorTouchDate = latestDate([
-		...allComments
-			.filter((c) => operatorLogins.has(c.user.login.toLowerCase()))
-			.map((c) => new Date(c.created_at)),
-		...allReviews
-			.filter((r) => operatorLogins.has(r.user.login.toLowerCase()))
-			.map((r) => new Date(r.submitted_at)),
-	])
+	// Who touched it last and how, so row text can name them and say
+	// "reviewed" only for a submitted review.
+	const lastOperatorTouch = [
+		...allComments.map((c) => ({ login: c.user.login, at: c.created_at, verb: "commented" })),
+		...allReviews.map((r) => ({ login: r.user.login, at: r.submitted_at, verb: "reviewed" })),
+	]
+		.filter((e) => operatorLogins.has(e.login.toLowerCase()))
+		.map((e) => ({ ...e, date: new Date(e.at) }))
+		.reduce((best, e) => (!best || e.date > best.date ? e : best), null)
+	const lastOperatorTouchDate = lastOperatorTouch?.date ?? null
 
 	// On the docs PR itself, any author activity is already on-topic — no tag
 	// needed. On the *code* PR, the author is often just doing ordinary code
@@ -1505,6 +1531,7 @@ function computeConversationState({
 		lastPingSource,
 		lastPingByOperator,
 		lastPingIsReReview,
+		lastOperatorTouch,
 		lastOperatorTouchDate,
 		lastAuthorEventDate,
 		lastAuthorDocsEventDate,
@@ -2266,9 +2293,10 @@ async function main() {
 				.map((r) => new Date(r.submitted_at)),
 		])
 
-		const { date: operatorReviewDate, actor: operatorReviewActor } =
+		const { date: operatorReviewDate } =
 			computeOperatorReviewDate(docsReviews, docsComments, operatorLogins, pr.user.login)
 		const operatorReviewDone = operatorReviewDate !== null
+		const openReview = computeOpenReview(docsReviews, operatorLogins, pr.user.login)
 
 		// GitHub auto-dismisses an APPROVED review the moment new commits
 		// land — even a push that only addresses feedback unrelated to what
@@ -2424,6 +2452,7 @@ async function main() {
 			lastPingSource,
 			lastPingByOperator,
 			lastPingIsReReview,
+			lastOperatorTouch,
 			lastOperatorTouchDate,
 			lastAuthorEventDate,
 			lastAuthorDocsEventDate,
@@ -2949,7 +2978,7 @@ async function main() {
 			codeClosed,
 			operatorReviewDate,
 			operatorReviewDone,
-			operatorReviewActor,
+			openReview,
 			devApproved,
 			approvedByNonOperator,
 			contentApprovedSignal,
@@ -2976,6 +3005,7 @@ async function main() {
 			escalationRequest,
 			handedBack,
 			daysSincePing,
+			lastOperatorTouch,
 			lastOperatorTouchDate,
 			daysSinceOperatorTouch,
 			lastAuthorEventDate,
@@ -3249,6 +3279,8 @@ function searchBlobFor(pr, chips) {
 // reset it on the other when nothing about the PR has actually changed.
 function statusSignature(pr) {
 	return JSON.stringify([
+		// Added only when set, so other rows keep their checkmarks.
+		...(pr.openReview ? [pr.openReview] : []),
 		pr.category,
 		pr.finalReviewActionable,
 		pr.standaloneOperatorReady,
@@ -3426,6 +3458,14 @@ function docsAuthorShownInline(pr) {
 	)
 }
 
+// "RCheesley reviewed 3 days ago". The report is shared by all maintainers,
+// so it names who acted instead of saying "you".
+function lastTouchText(pr) {
+	const touch = pr.lastOperatorTouch
+	if (!touch) return "a maintainer replied"
+	return `<b>${escapeHtml(touch.login)}</b> ${touch.verb} ${daysAgoText(touch.date)}`
+}
+
 function metaLine(pr) {
 	const parts = [codePRClause(pr)]
 	if (pr.appPRAuthor) parts.push(`author <b>${escapeHtml(pr.appPRAuthor)}</b>`)
@@ -3446,7 +3486,7 @@ function metaLine(pr) {
 		case "needs-followup":
 			if (!pr.appPRNumber) {
 				parts.push(`docs author <b>${escapeHtml(pr.docsAuthor)}</b>`)
-				parts.push(`no reply since your review ${daysAgoText(pr.lastOperatorTouchDate)}`)
+				parts.push(`${lastTouchText(pr)}, no reply since`)
 			} else if (pr.handedBack) {
 				parts.push(
 					`Core Team (<b>${escapeHtml(pr.lastPingActor)}</b>) asked the author to review, no reply since`,
@@ -3479,9 +3519,9 @@ function metaLine(pr) {
 					`author approved ${daysAgoText(pr.lastNonOperatorApprovalDate)} · docs changed since`,
 				)
 			} else if (pr.pingEverSent) {
-				parts.push(`quiet since your reply ${daysAgoText(pr.lastOperatorTouchDate)}`)
+				parts.push(`quiet since ${lastTouchText(pr)}`)
 			} else if (pr.operatorReviewDone) {
-				parts.push(`you reviewed ${daysAgoText(pr.operatorReviewDate)}`)
+				parts.push(lastTouchText(pr))
 			}
 			break
 		case "needs-operator-review":
@@ -3498,7 +3538,7 @@ function metaLine(pr) {
 			break
 		case "blocked-no-code-pr":
 			parts.push(`docs author <b>${escapeHtml(pr.docsAuthor)}</b>`)
-			parts.push(`you reviewed ${daysAgoText(pr.lastOperatorTouchDate)}`)
+			if (pr.lastOperatorTouch) parts.push(lastTouchText(pr))
 			break
 		case "waiting-code-author-response":
 			parts.push(
@@ -3551,7 +3591,7 @@ function buildClock(pr) {
 			return {
 				big: `Day ${clockDaysSince(pr)}`,
 				bigClass: "critical",
-				sub: pr.appPRNumber ? "since reminder" : "since your review",
+				sub: pr.appPRNumber ? "since reminder" : "since maintainer replied",
 			}
 		case "needs-followup": {
 			const days = clockDaysSince(pr)
@@ -3570,7 +3610,7 @@ function buildClock(pr) {
 			return {
 				big: `Day ${days}`,
 				bigClass: "serious",
-				sub: `${pr.appPRNumber ? (pr.askedAfterApproval ? "since comment" : "since reminder") : "since your review"} · escalate at ${ESCALATE_DAYS}`,
+				sub: `${pr.appPRNumber ? (pr.askedAfterApproval ? "since comment" : "since reminder") : "since maintainer replied"} · escalate at ${ESCALATE_DAYS}`,
 				meterPct: pct,
 				meterLate: true,
 			}
@@ -3825,13 +3865,19 @@ function chipsFor(pr) {
 		chips.push({ cls: "act", text: "Review this docs PR — code PR merged" })
 	}
 
-	const reviewInProgress = reviewInProgressChip(pr)
-	if (reviewInProgress) chips.push(reviewInProgress)
+	const openReview = openReviewChip(pr)
+	if (openReview) chips.push(openReview)
 
 	chips.push(...approvalChips(pr))
 	chips.push(...codeRabbitChip(pr))
 
-	if (pr.finalReviewActionable && !pr.standaloneOperatorReady) {
+	// A maintainer who requested changes holds the PR (see openReviewChip). A
+	// "Comment" review doesn't: others can still do the final review.
+	if (
+		pr.finalReviewActionable &&
+		!pr.standaloneOperatorReady &&
+		!pr.openReview?.changesRequested
+	) {
 		chips.push(
 			pr.backportReadyToMerge
 				? {
@@ -3859,17 +3905,18 @@ function chipsFor(pr) {
 	return forTwinCovered(pr, chips)
 }
 
-// In team mode, two maintainers can land on the same row at once — without
-// this, the only signal that one of them already looked is the review chip's
-// absence, which is easy to miss and doesn't say who or that it's still
-// open. Fires the moment any operator has reviewed/commented and nobody's
-// approved yet; once an approval lands (see approvalChips below), that's the
-// more important fact, so this one steps aside rather than doubling up.
-function reviewInProgressChip(pr) {
-	if (!pr.operatorReviewDone || pr.hasQualifyingApproval) {
-		return null
+// In team mode, two maintainers can land on the same row at once. This says
+// who already reviewed and how (see computeOpenReview). An approval is shown by
+// approvalChips instead.
+function openReviewChip(pr) {
+	if (!pr.openReview) return null
+	const name = escapeHtml(pr.openReview.login)
+	if (!pr.openReview.changesRequested) {
+		return { cls: "muted", text: `${name} left a review` }
 	}
-	return { cls: "muted", text: `${escapeHtml(pr.operatorReviewActor)} reviewed this` }
+	return pr.finalReviewActionable && pr.backportModifierActive
+		? { cls: "backport", text: `${name} requested changes · backport, then merge` }
+		: { cls: "muted", text: `${name} requested changes` }
 }
 
 function codeRabbitChip(pr) {
@@ -4494,8 +4541,8 @@ function waitingChipsFor(pr) {
 	if (pr.reviewPendingFlag) {
 		chips.push({ cls: "act", text: "Review this docs PR — code PR merged" })
 	}
-	const reviewInProgress = reviewInProgressChip(pr)
-	if (reviewInProgress) chips.push(reviewInProgress)
+	const openReview = openReviewChip(pr)
+	if (openReview) chips.push(openReview)
 
 	if (pr.prematureReadyFlag) {
 		chips.push({
@@ -4574,7 +4621,7 @@ function renderMonitoringRow(pr) {
 	// prompt once it reaches FOLLOWUP_DAYS (see the category logic in main()).
 	const dayText =
 		pr.daysSinceOperatorTouch != null
-			? `Day ${pr.daysSinceOperatorTouch} since your reply · remind again at ${FOLLOWUP_DAYS}`
+			? `Day ${pr.daysSinceOperatorTouch} since ${escapeHtml(pr.lastOperatorTouch.login)} replied · remind again at ${FOLLOWUP_DAYS}`
 			: "quiet"
 	// Overlay flags apply regardless of band — a monitoring row can still be
 	// waiting on the author for something unrelated (community), still need
@@ -7447,6 +7494,12 @@ ${pageNavHtml("guide")}
         <li>Add the <code>${CONTENT_APPROVED_LABEL}</code> label as soon as someone approves the content - whether it's a formal GitHub review or a comment. A new commit automatically dismisses the approval, so the label keeps a record that the code PR author approved the content.</li>
         <li>If the code PR has already merged, the row stays in <b>Do now</b>.
           <div class="see"><span class="lbl">You'll see</span><span class="chip finish">Final review, then merge</span></div> Do a final review - check the grammar and wording - and approve the PR. Leave a comment and tag <code>mautic/education-team-leaders</code> to merge the PR.
+        </li>
+        <li>If a maintainer already submitted a <b>Comment</b> review, the row names them. You can still do the final review if needed.
+          <div class="see"><span class="lbl">You'll see</span><span class="chip muted">RCheesley left a review</span></div>
+        </li>
+        <li>If a maintainer chose <b>Request changes</b>, they hold the PR, and the row no longer asks for a final review.
+          <div class="see"><span class="lbl">You'll see</span><span class="chip muted">RCheesley requested changes</span></div>
         </li>
         <li>If the code PR is still open (the docs PR is usually still a <b>Draft</b> at this point), the tracker just notes the approval for now - docs don't merge ahead of code.</li>
       </ol>
