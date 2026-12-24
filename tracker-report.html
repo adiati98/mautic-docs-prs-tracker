@@ -511,7 +511,7 @@
 
   <header class="top">
     <h1>Docs PR Tracker</h1>
-    <span class="updated" data-updated-iso="2026-12-24T15:09:45.466Z">Updated Thu, Dec 24, 3:09 PM</span>
+    <span class="updated" data-updated-iso="2026-12-24T15:38:43.732Z">Updated Thu, Dec 24, 3:38 PM</span>
     <a class="nav-link" href="tracker-reminders.html">📋 Author reminders</a>
     <a class="nav-link" href="tracker-privacy.html">🔒 Privacy project reviews</a>
     <a class="nav-link" href="tracker-guide.html">📖 Guidelines</a>
@@ -525,7 +525,7 @@
   <main id="main-content">
   <div class="stats">
     <button class="tile focus" data-goto="today" type="button">
-      <div class="num">97</div>
+      <div class="num">95</div>
       <div><div class="lbl">Do now</div>
       <div class="sub">your own tasks</div></div>
     </button>
@@ -540,9 +540,9 @@
       <div class="sub">38 new · 3 to review · <span class="dot stale"></span>44 stale</div></div>
     </button>
     <button class="tile" data-goto="waiting" type="button">
-      <div class="num">28</div>
+      <div class="num">30</div>
       <div><div class="lbl">Waiting on others or for code PR to merge</div>
-      <div class="sub">waiting for a reply from Core Team</div></div>
+      <div class="sub">next follow-up due in 7 days</div></div>
     </button>
     <button class="tile" data-goto="monitoring" type="button">
       <div class="num">0</div>
@@ -563,15 +563,15 @@
 
   <div class="filters">
     <div class="fbar" role="group" aria-label="Filter by repo"><span class="fbar-label">Repo</span><button class="ftab active" data-f="repo" data-v="all" aria-pressed="true">All <span class="fc">228</span></button><button class="ftab" data-f="repo" data-v="developer-documentation" aria-pressed="false">developer-documentation <span class="fc">105</span></button><button class="ftab" data-f="repo" data-v="user-documentation" aria-pressed="false">user-documentation <span class="fc">123</span></button></div>
-    <div class="fbar" role="group" aria-label="Filter by priority"><span class="fbar-label">Priority</span><button class="ftab active" data-f="pri" data-v="all" aria-pressed="true">All <span class="fc">108</span></button><span class="tipwrap"><button class="ftab" data-f="pri" data-v="critical" aria-pressed="false" aria-describedby="tip-critical">Critical <span class="fc">0</span></button><span class="tip" id="tip-critical" role="tooltip">You reminded the code author 14+ days ago and it&#039;s still quiet - escalate.</span></span><span class="tipwrap"><button class="ftab" data-f="pri" data-v="serious" aria-pressed="false" aria-describedby="tip-serious">Serious <span class="fc">37</span></button><span class="tip" id="tip-serious" role="tooltip">You reminded the code author 7–14 days ago, or someone&#039;s waiting on your reply - follow up.</span></span><span class="tipwrap"><button class="ftab" data-f="pri" data-v="act" aria-pressed="false" aria-describedby="tip-act">Act <span class="fc">117</span></button><span class="tip" id="tip-act" role="tooltip">Something needs doing now: review, remind, merge, or add a label.</span></span><span class="tipwrap"><button class="ftab" data-f="pri" data-v="triage" aria-pressed="false" aria-describedby="tip-triage">Triage <span class="fc">12</span></button><span class="tip" id="tip-triage" role="tooltip">A draft PR waiting on its code PR, or a standalone PR waiting on its author.</span></span><span class="tipwrap"><button class="ftab" data-f="pri" data-v="stale" aria-pressed="false" aria-describedby="tip-stale">🕸 Stale <span class="fc">48</span></button><span class="tip" id="tip-stale" role="tooltip">Nothing has happened on the docs PR or its linked code PR for 30+ days - activity on either one resets the clock.</span></span></div>
+    <div class="fbar" role="group" aria-label="Filter by priority"><span class="fbar-label">Priority</span><button class="ftab active" data-f="pri" data-v="all" aria-pressed="true">All <span class="fc">106</span></button><span class="tipwrap"><button class="ftab" data-f="pri" data-v="critical" aria-pressed="false" aria-describedby="tip-critical">Critical <span class="fc">0</span></button><span class="tip" id="tip-critical" role="tooltip">You reminded the code author 14+ days ago and it&#039;s still quiet - escalate.</span></span><span class="tipwrap"><button class="ftab" data-f="pri" data-v="serious" aria-pressed="false" aria-describedby="tip-serious">Serious <span class="fc">35</span></button><span class="tip" id="tip-serious" role="tooltip">You reminded the code author 7–14 days ago, or someone&#039;s waiting on your reply - follow up.</span></span><span class="tipwrap"><button class="ftab" data-f="pri" data-v="act" aria-pressed="false" aria-describedby="tip-act">Act <span class="fc">117</span></button><span class="tip" id="tip-act" role="tooltip">Something needs doing now: review, remind, merge, or add a label.</span></span><span class="tipwrap"><button class="ftab" data-f="pri" data-v="triage" aria-pressed="false" aria-describedby="tip-triage">Triage <span class="fc">12</span></button><span class="tip" id="tip-triage" role="tooltip">A draft PR waiting on its code PR, or a standalone PR waiting on its author.</span></span><span class="tipwrap"><button class="ftab" data-f="pri" data-v="stale" aria-pressed="false" aria-describedby="tip-stale">🕸 Stale <span class="fc">48</span></button><span class="tip" id="tip-stale" role="tooltip">Nothing has happened on the docs PR or its linked code PR for 30+ days - activity on either one resets the clock.</span></span></div>
     <div class="fbar" role="group" aria-label="Checklist"><span class="fbar-label">Checklist</span><button class="switch-ctrl" id="hideCheckedBtn" type="button" role="switch" aria-checked="false"><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-text">Hide checked rows <span class="fc">0</span></span></button></div>
   </div>
   <p class="quick-tip"><b>New here?</b> Start at the top of <b>Do now</b> and work down, most urgent first. Then open <b>Nudge due</b> to follow up with people who haven't replied yet. Colors, tags, badges, and common scenarios are explained in the <a href="tracker-guide.html">📖 guide</a> - worth keeping open in its own tab.</p>
 
   <section data-band="today">
     <div class="sec-head">
-      <h2>Do now</h2><span class="count">97</span>
-      <span class="chk-progress" data-state="zero">0/97 checked</span>
+      <h2>Do now</h2><span class="count">95</span>
+      <span class="chk-progress" data-state="zero">0/95 checked</span>
       <span class="hint">your own tasks - most urgent first</span>
       <span class="no-match">no rows match this filter</span>
     </div>
@@ -755,26 +755,6 @@
           <div class="chips"><span class="chip backport">needs-backport: copy to 8.0</span><span class="chip nudge1">Ask andersonjeccel to re-review — docs changed after approval</span><span class="chip muted">👀 Promptless replied to rcheesley — worth a quick look</span><span class="chip backport">RCheesley requested changes · backport, then merge</span><span class="chip finish">Approved by andersonjeccel</span><span class="chip act">Note since approval — take a look</span></div>
         </div>
         <div class="when"><div class="days">—</div><div class="sub">docs changed after approval</div></div>
-      </article>
-      <article class="row" data-sev="serious" data-repo="developer-documentation" data-stale="0" data-approved="1" data-key="mautic/developer-documentation-new#895" data-search="developer-documentation #895 docs: point the design utilities page to bootstrap&#039;s utility documentation promptless-for-oss #18060 andersonjeccel backported to #896 ask andersonjeccel to re-review — docs changed after approval adiati98 left a review approved by andersonjeccel note since approval — take a look final review, then merge" data-status="[{&quot;login&quot;:&quot;adiati98&quot;,&quot;changesRequested&quot;:false},&quot;needs-remind-code-author&quot;,true,false,false,false,false,false,false,false,false,false,false,false,false,[&quot;andersonjeccel&quot;],false,&quot;author&quot;,false,null,null,false,[896],[],false,true,true,false,true,true,null,&quot;andersonjeccel&quot;]">
-        <div class="chk"><input type="checkbox" aria-label="Mark developer-documentation #895: docs: Point the design utilities page to Bootstrap&#039;s utility documentation as done"></div>
-        <div class="edge"></div>
-        <div class="body">
-          <div class="title"><a href="https://github.com/mautic/developer-documentation-new/pull/895" target="_blank" rel="noopener noreferrer" class="name">developer-documentation #895</a> <span class="desc">docs: Point the design utilities page to Bootstrap&#039;s utility documentation</span></div>
-          <div class="meta">Code PR <a href="https://github.com/mautic/mautic/pull/18060" target="_blank" rel="noopener noreferrer">#18060</a> <span class="pill merged">Merged</span> · author <b>andersonjeccel</b> · author approved 38 days ago · docs changed since</div>
-          <div class="chips"><span class="chip backport">Backported to #896</span><span class="chip nudge1">Ask andersonjeccel to re-review — docs changed after approval</span><span class="chip muted">adiati98 left a review</span><span class="chip finish">Approved by andersonjeccel</span><span class="chip act">Note since approval — take a look</span><span class="chip finish">Final review, then merge</span></div>
-        </div>
-        <div class="when"><div class="days">—</div><div class="sub">docs changed after approval</div></div>
-      </article>
-      <article class="row sub" data-sev="serious" data-repo="developer-documentation" data-stale="0" data-approved="1" data-key="mautic/developer-documentation-new#896" data-search="developer-documentation #896 promptless docs: remove the design utilities page in favor of bootstrap&#039;s documentation (8.0) promptless-for-oss #18060 andersonjeccel backported from #895 · 7.3 → 8.0 waiting on #895 to merge ✅ reminded code pr author through #895 approved by andersonjeccel note since approval — take a look final review, then merge" data-status="[&quot;waiting-backport-parent&quot;,true,false,false,false,false,false,false,false,false,false,false,false,true,[&quot;andersonjeccel&quot;],false,null,false,895,&quot;ready&quot;,false,[],[],false,false,true,false,false,true,null,null]">
-        <div class="chk"><input type="checkbox" aria-label="Mark developer-documentation #896: Promptless docs: Remove the design utilities page in favor of Bootstrap&#039;s documentation (8.0) as done"></div>
-        <div class="edge"></div>
-        <div class="body">
-          <div class="title"><span class="sub-mark" aria-hidden="true">↳</span> <a href="https://github.com/mautic/developer-documentation-new/pull/896" target="_blank" rel="noopener noreferrer" class="name">developer-documentation #896</a> <span class="desc">Promptless docs: Remove the design utilities page in favor of Bootstrap&#039;s documentation (8.0)</span></div>
-          <div class="meta">Code PR <a href="https://github.com/mautic/mautic/pull/18060" target="_blank" rel="noopener noreferrer">#18060</a> <span class="pill merged">Merged</span> · author <b>andersonjeccel</b></div>
-          <div class="chips"><span class="chip backport">Backported from #895 · 7.3 → 8.0</span><span class="chip muted">Waiting on #895 to merge</span><span class="chip muted">✅ Reminded code PR author through #895</span><span class="chip finish">Approved by andersonjeccel</span><span class="chip act">Note since approval — take a look</span><span class="chip finish">Final review, then merge</span></div>
-        </div>
-        <div class="when"><div class="days">—</div><div class="sub">waiting on #895</div></div>
       </article>
       <article class="row" data-sev="serious" data-repo="user-documentation" data-stale="0" data-approved="1" data-key="mautic/user-documentation#1165" data-search="user-documentation #1165 docs: document deferred focus item cookies before mautic tracking starts promptless-for-oss #18109 vukovicpredrag backported to #1317 ask vukovicpredrag to re-review — docs changed after approval adiati98 left a review approved by vukovicpredrag, rcheesley note since approval — take a look final review, then merge" data-status="[{&quot;login&quot;:&quot;adiati98&quot;,&quot;changesRequested&quot;:false},&quot;needs-remind-code-author&quot;,true,false,false,false,false,false,false,false,false,false,false,false,false,[&quot;vukovicpredrag&quot;,&quot;RCheesley&quot;],false,null,false,null,null,false,[1317],[],false,true,true,false,true,true,null,&quot;vukovicpredrag&quot;]">
         <div class="chk"><input type="checkbox" aria-label="Mark user-documentation #1165: docs: Document deferred Focus Item cookies before Mautic tracking starts as done"></div>
@@ -2603,12 +2583,32 @@
 
   <section class="band-secondary" data-band="waiting">
     <div class="sec-head">
-      <h2>Waiting on others or for code PR to merge</h2><span class="count">28</span>
-      <span class="chk-progress" data-state="zero">0/28 checked</span>
+      <h2>Waiting on others or for code PR to merge</h2><span class="count">30</span>
+      <span class="chk-progress" data-state="zero">0/30 checked</span>
       <span class="hint">the ball is in someone else's court - the tracker watches the clock</span>
       <span class="no-match">no rows match this filter</span>
     </div>
     <div class="card">
+      <article class="row" data-sev="none" data-repo="developer-documentation" data-stale="0" data-key="mautic/developer-documentation-new#895" data-search="developer-documentation #895 docs: point the design utilities page to bootstrap&#039;s utility documentation promptless-for-oss #18060 andersonjeccel backported to #896 need re-review from andersonjeccel — asked by adiati98 👀 adiati98 is waiting on andersonjeccel adiati98 requested changes approved by andersonjeccel note since approval — take a look" data-status="[{&quot;login&quot;:&quot;adiati98&quot;,&quot;changesRequested&quot;:true},&quot;waiting-code-author-response&quot;,false,false,false,false,false,false,false,false,false,false,false,false,false,[&quot;andersonjeccel&quot;],false,&quot;author&quot;,false,null,null,false,[896],[],false,true,true,false,true,true,null,&quot;andersonjeccel&quot;]">
+        <div class="chk"><input type="checkbox" aria-label="Mark developer-documentation #895: docs: Point the design utilities page to Bootstrap&#039;s utility documentation as done"></div>
+        <div class="edge"></div>
+        <div class="body">
+          <div class="title"><a href="https://github.com/mautic/developer-documentation-new/pull/895" target="_blank" rel="noopener noreferrer" class="name">developer-documentation #895</a> <span class="desc">docs: Point the design utilities page to Bootstrap&#039;s utility documentation</span></div>
+          <div class="meta">Code PR <a href="https://github.com/mautic/mautic/pull/18060" target="_blank" rel="noopener noreferrer">#18060</a> <span class="pill merged">Merged</span> · author <b>andersonjeccel</b> · <b>adiati98</b> asked the author to re-review, waiting for a reply</div>
+          <div class="chips"><span class="chip backport">Backported to #896</span><span class="chip manual">Need re-review from andersonjeccel — asked by adiati98</span><span class="chip manual">👀 adiati98 is waiting on andersonjeccel</span><span class="chip muted">adiati98 requested changes</span><span class="chip finish">Approved by andersonjeccel</span><span class="chip act">Note since approval — take a look</span></div>
+        </div>
+        <div class="when"><div class="days">Day 0</div><div class="sub">follow up at 7</div><div class="meter"><i style="width:0%"></i></div></div>
+      </article>
+      <article class="row sub" data-sev="none" data-repo="developer-documentation" data-stale="0" data-key="mautic/developer-documentation-new#896" data-search="developer-documentation #896 promptless docs: point the design utilities page to bootstrap&#039;s utility documentation (8.0) promptless-for-oss #18060 andersonjeccel backported from #895 · 7.3 → 8.0 waiting on #895&#039;s code pr author to reply ✅ reminded code pr author through #895 approved by andersonjeccel note since approval — take a look" data-status="[&quot;waiting-backport-parent&quot;,true,false,false,false,false,false,false,false,false,false,false,false,true,[&quot;andersonjeccel&quot;],false,null,false,895,&quot;author-waiting&quot;,false,[],[],false,false,true,false,false,true,null,null]">
+        <div class="chk"><input type="checkbox" aria-label="Mark developer-documentation #896: Promptless docs: Point the design utilities page to Bootstrap&#039;s utility documentation (8.0) as done"></div>
+        <div class="edge"></div>
+        <div class="body">
+          <div class="title"><span class="sub-mark" aria-hidden="true">↳</span> <a href="https://github.com/mautic/developer-documentation-new/pull/896" target="_blank" rel="noopener noreferrer" class="name">developer-documentation #896</a> <span class="desc">Promptless docs: Point the design utilities page to Bootstrap&#039;s utility documentation (8.0)</span></div>
+          <div class="meta">Code PR <a href="https://github.com/mautic/mautic/pull/18060" target="_blank" rel="noopener noreferrer">#18060</a> <span class="pill merged">Merged</span> · author <b>andersonjeccel</b></div>
+          <div class="chips"><span class="chip backport">Backported from #895 · 7.3 → 8.0</span><span class="chip muted">Waiting on #895's code PR author to reply</span><span class="chip muted">✅ Reminded code PR author through #895</span><span class="chip finish">Approved by andersonjeccel</span><span class="chip act">Note since approval — take a look</span></div>
+        </div>
+        <div class="when"><div class="days">—</div><div class="sub">waiting on #895</div></div>
+      </article>
       <article class="row" data-sev="none" data-repo="developer-documentation" data-stale="0" data-key="mautic/developer-documentation-new#687" data-search="developer-documentation #687 update plugin entity-mapping docs for doctrine orm 3 (mautic 8): attributes, not annotations promptless-for-oss #17361 matbcvo ✅ escalated to escopecz 👀 adiati98 is waiting on matbcvo adiati98 requested changes" data-status="[{&quot;login&quot;:&quot;adiati98&quot;,&quot;changesRequested&quot;:true},&quot;waiting-escalation-response&quot;,false,false,false,false,false,false,false,false,false,true,false,false,false,[],false,&quot;author&quot;,false,null,null,false,[],[],false,false,true,false,true,true,null,null]">
         <div class="chk"><input type="checkbox" aria-label="Mark developer-documentation #687: Update plugin entity-mapping docs for Doctrine ORM 3 (Mautic 8): attributes, not annotations as done"></div>
         <div class="edge"></div>
@@ -2894,7 +2894,7 @@
 
   </main>
   <footer>
-    <div>Generated on <span data-updated-iso="2026-12-24T15:09:45.466Z">Thu, Dec 24, 3:09 PM</span> as <code>adiati98</code></div>
+    <div>Generated on <span data-updated-iso="2026-12-24T15:38:43.732Z">Thu, Dec 24, 3:38 PM</span> as <code>adiati98</code></div>
     <div>Made with 🫶 by <a href="https://github.com/adiati98" target="_blank" rel="noopener noreferrer">Ayu Adiati</a> ✨</div>
   </footer>
 </div>
