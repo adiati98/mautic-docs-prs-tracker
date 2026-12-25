@@ -9686,7 +9686,7 @@
     "readyForReviewAt": "2026-11-13T12:28:53Z"
   },
   "mautic/developer-documentation-new#897": {
-    "docsUpdatedAt": "2026-12-24T19:25:10Z",
+    "docsUpdatedAt": "2026-12-25T12:58:21Z",
     "codeUpdatedAt": "2026-12-14T13:55:12Z",
     "rawDocsReviews": [
       {
@@ -9759,6 +9759,13 @@
         },
         "created_at": "2026-12-24T19:25:10Z",
         "body": "In reply to [this discussion](https://github.com/mautic/developer-documentation-new/pull/897#issuecomment-8043807099)\n\n<!-- promptless-comment-body:v1:7cfb799e-3fb9-4e92-87f4-8bdf88ca5b5a -->\n\n@adiati98 Both points check out in the code, so I've applied your changes here (#897, 7.3) and in #1032 (8.0).\n\n1. **`mautic:tracking-enabled`:** The CoreBundle tracking code sets `MauticJS.trackingEnabled = true` before the PageBundle code fires the event, and the event fires only once. A listener added after that never runs. `window.MauticJS` exists only after a Mautic script creates it with `var MauticJS = MauticJS || {};`, so reading `MauticJS.trackingEnabled` before then throws a `ReferenceError`. I replaced the bullet's last sentence and added the example before **Hooking into the tracking process and returning custom responses**. I changed one word in the example's lead sentence: it says \"The ``window.MauticJS`` condition prevents an error…\" instead of \"check\", because the Vale rules flag \"check\" in prose.\n2. **Two events:** The list documents `mautic:tracking-enabled` and `mauticEssentialReady`, so I changed the intro sentence to your wording. One detail: the generated tracking scripts don't send `mauticEssentialReady` themselves. The consent-managed loader snippet in `_config_trackingconfig_widget.html.twig` sends it. The bullet already says so, so no other change was needed.\n\nI checked the 7.3.0 tag and the current `8.x` code, not a running Mautic. On 8.x, withdrawing consent sets `trackingEnabled` back to `false` but doesn't fire the event again, so the example waits for an event that never comes, which is correct. Vale found nothing new in the changed text on either branch. CI hasn't reported on the new commits yet.\n\n\n<!-- promptless-comment:v1:7cfb799e-3fb9-4e92-87f4-8bdf88ca5b5a -->"
+      },
+      {
+        "user": {
+          "login": "adiati98"
+        },
+        "created_at": "2026-12-25T12:58:21Z",
+        "body": "Hi @vukovicpredrag, could you please review this PR again? A new change was added after your approval.\r\n\r\nThe changes are in `docs/mauticjs_api/tracking_script.rst`, under **Client-side runtime globals**:\r\n\r\n1. The sentence above the list now says \"two events\" instead of \"an event\".\r\n2. The `mautic:tracking-enabled` bullet has clearer last sentences. If `MauticJS.trackingEnabled` is already `true`, run your code right away. If not, add a listener for the event.\r\n3. There is a new code example at the end of the section. It shows how to run code after tracking starts.\r\n\r\nCould you please confirm that the text and the example are correct? Thanks!"
       }
     ],
     "rawDocsReviewComments": [
