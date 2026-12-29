@@ -511,7 +511,8 @@
 
   <header class="top">
     <h1>Docs PR Tracker</h1>
-    <span class="updated" data-updated-iso="2026-12-29T10:09:14.597Z">Updated Tue, Dec 29, 10:09 AM</span>
+    <span class="updated" data-updated-iso="2026-12-29T11:00:41.621Z">Updated Tue, Dec 29, 11:00 AM</span>
+    <a class="nav-link" href="tracker-inbox.html">📥 Inbox</a>
     <a class="nav-link" href="tracker-reminders.html">📋 Author reminders</a>
     <a class="nav-link" href="tracker-privacy.html">🔒 Privacy project reviews</a>
     <a class="nav-link" href="tracker-guide.html">📖 Guidelines</a>
@@ -519,6 +520,31 @@
     <a class="icon-btn" href="https://github.com/adiati98/mautic-docs-prs-tracker" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub" title="View source on GitHub"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
   
   </header>
+  <p class="privacy-note" id="inboxBar" hidden></p>
+  <script>
+  (function(){
+    var items = [{"key":"mautic/developer-documentation-new#451","since":"2026-11-17T07:52:32Z","at":"2026-12-17T07:43:10Z"},{"key":"mautic/low-no-code#129","since":"2026-11-23T10:50:43Z","at":"2026-11-23T10:50:43Z"},{"key":"mautic/user-documentation#555","since":"2026-11-28T06:32:20Z","at":"2026-11-28T06:32:20Z"},{"key":"mautic/mautic-community-handbook#346","since":"2026-12-02T12:45:38Z","at":"2026-12-02T12:45:38Z"},{"key":"mautic/user-documentation#326","since":"2026-12-16T09:20:46Z","at":"2026-12-16T09:20:46Z"},{"key":"mautic/low-no-code#119","since":"2026-12-16T18:56:34Z","at":"2026-12-16T18:56:34Z"},{"key":"mautic/user-documentation#1346","since":"2026-12-26T07:50:35Z","at":"2026-12-28T05:54:32Z"},{"key":"mautic/mautic-community-handbook#341","since":"2026-12-29T08:41:06Z","at":"2026-12-29T08:41:06Z"},{"key":"mautic/mautic-community-handbook#455","since":"2026-12-28T13:35:31Z","at":"2026-12-28T13:35:32Z"}];
+    var dismissed = {}, lastVisit = null;
+    try {
+      dismissed = JSON.parse(localStorage.getItem('docsInboxDismissed') || '{}');
+      lastVisit = localStorage.getItem('docsInboxLastVisit');
+    } catch (e) {}
+    var open = items.filter(function(i){ return !(dismissed[i.key] >= i.at); });
+    if (!open.length) return;
+    var oldest = Math.max.apply(null, open.map(function(i){
+      return Math.floor((Date.now() - new Date(i.since)) / 86400000);
+    }));
+    var fresh = lastVisit ? open.filter(function(i){ return i.at > lastVisit; }).length : 0;
+    var text = '📥 ' + open.length + ' community item' + (open.length === 1 ? ' is' : 's are') +
+      ' waiting for ' + "@adiati98 or @RCheesley" +
+      ' (oldest: ' + oldest + (oldest === 1 ? ' day' : ' days') + ')' +
+      (fresh ? ' · <b>' + fresh + ' new since your last visit</b>' : '') +
+      ' · <a href="tracker-inbox.html">Open Inbox →</a>';
+    var bar = document.getElementById('inboxBar');
+    bar.innerHTML = text;
+    bar.hidden = false;
+  })();
+  </script>
   <p class="privacy-note">🔒 26 docs PRs for the Mautic privacy project → <a href="tracker-privacy.html">see the reviews page</a></p>
 
 
@@ -641,7 +667,7 @@
         <div class="edge"></div>
         <div class="body">
           <div class="title"><a href="https://github.com/mautic/user-documentation/pull/1209" target="_blank" rel="noopener noreferrer" class="name">user-documentation #1209</a> <span class="desc">Document command to delete Form submissions of deleted Contacts (7.3)</span></div>
-          <div class="meta">Code PR <a href="https://github.com/mautic/mautic/pull/18232" target="_blank" rel="noopener noreferrer">#18232</a> <span class="pill merged">Merged</span> · author <b>LeonOltmanns</b> · author approved 20 days ago · docs changed since</div>
+          <div class="meta">Code PR <a href="https://github.com/mautic/mautic/pull/18232" target="_blank" rel="noopener noreferrer">#18232</a> <span class="pill merged">Merged</span> · author <b>LeonOltmanns</b> · author approved 21 days ago · docs changed since</div>
           <div class="chips"><span class="chip backport">Backported to #1210</span><span class="chip nudge1">Ask LeonOltmanns to re-review — docs changed after approval</span><span class="chip muted">✅ Promptless confirmed something for adiati98 — worth a quick look</span><span class="chip muted">RCheesley requested changes</span><span class="chip finish">Approved by LeonOltmanns</span><span class="chip act">Note since approval — take a look</span></div>
         </div>
         <div class="when"><div class="days">—</div><div class="sub">docs changed after approval</div></div>
@@ -2243,10 +2269,10 @@
         <div class="edge"></div>
         <div class="body">
           <div class="title"><a href="https://github.com/mautic/user-documentation/pull/1048" target="_blank" rel="noopener noreferrer" class="name">user-documentation #1048</a> <span class="desc">docs: Remove the Clearbit Plugin page (8.0)</span></div>
-          <div class="meta">Code PR <a href="https://github.com/mautic/mautic/pull/17785" target="_blank" rel="noopener noreferrer">#17785</a> <span class="pill merged">Merged</span> · author <b>escopecz</b> · responded 76 days ago</div>
+          <div class="meta">Code PR <a href="https://github.com/mautic/mautic/pull/17785" target="_blank" rel="noopener noreferrer">#17785</a> <span class="pill merged">Merged</span> · author <b>escopecz</b> · responded 77 days ago</div>
           <div class="chips"><span class="chip stale">🕸 Stale — 76d quiet</span><span class="chip setup">Add milestone</span><span class="chip act">Check the author’s response</span></div>
         </div>
-        <div class="when"><div class="days">Replied</div><div class="sub">76 days ago · clock stopped</div></div>
+        <div class="when"><div class="days">Replied</div><div class="sub">77 days ago · clock stopped</div></div>
       </article>
       <article class="row" data-sev="act" data-repo="developer-documentation" data-stale="1" data-approved="0" data-key="mautic/developer-documentation-new#781" data-search="developer-documentation #781 docs: add contact segment membership change webhook event page (mautic.lead_list_change) promptless-for-oss 🕸 stale — 77d quiet review this docs pr" data-status="[&quot;needs-operator-review&quot;,false,false,false,false,false,false,false,false,null,false,true,false,false,[],false,null,false,null,null,false,[],[],false,false,false,false,false,false,null,null]">
         <div class="chk"><input type="checkbox" aria-label="Mark developer-documentation #781: docs: Add Contact Segment membership change Webhook event page (mautic.lead_list_change) as done"></div>
@@ -2884,7 +2910,7 @@
 
   </main>
   <footer>
-    <div>Generated on <span data-updated-iso="2026-12-29T10:09:14.597Z">Tue, Dec 29, 10:09 AM</span> as <code>adiati98</code></div>
+    <div>Generated on <span data-updated-iso="2026-12-29T11:00:41.621Z">Tue, Dec 29, 11:00 AM</span> as <code>adiati98</code></div>
     <div>Made with 🫶 by <a href="https://github.com/adiati98" target="_blank" rel="noopener noreferrer">Ayu Adiati</a> ✨</div>
   </footer>
 </div>
