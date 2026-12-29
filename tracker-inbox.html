@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mautic community Inbox</title>
+<title>Inbox</title>
 <script>
   (function(){
     try {
@@ -55,7 +55,7 @@
     font-size:14px; line-height:1.45;
     padding:24px 16px 48px;
   }
-  .wrap{max-width:820px;margin:0 auto}
+  .wrap{max-width:1000px;margin:0 auto}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
   b{font-weight:600}
@@ -256,8 +256,17 @@
       transition-duration:.01ms !important;scroll-behavior:auto !important}
   }
 
-  .filters{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
-  .repo-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);font-weight:600}
+  /* Same look as the dashboard's filter tabs in tracker.js. */
+  .filters{display:flex;flex-direction:column;gap:16px;margin:16px 0 0}
+  .fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .fbar-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);min-width:74px;margin-right:2px}
+  .ftab{font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid var(--ring);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:4px 11px;display:inline-flex;align-items:center;gap:6px}
+  .ftab:hover{border-color:color-mix(in srgb, var(--accent) 40%, var(--ring))}
+  .ftab.active{background:color-mix(in srgb, var(--accent) 12%, var(--surface));border-color:color-mix(in srgb, var(--accent) 45%, transparent);color:color-mix(in srgb, var(--accent) 80%, var(--ink))}
+  .ftab .fc{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;background:color-mix(in srgb, var(--ink) 8%, transparent);border-radius:999px;padding:0 6px;color:var(--ink-2)}
+  .ftab.active .fc{background:color-mix(in srgb, var(--accent) 22%, transparent)}
+  .section-head p{max-width:none}
+  .section-head a{color:inherit;text-decoration:underline}
   .older{margin-top:34px}
   .older summary{cursor:pointer;font-size:15px;font-weight:650;margin-bottom:8px}
   .repo-head{font-size:12.5px;font-weight:600;color:var(--ink-2);margin:12px 0 6px}
@@ -275,8 +284,8 @@
 <div class="wrap">
 
   <header class="top">
-    <h1>Mautic community Inbox</h1>
-    <span class="updated" data-updated-iso="2026-12-29T16:27:27.548Z">Updated Tue, Dec 29, 4:27 PM</span>
+    <h1>Inbox</h1>
+    <span class="updated" data-updated-iso="2026-12-29T16:31:53.357Z">Updated Tue, Dec 29, 4:31 PM</span>
     <a class="nav-link" href="tracker-report.html">📊 Dashboard</a>
     <a class="nav-link" href="tracker-reminders.html">📋 Author reminders</a>
     <a class="nav-link" href="tracker-privacy.html">🔒 Privacy project reviews</a>
@@ -288,16 +297,18 @@
 
   <main id="main-content">
   <div class="intro">
-    <p>Items that wait for @adiati98 or @RCheesley. An issue leaves this page after one of them replies, or assigns the person who asked for it. Changes show after the next update.</p>
+    <p>This inbox contains the following:</p>
+    <ul>
+      <li>Issues from the user docs, developer docs, community handbook and low-no-code repos</li>
+      <li>PRs from the handbook and low-no-code repos</li>
+    </ul>
+    <p>An issue leaves this page after a team member replies, or assigns the person who asked for it. Changes show after the next update.</p>
     <p>The dashboard bar counts only items with a new comment or commit in the last 90 days. Older issues are listed at the bottom.</p>
     <p><b>Dismiss</b> moves an item that needs no reply to the <b>Dismissed</b> section at the bottom. <b>Restore</b> moves it back. It also comes back if someone comments again. This is saved only in <b>this browser</b>.</p>
   </div>
-  <div class="filters" role="group" aria-label="Filter by repository">
-    <button type="button" class="theme-btn repo-btn" data-v="all" aria-pressed="true">All</button>
-    <button type="button" class="theme-btn repo-btn" data-v="user-documentation" aria-pressed="false">user-documentation</button>
-    <button type="button" class="theme-btn repo-btn" data-v="developer-documentation-new" aria-pressed="false">developer-documentation-new</button>
-    <button type="button" class="theme-btn repo-btn" data-v="mautic-community-handbook" aria-pressed="false">mautic-community-handbook</button>
-    <button type="button" class="theme-btn repo-btn" data-v="low-no-code" aria-pressed="false">low-no-code</button>
+  <div class="filters">
+    <div class="fbar" role="group" aria-label="Filter by repo"><span class="fbar-label">Repo</span><button type="button" class="ftab repo-btn active" data-v="all" aria-pressed="true">All <span class="fc"></span></button><button type="button" class="ftab repo-btn" data-v="user-documentation" aria-pressed="false">user-documentation <span class="fc"></span></button><button type="button" class="ftab repo-btn" data-v="developer-documentation-new" aria-pressed="false">developer-documentation-new <span class="fc"></span></button><button type="button" class="ftab repo-btn" data-v="mautic-community-handbook" aria-pressed="false">mautic-community-handbook <span class="fc"></span></button><button type="button" class="ftab repo-btn" data-v="low-no-code" aria-pressed="false">low-no-code <span class="fc"></span></button></div>
+    <div class="fbar" role="group" aria-label="Sort by waiting time"><span class="fbar-label">Sort</span><button type="button" class="ftab sort-btn active" data-v="oldest" aria-pressed="true">Oldest first</button><button type="button" class="ftab sort-btn" data-v="newest" aria-pressed="false">Newest first</button></div>
   </div>
 
   <div class="section-head">
@@ -306,37 +317,37 @@
   <div class="group"><table>
     <thead><tr><th>Item</th><th>Waiting</th><th><span class="sr-only">Actions</span></th></tr></thead>
     <tbody>
-      <tr data-key="mautic/developer-documentation-new#451" data-at="2026-12-17T07:43:10Z" data-repo="developer-documentation-new">
+      <tr data-key="mautic/developer-documentation-new#451" data-at="2026-12-17T07:43:10Z" data-since="2026-11-17T07:52:32Z" data-repo="developer-documentation-new">
         <td data-label="Item"><a href="https://github.com/mautic/developer-documentation-new/issues/451" target="_blank" rel="noopener noreferrer">developer-documentation-new #451</a> [DOCS]: Add &quot;Point Actions&quot; page to branch 7.0 <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@zeevolker: Hi! I&#039;d like to work on this issue. I plan to port the legacy Point Actions content to RST following the structure of the Tweets page, and …</div></td>
         <td data-label="Waiting"><span class="ago">42 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss developer-documentation-new #451">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/low-no-code#129" data-at="2026-11-23T10:50:43Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#129" data-at="2026-11-23T10:50:43Z" data-since="2026-11-23T10:50:43Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/issues/129" target="_blank" rel="noopener noreferrer">low-no-code #129</a> Create a feature demo video on Email Marketing <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@riri-brb: Hi! I&#039;d like to take this one. Could you assign it to me? @Barsha-Devi @RCheesley</div></td>
         <td data-label="Waiting"><span class="ago">36 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss low-no-code #129">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#555" data-at="2026-11-28T06:32:20Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#555" data-at="2026-11-28T06:32:20Z" data-since="2026-11-28T06:32:20Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/555" target="_blank" rel="noopener noreferrer">user-documentation #555</a> [DOCS]: Link to Plugin at developer docs points to old docs in branch `6.0` <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@Ezequie1Sc: Hi @adiati98! I&#039;d love to work on this issue as my first contribution to Mautic. I noticed it&#039;s marked as in progress. Is it still availabl…</div></td>
         <td data-label="Waiting"><span class="ago">31 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #555">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/low-no-code#119" data-at="2026-12-16T18:56:34Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#119" data-at="2026-12-16T18:56:34Z" data-since="2026-12-16T18:56:34Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/issues/119" target="_blank" rel="noopener noreferrer">low-no-code #119</a> Finish working on the Mautic Pitch Deck and release it <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@wasim-ullah: Hi @RCheesley, I&#039;d like to take the marketer role on the pitch deck: structure, messaging and the data behind each slide. I&#039;m a Chartered M…</div></td>
         <td data-label="Waiting"><span class="ago">12 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss low-no-code #119">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#1346" data-at="2026-12-28T05:54:32Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#1346" data-at="2026-12-28T05:54:32Z" data-since="2026-12-26T07:50:35Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/1346" target="_blank" rel="noopener noreferrer">user-documentation #1346</a> [Bounty proposal] Beginner guide: Mautic in 30 minutes — contacts, segment, first email (+ video) — $90 <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@kareemsoftware: Hi! I&#039;d like to take this issue ($90 USD). I&#039;ve reviewed the requirements and can deliver a small docs-focused PR. If no one is actively wo…</div></td>
         <td data-label="Waiting"><span class="ago">3 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #1346">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/mautic-community-handbook#341" data-at="2026-12-29T08:41:06Z" data-repo="mautic-community-handbook">
+      <tr data-key="mautic/mautic-community-handbook#341" data-at="2026-12-29T08:41:06Z" data-since="2026-12-29T08:41:06Z" data-repo="mautic-community-handbook">
         <td data-label="Item"><a href="https://github.com/mautic/mautic-community-handbook/issues/341" target="_blank" rel="noopener noreferrer">mautic-community-handbook #341</a> Fix grammar in the &quot;Event organizer&quot; section <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@DreamsOfImran: Hi! I&#039;d like to work on this issue. Could you please assign it to me? I&#039;ve read the contributing guidelines and the style guide, and I have…</div></td>
         <td data-label="Waiting"><span class="ago">today</span></td>
@@ -351,13 +362,13 @@
   <div class="group"><table>
     <thead><tr><th>Item</th><th>Waiting</th><th><span class="sr-only">Actions</span></th></tr></thead>
     <tbody>
-      <tr data-key="mautic/mautic-community-handbook#346" data-at="2026-12-02T12:45:38Z" data-repo="mautic-community-handbook">
+      <tr data-key="mautic/mautic-community-handbook#346" data-at="2026-12-02T12:45:38Z" data-since="2026-12-02T12:45:38Z" data-repo="mautic-community-handbook">
         <td data-label="Item"><a href="https://github.com/mautic/mautic-community-handbook/issues/346" target="_blank" rel="noopener noreferrer">mautic-community-handbook #346</a> Fix grammar in the &quot;Contributing to Mautic&quot; section <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@Ezequie1Sc: Thank you for assigning this issue to me, @adiati98 I&#039;ll start working on it and submit a pull request soon. 🚀</div></td>
         <td data-label="Waiting"><span class="ago">27 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss mautic-community-handbook #346">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#326" data-at="2026-12-16T09:20:46Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#326" data-at="2026-12-16T09:20:46Z" data-since="2026-12-16T09:20:46Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/326" target="_blank" rel="noopener noreferrer">user-documentation #326</a> Write documentation on Microsoft Outlook plugin <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@escopecz: @adiati98 it depends if https://github.com/mautic/mautic/pull/18297 will be merged or not. So far it didn&#039;t spark much discussion</div></td>
         <td data-label="Waiting"><span class="ago">13 days</span></td>
@@ -368,32 +379,32 @@
   <p class="group-empty" hidden>No issue is waiting for a reply.</p>
   <div class="section-head">
     <h2>Pull requests</h2>
-    <p>All open PRs in the handbook and low-no-code. Docs PRs are on the dashboard.</p>
+    <p>All open PRs in the handbook and low-no-code repos. Docs PRs are on the <a href="tracker-report.html">dashboard</a>.</p>
   </div>
   <div class="repo-block" data-repo="mautic-community-handbook">
   <h3 class="repo-head">mautic-community-handbook</h3>
   <div class="group"><table>
     <thead><tr><th>Item</th><th>Waiting</th><th><span class="sr-only">Actions</span></th></tr></thead>
     <tbody>
-      <tr data-key="mautic/mautic-community-handbook#147" data-at="2025-11-07T12:09:08Z" data-repo="mautic-community-handbook">
+      <tr data-key="mautic/mautic-community-handbook#147" data-at="2025-11-07T12:09:08Z" data-since="2023-02-26T15:42:35Z" data-repo="mautic-community-handbook">
         <td data-label="Item"><a href="https://github.com/mautic/mautic-community-handbook/pull/147" target="_blank" rel="noopener noreferrer">mautic-community-handbook #147</a> be more precise about the grunt options <span class="mark respond new-mark" hidden>New</span>
           <div class="copy"><span class="mark review">Approved, ready to merge</span> · by @adiux <span class="tag stale">Older than 90 days</span></div></td>
         <td data-label="Waiting"><span class="ago">1402 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss mautic-community-handbook #147">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/mautic-community-handbook#418" data-at="2025-11-07T09:40:16Z" data-repo="mautic-community-handbook">
+      <tr data-key="mautic/mautic-community-handbook#418" data-at="2025-11-07T09:40:16Z" data-since="2025-11-06T20:48:06Z" data-repo="mautic-community-handbook">
         <td data-label="Item"><a href="https://github.com/mautic/mautic-community-handbook/pull/418" target="_blank" rel="noopener noreferrer">mautic-community-handbook #418</a> Add statement about re-election (don&#039;t merge until approved at the General Assembly) <span class="mark respond new-mark" hidden>New</span>
           <div class="copy"><span class="mark review">Needs review</span> · by @RCheesley <span class="tag stale">Older than 90 days</span></div></td>
         <td data-label="Waiting"><span class="ago">417 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss mautic-community-handbook #418">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/mautic-community-handbook#456" data-at="2026-12-08T15:35:31Z" data-repo="mautic-community-handbook">
+      <tr data-key="mautic/mautic-community-handbook#456" data-at="2026-12-08T15:35:31Z" data-since="2026-12-08T15:35:31Z" data-repo="mautic-community-handbook">
         <td data-label="Item"><a href="https://github.com/mautic/mautic-community-handbook/pull/456" target="_blank" rel="noopener noreferrer">mautic-community-handbook #456</a> Fix grammar and style in contributing to Mautic documentation <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">Waiting for author · by @Ezequie1Sc</div></td>
         <td data-label="Waiting"><span class="ago">21 days</span></td>
         <td class="act"></td>
       </tr>
-      <tr data-key="mautic/mautic-community-handbook#455" data-at="2026-12-28T13:35:32Z" data-repo="mautic-community-handbook">
+      <tr data-key="mautic/mautic-community-handbook#455" data-at="2026-12-28T13:35:32Z" data-since="2026-12-28T13:35:31Z" data-repo="mautic-community-handbook">
         <td data-label="Item"><a href="https://github.com/mautic/mautic-community-handbook/pull/455" target="_blank" rel="noopener noreferrer">mautic-community-handbook #455</a> docs: fix grammar and Vale warnings in web developer section <span class="mark respond new-mark" hidden>New</span>
           <div class="copy"><span class="mark respond">New commits or replies since the last review</span> · by @minKasent</div></td>
         <td data-label="Waiting"><span class="ago">1 day</span></td>
@@ -408,7 +419,7 @@
   <div class="group"><table>
     <thead><tr><th>Item</th><th>Waiting</th><th><span class="sr-only">Actions</span></th></tr></thead>
     <tbody>
-      <tr data-key="mautic/low-no-code#185" data-at="2025-10-31T16:38:50Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#185" data-at="2025-10-31T16:38:50Z" data-since="2025-10-31T16:38:50Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/pull/185" target="_blank" rel="noopener noreferrer">low-no-code #185</a> Update 2025.md to add to my profile  <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">Waiting for author · by @JasmineGift <span class="tag stale">Older than 90 days</span></div></td>
         <td data-label="Waiting"><span class="ago">423 days</span></td>
@@ -420,215 +431,215 @@
   </div>
   <details class="older">
     <summary>Issues older than 90 days (35)</summary>
-    <p class="group-empty">No new comment for more than 90 days. These are not counted on the dashboard.</p>
+    <p class="group-empty">No new comment for more than 90 days. These are not counted in the inbox.</p>
   <div class="group"><table>
     <thead><tr><th>Item</th><th>Waiting</th><th><span class="sr-only">Actions</span></th></tr></thead>
     <tbody>
-      <tr data-key="mautic/low-no-code#3" data-at="2026-01-14T11:19:01Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#3" data-at="2026-01-14T11:19:01Z" data-since="2024-10-20T21:43:15Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/issues/3" target="_blank" rel="noopener noreferrer">low-no-code #3</a> [Content] Review and update content on Governance page on mautic.org <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@Assistantkiwi: Hi, I&#039;m interested in this. How exactly do I go about that?.</div></td>
         <td data-label="Waiting"><span class="ago">799 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss low-no-code #3">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/low-no-code#145" data-at="2025-10-02T11:00:12Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#145" data-at="2025-10-02T11:00:12Z" data-since="2025-10-02T11:00:12Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/issues/145" target="_blank" rel="noopener noreferrer">low-no-code #145</a> Workshop-in-a-box: “Getting started with Mautic” (90 minutes) for Mautic Ambassadors <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@G0v1ndD3v: Hello! I’m new to Mautic but interested in taking this on to learn and contribute. Could you please assign this issue to me?</div></td>
         <td data-label="Waiting"><span class="ago">453 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss low-no-code #145">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#371" data-at="2026-02-03T19:35:53Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#371" data-at="2026-02-03T19:35:53Z" data-since="2025-10-21T12:03:51Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/371" target="_blank" rel="noopener noreferrer">user-documentation #371</a> Update images in docs/authentication/authentication.rst in branch 5.2 <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@ashwini2k6: I&#039;d like to contribute, kindly assign me this issue!!</div></td>
         <td data-label="Waiting"><span class="ago">434 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #371">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#475" data-at="2025-10-21T12:04:43Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#475" data-at="2025-10-21T12:04:43Z" data-since="2025-10-21T12:04:43Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/475" target="_blank" rel="noopener noreferrer">user-documentation #475</a> Update images in docs/authentication/authentication.rst in branch 6.0 <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@ashwini2k6: Hey, kindly assign me this issue</div></td>
         <td data-label="Waiting"><span class="ago">434 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #475">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/low-no-code#146" data-at="2025-10-22T22:32:20Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#146" data-at="2025-10-22T22:32:20Z" data-since="2025-10-22T22:32:20Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/issues/146" target="_blank" rel="noopener noreferrer">low-no-code #146</a> University outreach pack for Ambassadors <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@codewithyusra: I would like to contribute as I have experience in this field .</div></td>
         <td data-label="Waiting"><span class="ago">432 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss low-no-code #146">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#386" data-at="2026-02-03T19:50:18Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#386" data-at="2026-02-03T19:50:18Z" data-since="2026-02-03T19:50:18Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/386" target="_blank" rel="noopener noreferrer">user-documentation #386</a> Update images in docs/plugins/zoho_crm.rst in branch 5.2 <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@omachala: Hi! I&#039;d be happy to help update these Zoho CRM plugin screenshots. I built [heroshot](https://heroshot.sh) specifically for automating docu…</div></td>
         <td data-label="Waiting"><span class="ago">328 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #386">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#383" data-at="2026-02-03T19:50:20Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#383" data-at="2026-02-03T19:50:20Z" data-since="2026-02-03T19:50:20Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/383" target="_blank" rel="noopener noreferrer">user-documentation #383</a> Update images in docs/plugins/social_login.rst in branch 5.2 <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@omachala: Hi! I&#039;d be happy to help update these social login plugin screenshots. I built [heroshot](https://heroshot.sh) for automating documentation…</div></td>
         <td data-label="Waiting"><span class="ago">328 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #383">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#379" data-at="2026-02-03T19:50:22Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#379" data-at="2026-02-03T19:50:22Z" data-since="2026-02-03T19:50:22Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/379" target="_blank" rel="noopener noreferrer">user-documentation #379</a> Update images in docs/campaigns/campaign_builder.rst in branch 5.2 <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@omachala: Hi! I&#039;d be happy to help update these campaign builder screenshots and GIF. I built [heroshot](https://heroshot.sh) for automating document…</div></td>
         <td data-label="Waiting"><span class="ago">328 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #379">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#381" data-at="2026-02-03T19:50:24Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#381" data-at="2026-02-03T19:50:24Z" data-since="2026-02-03T19:50:24Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/381" target="_blank" rel="noopener noreferrer">user-documentation #381</a> Update images in docs/plugins/mailchimp.rst in branch 5.2 <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@omachala: Hi! I&#039;d be happy to help update these Mailchimp plugin screenshots. I built [heroshot](https://heroshot.sh) for automating documentation sc…</div></td>
         <td data-label="Waiting"><span class="ago">328 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #381">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#363" data-at="2026-02-03T19:50:45Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#363" data-at="2026-02-03T19:50:45Z" data-since="2026-02-03T19:50:45Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/363" target="_blank" rel="noopener noreferrer">user-documentation #363</a> Update images in docs/channels/sms.rst in branch 5.2 <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@omachala: Hi! I&#039;d be happy to help update these SMS channel screenshots. I built [heroshot](https://heroshot.sh) for automating documentation screens…</div></td>
         <td data-label="Waiting"><span class="ago">328 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #363">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#134" data-at="2023-01-13T12:31:45Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#134" data-at="2023-01-13T12:31:45Z" data-since="2023-01-13T12:23:19Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/134" target="_blank" rel="noopener noreferrer">user-documentation #134</a> [Mautic 5] Update documentation on Transactional emails now ignoring DNC setting <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@jos0405: Here is the right PR to the M5 branch: https://github.com/mautic/user-documentation/pull/136</div></td>
         <td data-label="Waiting"><span class="ago">1446 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #134">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#189" data-at="2023-07-28T06:34:44Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#189" data-at="2023-07-28T06:34:44Z" data-since="2023-07-28T06:34:44Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/189" target="_blank" rel="noopener noreferrer">user-documentation #189</a> Cloning failed on windows <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@kuzmany: Fixed with `git config --global core.protectNTFS false`</div></td>
         <td data-label="Waiting"><span class="ago">1250 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #189">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#222" data-at="2024-03-04T05:03:29Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#222" data-at="2024-03-04T05:03:29Z" data-since="2024-03-03T17:48:41Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/222" target="_blank" rel="noopener noreferrer">user-documentation #222</a> Add back docs for Mautic 3 upgrade <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@Joseph2001-braganza: Hello @jos0405 @RCheesley I have opened the PR for updating 2.x to 3.x just check it if it is all good then I can proceed further adding th…</div></td>
         <td data-label="Waiting"><span class="ago">1030 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #222">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#236" data-at="2024-04-09T06:23:10Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#236" data-at="2024-04-09T06:23:10Z" data-since="2024-04-07T19:39:38Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/236" target="_blank" rel="noopener noreferrer">user-documentation #236</a> Update link to encourage composer installation <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@favour-chibueze: Absolutely, you can. I&#039;ve just assigned the issue to you.</div></td>
         <td data-label="Waiting"><span class="ago">995 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #236">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#228" data-at="2024-05-03T09:05:10Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#228" data-at="2024-05-03T09:05:10Z" data-since="2024-05-01T15:45:34Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/228" target="_blank" rel="noopener noreferrer">user-documentation #228</a> Add &#039;how to contribute&#039; content + styleguide <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@favour-chibueze: Sure, you can reach out if you need help.</div></td>
         <td data-label="Waiting"><span class="ago">972 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #228">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/developer-documentation-new#215" data-at="2024-10-09T12:08:51Z" data-repo="developer-documentation-new">
+      <tr data-key="mautic/developer-documentation-new#215" data-at="2024-10-09T12:08:51Z" data-since="2024-10-09T12:08:51Z" data-repo="developer-documentation-new">
         <td data-label="Item"><a href="https://github.com/mautic/developer-documentation-new/issues/215" target="_blank" rel="noopener noreferrer">developer-documentation-new #215</a> Write documentation for Event Listeners component <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@ifeoluwafavour: Hello @RCheesley Thank you for your kind words. I&#039;m learning a lot! I have applied the suggested changes. To accurately follow the external…</div></td>
         <td data-label="Waiting"><span class="ago">811 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss developer-documentation-new #215">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#321" data-at="2024-10-15T17:18:57Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#321" data-at="2024-10-15T17:18:57Z" data-since="2024-10-15T17:08:13Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/321" target="_blank" rel="noopener noreferrer">user-documentation #321</a> Write documentation on Tag manager <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@favour-chibueze: Alright.</div></td>
         <td data-label="Waiting"><span class="ago">804 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #321">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/low-no-code#14" data-at="2024-10-16T12:33:23Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#14" data-at="2024-10-16T12:33:23Z" data-since="2024-10-16T12:33:23Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/issues/14" target="_blank" rel="noopener noreferrer">low-no-code #14</a> [Community] Actively push for more inclusion and diversity <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@winkytwenky: Noted!</div></td>
         <td data-label="Waiting"><span class="ago">804 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss low-no-code #14">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/developer-documentation-new#217" data-at="2024-10-23T20:04:13Z" data-repo="developer-documentation-new">
+      <tr data-key="mautic/developer-documentation-new#217" data-at="2024-10-23T20:04:13Z" data-since="2024-10-20T21:38:03Z" data-repo="developer-documentation-new">
         <td data-label="Item"><a href="https://github.com/mautic/developer-documentation-new/issues/217" target="_blank" rel="noopener noreferrer">developer-documentation-new #217</a> Add getting started page to API documentation and add more to the Postman collection <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@MutiatBash: @RCheesley .....I have raised a PR for the getting started page...https://github.com/mautic/developer-documentation-new/pull/224</div></td>
         <td data-label="Waiting"><span class="ago">799 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss developer-documentation-new #217">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/low-no-code#12" data-at="2024-11-13T15:52:46Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#12" data-at="2024-11-13T15:52:46Z" data-since="2024-11-13T15:52:46Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/issues/12" target="_blank" rel="noopener noreferrer">low-no-code #12</a> [Community] Write a wishlist “What should we provide to help people in representing Mautic at 3rd-party events?” <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@ekkeguembel: Hi @DorcasOpatola sorry for the late response, Mauticon was a bit overwhelming 😄 Anyway, please put your ideas here: https://docs.google.c…</div></td>
         <td data-label="Waiting"><span class="ago">776 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss low-no-code #12">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/developer-documentation-new#239" data-at="2025-04-28T15:52:31Z" data-repo="developer-documentation-new">
+      <tr data-key="mautic/developer-documentation-new#239" data-at="2025-04-28T15:52:31Z" data-since="2025-04-28T15:52:31Z" data-repo="developer-documentation-new">
         <td data-label="Item"><a href="https://github.com/mautic/developer-documentation-new/issues/239" target="_blank" rel="noopener noreferrer">developer-documentation-new #239</a> Write the documentation to support the Campaign import/export features <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@dcjarvis: We have also produced some info for the technical docs. This will need formatting correctly and inserting into the right places. Suggest th…</div></td>
         <td data-label="Waiting"><span class="ago">610 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss developer-documentation-new #239">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#391" data-at="2025-09-22T18:15:56Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#391" data-at="2025-09-22T18:15:56Z" data-since="2025-09-22T18:15:56Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/391" target="_blank" rel="noopener noreferrer">user-documentation #391</a> Update images in docs/configuration/settings.rst in branch 5.2 <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@fee-sah-yor: hello @adiati98 Thanks for checking in. I dont need any help for neo, but if/when i do i will reach out</div></td>
         <td data-label="Waiting"><span class="ago">462 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #391">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#306" data-at="2026-02-19T14:52:19Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#306" data-at="2026-02-19T14:52:19Z" data-since="2025-10-09T20:17:37Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/306" target="_blank" rel="noopener noreferrer">user-documentation #306</a> Add Mautic to DDEV quickstart docs <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@mheavey2: Hi @RCheesley, Would something like this work? ## New Project Create a new directory: `mkdir my-mautic-site` Navigate to the new directory:…</div></td>
         <td data-label="Waiting"><span class="ago">445 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #306">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/low-no-code#116" data-at="2025-10-23T15:11:40Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#116" data-at="2025-10-23T15:11:40Z" data-since="2025-10-23T15:11:40Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/issues/116" target="_blank" rel="noopener noreferrer">low-no-code #116</a> Update the Mautic readme with clear, up to date and concise instructions for installing Mautic <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@Peacesandy: Where can I find the Read the Docs @cibero42</div></td>
         <td data-label="Waiting"><span class="ago">432 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss low-no-code #116">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/low-no-code#144" data-at="2025-10-30T20:46:32Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#144" data-at="2025-10-30T20:46:32Z" data-since="2025-10-27T23:06:05Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/issues/144" target="_blank" rel="noopener noreferrer">low-no-code #144</a> MautiCamp starter kit for Ambassadors <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@oladejioluwaseun: here&#039;s the link to my submission for the task @RCheesley https://docs.google.com/document/d/1TE1p-ZpIjgtDOxfSyYWEAM3-Y62n2XFVWIdHvwMeUGk/ed…</div></td>
         <td data-label="Waiting"><span class="ago">427 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss low-no-code #144">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/mautic-community-handbook#34" data-at="2025-11-06T16:01:08Z" data-repo="mautic-community-handbook">
+      <tr data-key="mautic/mautic-community-handbook#34" data-at="2025-11-06T16:01:08Z" data-since="2025-11-06T16:01:08Z" data-repo="mautic-community-handbook">
         <td data-label="Item"><a href="https://github.com/mautic/mautic-community-handbook/issues/34" target="_blank" rel="noopener noreferrer">mautic-community-handbook #34</a> Update docs on migrations <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@escopecz: A doc for migrations would be nice, but yes, it must be written by a developer.</div></td>
         <td data-label="Waiting"><span class="ago">418 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss mautic-community-handbook #34">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/low-no-code#143" data-at="2025-11-07T13:21:54Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#143" data-at="2025-11-07T13:21:54Z" data-since="2025-11-07T13:21:54Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/issues/143" target="_blank" rel="noopener noreferrer">low-no-code #143</a> Meetup runbook (checklist + templates) for Ambassadors <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@oladejioluwaseun: hi @RCheesley oh absolutely, I&#039;ll share it solution to the task before the end of today!</div></td>
         <td data-label="Waiting"><span class="ago">417 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss low-no-code #143">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/low-no-code#136" data-at="2025-11-24T11:13:55Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#136" data-at="2025-11-24T11:13:55Z" data-since="2025-11-24T11:13:55Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/issues/136" target="_blank" rel="noopener noreferrer">low-no-code #136</a> Write content for a blog post about the new mautibot design to encourage designers to contribute to Mautic <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@Barsha-Devi: Did some addition to the blog and recreated it. Here&#039;s the link: https://docs.google.com/document/d/1trWEOXKgM9QuRIkWpLRWz_CtFnMgRQs6gWe_uS…</div></td>
         <td data-label="Waiting"><span class="ago">400 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss low-no-code #136">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/low-no-code#142" data-at="2025-12-03T10:47:57Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#142" data-at="2025-12-03T10:47:57Z" data-since="2025-12-03T10:47:57Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/issues/142" target="_blank" rel="noopener noreferrer">low-no-code #142</a> Social media post kit (Profile cover image + 10 captions + 5 images) for Ambassadors <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@cnzstephanou: yes that correct - they are for pages</div></td>
         <td data-label="Waiting"><span class="ago">391 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss low-no-code #142">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#330" data-at="2026-01-06T17:17:39Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#330" data-at="2026-01-06T17:17:39Z" data-since="2026-01-06T17:17:39Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/330" target="_blank" rel="noopener noreferrer">user-documentation #330</a> Write documentation on FullContact plugin <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@em07-adoz: Hi @kuzmany I would like to be assigned to this</div></td>
         <td data-label="Waiting"><span class="ago">356 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #330">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#382" data-at="2026-02-03T19:35:55Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#382" data-at="2026-02-03T19:35:55Z" data-since="2026-02-03T19:35:55Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/382" target="_blank" rel="noopener noreferrer">user-documentation #382</a> Update images in docs/plugins/plugin_resources.rst in branch 5.2 <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@omachala: Hi! I can help update these plugin screenshots. I maintain [heroshot](https://heroshot.sh), a screenshot automation tool that captures scre…</div></td>
         <td data-label="Waiting"><span class="ago">328 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #382">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#390" data-at="2026-02-03T19:36:03Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#390" data-at="2026-02-03T19:36:03Z" data-since="2026-02-03T19:36:03Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/390" target="_blank" rel="noopener noreferrer">user-documentation #390</a> Update images in docs/configuration/maxmind_license.rst in branch 5.2 <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@omachala: Hi! I can help update these screenshots. I maintain [heroshot](https://heroshot.sh), a screenshot automation tool that captures screenshots…</div></td>
         <td data-label="Waiting"><span class="ago">328 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #390">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/user-documentation#320" data-at="2026-07-30T09:36:53Z" data-repo="user-documentation">
+      <tr data-key="mautic/user-documentation#320" data-at="2026-07-30T09:36:53Z" data-since="2026-04-07T06:41:07Z" data-repo="user-documentation">
         <td data-label="Item"><a href="https://github.com/mautic/user-documentation/issues/320" target="_blank" rel="noopener noreferrer">user-documentation #320</a> Write documentation for Twitter plugin <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@Richardvd: Keep this tread in mind before continuing with this: https://mautic.slack.com/archives/C02GEN0SG/p1759477784771949?thread_ts=1759435286.065…</div></td>
         <td data-label="Waiting"><span class="ago">266 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss user-documentation #320">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/developer-documentation-new#179" data-at="2026-05-04T15:00:38Z" data-repo="developer-documentation-new">
+      <tr data-key="mautic/developer-documentation-new#179" data-at="2026-05-04T15:00:38Z" data-since="2026-05-04T15:00:38Z" data-repo="developer-documentation-new">
         <td data-label="Item"><a href="https://github.com/mautic/developer-documentation-new/issues/179" target="_blank" rel="noopener noreferrer">developer-documentation-new #179</a> Remove auto-merge GitHub actions <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@InlinePizza: I looked at the workflows directory and I only see a linting.yml workflow. I think this issue can be closed as done.</div></td>
         <td data-label="Waiting"><span class="ago">239 days</span></td>
         <td class="act"><button type="button" class="theme-btn dismiss-btn" aria-label="Dismiss developer-documentation-new #179">Dismiss</button></td>
       </tr>
-      <tr data-key="mautic/low-no-code#222" data-at="2026-06-18T15:19:20Z" data-repo="low-no-code">
+      <tr data-key="mautic/low-no-code#222" data-at="2026-06-18T15:19:20Z" data-since="2026-06-18T15:14:06Z" data-repo="low-no-code">
         <td data-label="Item"><a href="https://github.com/mautic/low-no-code/issues/222" target="_blank" rel="noopener noreferrer">low-no-code #222</a> Write a new blog post about bot detection improvements in M6 and M7 <span class="mark respond new-mark" hidden>New</span>
           <div class="copy">@ilonamanole: @MadlenF No problem, looking forward to reading it ;)</div></td>
         <td data-label="Waiting"><span class="ago">194 days</span></td>
@@ -671,8 +682,9 @@
   }
 
   (function(){
-    var dismissed = {}, lastVisit = null, repo = 'all';
+    var dismissed = {}, lastVisit = null, repo = 'all', sort = 'oldest';
     try {
+      if (localStorage.getItem('docsInboxSort') === 'newest') sort = 'newest';
       dismissed = JSON.parse(localStorage.getItem('docsInboxDismissed') || '{}');
       lastVisit = localStorage.getItem('docsInboxLastVisit');
       localStorage.setItem('docsInboxLastVisit', new Date().toISOString());
@@ -688,7 +700,13 @@
     }
     function render(){
       var dismissedCount = 0;
-      rows.forEach(function(row, i){
+      var order = rows.map(function(row, i){ return i; }).sort(function(a, b){
+        var diff = rows[a].getAttribute('data-since').localeCompare(rows[b].getAttribute('data-since'));
+        return sort === 'newest' ? -diff : diff;
+      });
+      // Appending in sorted order also sorts the rows inside each table.
+      order.forEach(function(i){
+        var row = rows[i];
         var gone = isDismissed(row);
         var inRepo = repo === 'all' || row.getAttribute('data-repo') === repo;
         if (gone && inRepo) dismissedCount++;
@@ -696,6 +714,13 @@
         row.hidden = !inRepo;
         var btn = row.querySelector('.dismiss-btn');
         if (btn) btn.textContent = gone ? 'Restore' : 'Dismiss';
+      });
+      // Dismissed items are not counted on the repo buttons.
+      document.querySelectorAll('.repo-btn').forEach(function(btn){
+        var v = btn.getAttribute('data-v');
+        btn.querySelector('.fc').textContent = rows.filter(function(row){
+          return !isDismissed(row) && (v === 'all' || row.getAttribute('data-repo') === v);
+        }).length;
       });
       box.hidden = dismissedCount === 0;
       document.getElementById('dismissedTitle').textContent = 'Dismissed (' + dismissedCount + ')';
@@ -727,10 +752,28 @@
         render();
       });
     });
+    var sortButtons = document.querySelectorAll('.sort-btn');
+    function showSort(){
+      sortButtons.forEach(function(b){
+        var on = b.getAttribute('data-v') === sort;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on);
+      });
+    }
+    sortButtons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        sort = btn.getAttribute('data-v');
+        try { localStorage.setItem('docsInboxSort', sort); } catch (e) {}
+        showSort();
+        render();
+      });
+    });
+    showSort();
     document.querySelectorAll('.repo-btn').forEach(function(btn){
       btn.addEventListener('click', function(){
         repo = btn.getAttribute('data-v');
         document.querySelectorAll('.repo-btn').forEach(function(b){
+          b.classList.toggle('active', b === btn);
           b.setAttribute('aria-pressed', b === btn);
         });
         render();
