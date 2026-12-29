@@ -7686,7 +7686,7 @@ ${pageNavHtml("guide")}
   <section id="inbox-page">
     <h2>The Inbox page</h2>
     <p class="sec-lede">Community issues and PRs that wait for the team.</p>
-    <p>The <a href="tracker-inbox.html">📥 Inbox</a> lists issues in the user docs, developer docs, community handbook and low-no-code repos where someone outside the team commented last. It also lists the open PRs of the handbook and low-no-code. When something is waiting, the dashboard shows a bar with the count. The bar counts only items with a new comment or commit in the last 90 days. Older issues are listed at the bottom of the Inbox.</p>
+    <p>The <a href="tracker-inbox.html">📥 Inbox</a> lists issues in the user docs, developer docs, community handbook and low-no-code repos where someone outside the team commented last. It also lists the open PRs of the handbook and low-no-code. When something is waiting, the dashboard shows a bar with the count. The bar counts only items with a new comment or commit in the last 90 days. Older issues are listed at the bottom of the Inbox. <b>Oldest first</b> and <b>Newest first</b> sort each list by how long the item has waited. Your choice is saved in your own browser.</p>
     <p><b>Dismiss</b> moves an item that needs no reply to the <b>Dismissed</b> section at the bottom of the Inbox. <b>Restore</b> moves it back, and a new comment does too. It is saved to <b>your own browser only</b>, the same as the checklist.</p>
   </section>
 

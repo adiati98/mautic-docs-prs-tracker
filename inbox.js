@@ -295,7 +295,7 @@ function generateInboxHTML(
 	const row = (item, kind, middle) => {
 		const url = `https://github.com/${item.repo}/${kind}/${item.number}`
 		const counts = kind === "issues" || item.counts
-		return `      <tr data-key="${escapeHtml(item.key)}" data-at="${item.at}" data-repo="${short(item.repo)}">
+		return `      <tr data-key="${escapeHtml(item.key)}" data-at="${item.at}" data-since="${item.since}" data-repo="${short(item.repo)}">
         <td data-label="Item"><a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(short(item.repo))} #${item.number}</a> ${escapeHtml(item.title)} <span class="mark respond new-mark" hidden>New</span>
           ${middle}</td>
         <td data-label="Waiting"><span class="ago">${daysText(daysSince(item.since, now))}</span></td>
@@ -382,7 +382,7 @@ ${table(olderRows, "Nothing older in this repository.")}
 <style>
 ${css}
   .filters{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
-  .repo-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);font-weight:600}
+  .repo-btn[aria-pressed="true"],.sort-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);font-weight:600}
   .older{margin-top:34px}
   .older summary{cursor:pointer;font-size:15px;font-weight:650;margin-bottom:8px}
   .repo-head{font-size:12.5px;font-weight:600;color:var(--ink-2);margin:12px 0 6px}
@@ -414,6 +414,10 @@ ${pageNavHtml("inbox")}
   </div>
   <div class="filters" role="group" aria-label="Filter by repository">
     ${repoButtons}
+  </div>
+  <div class="filters" role="group" aria-label="Sort by waiting time">
+    <button type="button" class="theme-btn sort-btn" data-v="oldest" aria-pressed="true">Oldest first</button>
+    <button type="button" class="theme-btn sort-btn" data-v="newest" aria-pressed="false">Newest first</button>
   </div>
 ${failNote}
   <div class="section-head">
@@ -463,8 +467,9 @@ ${olderSection}
   }
 
   (function(){
-    var dismissed = {}, lastVisit = null, repo = 'all';
+    var dismissed = {}, lastVisit = null, repo = 'all', sort = 'oldest';
     try {
+      if (localStorage.getItem('docsInboxSort') === 'newest') sort = 'newest';
       dismissed = JSON.parse(localStorage.getItem('docsInboxDismissed') || '{}');
       lastVisit = localStorage.getItem('docsInboxLastVisit');
       localStorage.setItem('docsInboxLastVisit', new Date().toISOString());
@@ -480,7 +485,13 @@ ${olderSection}
     }
     function render(){
       var dismissedCount = 0;
-      rows.forEach(function(row, i){
+      var order = rows.map(function(row, i){ return i; }).sort(function(a, b){
+        var diff = rows[a].getAttribute('data-since').localeCompare(rows[b].getAttribute('data-since'));
+        return sort === 'newest' ? -diff : diff;
+      });
+      // Appending in sorted order also sorts the rows inside each table.
+      order.forEach(function(i){
+        var row = rows[i];
         var gone = isDismissed(row);
         var inRepo = repo === 'all' || row.getAttribute('data-repo') === repo;
         if (gone && inRepo) dismissedCount++;
@@ -519,6 +530,21 @@ ${olderSection}
         render();
       });
     });
+    var sortButtons = document.querySelectorAll('.sort-btn');
+    function showSort(){
+      sortButtons.forEach(function(b){
+        b.setAttribute('aria-pressed', b.getAttribute('data-v') === sort);
+      });
+    }
+    sortButtons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        sort = btn.getAttribute('data-v');
+        try { localStorage.setItem('docsInboxSort', sort); } catch (e) {}
+        showSort();
+        render();
+      });
+    });
+    showSort();
     document.querySelectorAll('.repo-btn').forEach(function(btn){
       btn.addEventListener('click', function(){
         repo = btn.getAttribute('data-v');
