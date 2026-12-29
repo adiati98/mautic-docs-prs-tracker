@@ -2,6 +2,7 @@
 
 const https = require("https")
 const fs = require("fs")
+const { buildInbox, generateInboxHTML, inboxBannerHtml } = require("./inbox")
 
 // Load .env file if it exists
 if (fs.existsSync(".env")) {
@@ -99,6 +100,15 @@ function loadConfiguredMaintainers() {
 }
 
 const CONFIGURED_OPERATOR_LOGINS = loadConfiguredMaintainers()
+
+// The same list with its original spelling, for text shown on the pages.
+function loadTeamNames() {
+	try {
+		return JSON.parse(fs.readFileSync(MAINTAINERS_CONFIG_PATH, "utf8")).educationTeam || []
+	} catch {
+		return []
+	}
+}
 
 // Who escalation is requested from — a mix of GitHub teams (e.g.
 // "mautic/core-team") and individual logins, configured the same way as
@@ -3080,7 +3090,20 @@ async function main() {
 		`\n✅ Done! 📦 cache: ${cacheHits} reused, ${cacheMisses} fetched${failNote}${skippedNote}\n`,
 	)
 
-	generateHTML(prData, { operatorUsername: authenticatedUser })
+	console.log("📥 Checking community issues and PRs...")
+	const inbox = await buildInbox({
+		fetchAllPages,
+		isHuman,
+		team: operatorLogins,
+		noCache: NO_CACHE,
+	})
+	const teamNames = loadTeamNames()
+	if (teamNames.length === 0) teamNames.push(authenticatedUser)
+
+	generateHTML(prData, {
+		operatorUsername: authenticatedUser,
+		inboxBanner: inboxBannerHtml(inbox, { teamNames, escapeHtml }),
+	})
 	console.log("📄 Report saved to: tracker-report.html")
 
 	generateReminderHTML(
@@ -3094,6 +3117,17 @@ async function main() {
 
 	generatePrivacyHTML(prData, { now: new Date() })
 	console.log("📄 Privacy project reviews saved to: tracker-privacy.html")
+
+	generateInboxHTML(inbox, {
+		now: new Date(),
+		teamNames,
+		escapeHtml,
+		formatUpdated,
+		pageNavHtml,
+		nextUpdateNoticeHtml,
+		css: SUBPAGE_CSS,
+	})
+	console.log("📄 Inbox saved to: tracker-inbox.html")
 	console.log("Open it in your browser to view the dashboard\n")
 }
 
@@ -4970,6 +5004,7 @@ function buildEscalationList(prData) {
 // is left out. Theme toggle and source link come last.
 const PAGE_NAV = [
 	["report", "tracker-report.html", "📊 Dashboard"],
+	["inbox", "tracker-inbox.html", "📥 Inbox"],
 	["reminders", "tracker-reminders.html", "📋 Author reminders"],
 	["privacy", "tracker-privacy.html", "🔒 Privacy project reviews"],
 	["guide", "tracker-guide.html", "📖 Guidelines"],
@@ -5046,7 +5081,7 @@ function groupBackportCopies(lists) {
 	}
 }
 
-function generateHTML(prData, { operatorUsername }) {
+function generateHTML(prData, { operatorUsername, inboxBanner = "" }) {
 	// Bring-forward is carved entirely out of what would otherwise be
 	// Need-today — never out of Waiting or Monitoring, which are untouched.
 	const needYou = prData.filter((p) => isNeedTodayRow(p) && !isBringForwardRow(p))
@@ -5825,7 +5860,7 @@ function generateHTML(prData, { operatorUsername }) {
 ${pageNavHtml("report")}
   ${nextUpdateNoticeHtml(now)}
   </header>
-${privacyNoteHtml}
+${inboxBanner}${privacyNoteHtml}
 
   <main id="main-content">
   <div class="stats">
@@ -7350,6 +7385,7 @@ ${pageNavHtml("guide")}
     <a href="#scenarios">Docs review workflow</a>
     <a href="#reminders-page">Reminders page</a>
     <a href="#checklist">Your checklist</a>
+    <a href="#inbox-page">Inbox page</a>
   </nav>
 
   <section class="guide-sec" id="groups">
@@ -7645,6 +7681,13 @@ ${pageNavHtml("guide")}
     <h2>Your checklist</h2>
     <p class="sec-lede">Every row you can act on has a checkbox for your own tracking.</p>
     <p>Checking it off is saved to <b>your own browser only</b> - nobody else sees it, and it doesn't notify anyone or change anything on GitHub or the tracker's own data. A checked row dims with its title struck through; clearing your browser data resets everything. A <b>Hide checked rows</b> switch next to the filters collapses checked rows out of view entirely instead of just dimming them.</p>
+  </section>
+
+  <section id="inbox-page">
+    <h2>The Inbox page</h2>
+    <p class="sec-lede">Community issues and PRs that wait for the team.</p>
+    <p>The <a href="tracker-inbox.html">📥 Inbox</a> lists issues in the user docs, developer docs, community handbook and low-no-code repos where someone outside the team commented last. It also lists the open PRs of the handbook and low-no-code. When something is waiting, the dashboard shows a bar with the count. The bar counts only items with a new comment or commit in the last 90 days. Older issues are listed at the bottom of the Inbox.</p>
+    <p><b>Dismiss</b> moves an item that needs no reply to the <b>Dismissed</b> section at the bottom of the Inbox. <b>Restore</b> moves it back, and a new comment does too. It is saved to <b>your own browser only</b>, the same as the checklist.</p>
   </section>
 
   </main>
