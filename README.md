@@ -11,11 +11,13 @@ A local Node.js script that tracks open Mautic docs PRs and generates a dashboar
 
 The script fetches open PRs from Mautic's user documentation and developer documentation repos. Most docs PRs link to a code PR they document. Some are standalone. Either way, the script works out whose turn it is to act — the reviewer, the code author, or nobody right now. This helps the Education Team, and anyone who wants to help review docs PRs, know what to do next.
 
-It writes three HTML files:
+It writes these HTML files:
 
 - `tracker-report.html` — the main dashboard.
 - `tracker-reminders.html` — a page you can share directly with code PR authors, showing what's waiting on them.
 - `tracker-guide.html` — the full guide to using the dashboard.
+- `tracker-privacy.html` — reviews for the temporary privacy project.
+- `tracker-inbox.html` — issues in four Mautic repos that wait for a reply from the team, and open PRs in the community handbook and `low-no-code`. The code is in `inbox.js`. "The team" is `educationTeam` in `maintainers.json`.
 
 Each file is self-contained: no server, no build step, just open it in a browser.
 
