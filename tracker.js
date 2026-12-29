@@ -3120,7 +3120,6 @@ async function main() {
 
 	generateInboxHTML(inbox, {
 		now: new Date(),
-		teamNames,
 		escapeHtml,
 		formatUpdated,
 		pageNavHtml,
@@ -5817,6 +5816,10 @@ function generateHTML(prData, { operatorUsername, inboxBanner = "" }) {
     border:1px solid color-mix(in srgb, var(--accent) 20%, var(--ring));
   }
   .privacy-note a{font-weight:600}
+  .inbox-note{
+    background:color-mix(in srgb, #8b5cf6 12%, var(--surface));
+    border-color:color-mix(in srgb, #8b5cf6 40%, var(--ring));
+  }
   .row.hidden,.mon-row.hidden{display:none}
   .no-match{font-size:12px;color:var(--ink-3);display:none}
   section.all-hidden .no-match{display:inline}
@@ -6360,7 +6363,7 @@ const SUBPAGE_CSS = `  :root{
     font-size:14px; line-height:1.45;
     padding:24px 16px 48px;
   }
-  .wrap{max-width:820px;margin:0 auto}
+  .wrap{max-width:1000px;margin:0 auto}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
   b{font-weight:600}
@@ -7133,7 +7136,7 @@ function generateGuideHTML({ now }) {
     font-size:14px; line-height:1.5;
     padding:24px 16px 48px;
   }
-  .wrap{max-width:760px;margin:0 auto}
+  .wrap{max-width:1000px;margin:0 auto}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
   b{font-weight:600}
