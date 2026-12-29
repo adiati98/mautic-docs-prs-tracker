@@ -3120,7 +3120,6 @@ async function main() {
 
 	generateInboxHTML(inbox, {
 		now: new Date(),
-		teamNames,
 		escapeHtml,
 		formatUpdated,
 		pageNavHtml,
@@ -5817,6 +5816,10 @@ function generateHTML(prData, { operatorUsername, inboxBanner = "" }) {
     border:1px solid color-mix(in srgb, var(--accent) 20%, var(--ring));
   }
   .privacy-note a{font-weight:600}
+  .inbox-note{
+    background:color-mix(in srgb, #8b5cf6 12%, var(--surface));
+    border-color:color-mix(in srgb, #8b5cf6 40%, var(--ring));
+  }
   .row.hidden,.mon-row.hidden{display:none}
   .no-match{font-size:12px;color:var(--ink-3);display:none}
   section.all-hidden .no-match{display:inline}
@@ -6360,7 +6363,7 @@ const SUBPAGE_CSS = `  :root{
     font-size:14px; line-height:1.45;
     padding:24px 16px 48px;
   }
-  .wrap{max-width:820px;margin:0 auto}
+  .wrap{max-width:1000px;margin:0 auto}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
   b{font-weight:600}
@@ -7133,7 +7136,7 @@ function generateGuideHTML({ now }) {
     font-size:14px; line-height:1.5;
     padding:24px 16px 48px;
   }
-  .wrap{max-width:760px;margin:0 auto}
+  .wrap{max-width:1000px;margin:0 auto}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
   b{font-weight:600}
@@ -7686,7 +7689,7 @@ ${pageNavHtml("guide")}
   <section id="inbox-page">
     <h2>The Inbox page</h2>
     <p class="sec-lede">Community issues and PRs that wait for the team.</p>
-    <p>The <a href="tracker-inbox.html">📥 Inbox</a> lists issues in the user docs, developer docs, community handbook and low-no-code repos where someone outside the team commented last. It also lists the open PRs of the handbook and low-no-code. When something is waiting, the dashboard shows a bar with the count. The bar counts only items with a new comment or commit in the last 90 days. Older issues are listed at the bottom of the Inbox.</p>
+    <p>The <a href="tracker-inbox.html">📥 Inbox</a> lists issues in the user docs, developer docs, community handbook and low-no-code repos where someone outside the team commented last. It also lists the open PRs of the handbook and low-no-code. When something is waiting, the dashboard shows a bar with the count. The bar counts only items with a new comment or commit in the last 90 days. Older issues are listed at the bottom of the Inbox. <b>Oldest first</b> and <b>Newest first</b> sort each list by how long the item has waited. Your choice is saved in your own browser.</p>
     <p><b>Dismiss</b> moves an item that needs no reply to the <b>Dismissed</b> section at the bottom of the Inbox. <b>Restore</b> moves it back, and a new comment does too. It is saved to <b>your own browser only</b>, the same as the checklist.</p>
   </section>
 

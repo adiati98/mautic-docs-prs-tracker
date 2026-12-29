@@ -252,7 +252,7 @@ function inboxBannerHtml(inbox, { teamNames, escapeHtml, now = new Date() }) {
 		.filter((item) => !isOlder(item, now))
 		.map(({ key, since, at }) => ({ key, since, at }))
 	const data = JSON.stringify(items).replace(/</g, "\\u003c")
-	return `  <p class="privacy-note" id="inboxBar" hidden></p>
+	return `  <p class="privacy-note inbox-note" id="inboxBar" hidden></p>
   <script>
   (function(){
     var items = ${data};
@@ -289,13 +289,13 @@ const PR_STATUS = {
 
 function generateInboxHTML(
 	inbox,
-	{ now, teamNames, escapeHtml, formatUpdated, pageNavHtml, nextUpdateNoticeHtml, css },
+	{ now, escapeHtml, formatUpdated, pageNavHtml, nextUpdateNoticeHtml, css },
 ) {
 	const short = (repo) => repo.split("/")[1]
 	const row = (item, kind, middle) => {
 		const url = `https://github.com/${item.repo}/${kind}/${item.number}`
 		const counts = kind === "issues" || item.counts
-		return `      <tr data-key="${escapeHtml(item.key)}" data-at="${item.at}" data-repo="${short(item.repo)}">
+		return `      <tr data-key="${escapeHtml(item.key)}" data-at="${item.at}" data-since="${item.since}" data-repo="${short(item.repo)}">
         <td data-label="Item"><a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(short(item.repo))} #${item.number}</a> ${escapeHtml(item.title)} <span class="mark respond new-mark" hidden>New</span>
           ${middle}</td>
         <td data-label="Waiting"><span class="ago">${daysText(daysSince(item.since, now))}</span></td>
@@ -347,7 +347,7 @@ ${table(rows, "No open pull requests to show.")}
 	const olderSection = olderRows.length
 		? `  <details class="older">
     <summary>Issues older than ${RECENT_DAYS} days (${olderRows.length})</summary>
-    <p class="group-empty">No new comment for more than ${RECENT_DAYS} days. These are not counted on the dashboard.</p>
+    <p class="group-empty">No new comment for more than ${RECENT_DAYS} days. These are not counted in the inbox.</p>
 ${table(olderRows, "Nothing older in this repository.")}
   </details>`
 		: ""
@@ -355,9 +355,9 @@ ${table(olderRows, "Nothing older in this repository.")}
 	const repoButtons = ["all", ...ISSUE_REPOS.map(short)]
 		.map(
 			(r) =>
-				`<button type="button" class="theme-btn repo-btn" data-v="${r}" aria-pressed="${r === "all"}">${r === "all" ? "All" : r}</button>`,
+				`<button type="button" class="ftab repo-btn${r === "all" ? " active" : ""}" data-v="${r}" aria-pressed="${r === "all"}">${r === "all" ? "All" : r} <span class="fc"></span></button>`,
 		)
-		.join("\n    ")
+		.join("")
 
 	const failNote = inbox.failedRepos.length
 		? `  <p class="coord-note"><b>This list may be incomplete.</b> GitHub did not answer for ${escapeHtml(inbox.failedRepos.map(short).join(", "))} in the last update.</p>\n`
@@ -368,7 +368,7 @@ ${table(olderRows, "Nothing older in this repository.")}
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mautic community Inbox</title>
+<title>Inbox</title>
 <script>
   (function(){
     try {
@@ -381,8 +381,17 @@ ${table(olderRows, "Nothing older in this repository.")}
 </script>
 <style>
 ${css}
-  .filters{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
-  .repo-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);font-weight:600}
+  /* Same look as the dashboard's filter tabs in tracker.js. */
+  .filters{display:flex;flex-direction:column;gap:16px;margin:16px 0 0}
+  .fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .fbar-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);min-width:74px;margin-right:2px}
+  .ftab{font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid var(--ring);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:4px 11px;display:inline-flex;align-items:center;gap:6px}
+  .ftab:hover{border-color:color-mix(in srgb, var(--accent) 40%, var(--ring))}
+  .ftab.active{background:color-mix(in srgb, var(--accent) 12%, var(--surface));border-color:color-mix(in srgb, var(--accent) 45%, transparent);color:color-mix(in srgb, var(--accent) 80%, var(--ink))}
+  .ftab .fc{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;background:color-mix(in srgb, var(--ink) 8%, transparent);border-radius:999px;padding:0 6px;color:var(--ink-2)}
+  .ftab.active .fc{background:color-mix(in srgb, var(--accent) 22%, transparent)}
+  .section-head p{max-width:none}
+  .section-head a{color:inherit;text-decoration:underline}
   .older{margin-top:34px}
   .older summary{cursor:pointer;font-size:15px;font-weight:650;margin-bottom:8px}
   .repo-head{font-size:12.5px;font-weight:600;color:var(--ink-2);margin:12px 0 6px}
@@ -400,7 +409,7 @@ ${css}
 <div class="wrap">
 
   <header class="top">
-    <h1>Mautic community Inbox</h1>
+    <h1>Inbox</h1>
     <span class="updated" data-updated-iso="${now.toISOString()}">Updated ${formatUpdated(now)}</span>
 ${pageNavHtml("inbox")}
   ${nextUpdateNoticeHtml(now)}
@@ -408,12 +417,18 @@ ${pageNavHtml("inbox")}
 
   <main id="main-content">
   <div class="intro">
-    <p>Items that wait for ${escapeHtml(teamLabel(teamNames))}. An issue leaves this page after one of them replies, or assigns the person who asked for it. Changes show after the next update.</p>
+    <p>This inbox contains the following:</p>
+    <ul>
+      <li>Issues from the user docs, developer docs, community handbook and low-no-code repos</li>
+      <li>PRs from the handbook and low-no-code repos</li>
+    </ul>
+    <p>An issue leaves this page after a team member replies, or assigns the person who asked for it. Changes show after the next update.</p>
     <p>The dashboard bar counts only items with a new comment or commit in the last ${RECENT_DAYS} days. Older issues are listed at the bottom.</p>
     <p><b>Dismiss</b> moves an item that needs no reply to the <b>Dismissed</b> section at the bottom. <b>Restore</b> moves it back. It also comes back if someone comments again. This is saved only in <b>this browser</b>.</p>
   </div>
-  <div class="filters" role="group" aria-label="Filter by repository">
-    ${repoButtons}
+  <div class="filters">
+    <div class="fbar" role="group" aria-label="Filter by repo"><span class="fbar-label">Repo</span>${repoButtons}</div>
+    <div class="fbar" role="group" aria-label="Sort by waiting time"><span class="fbar-label">Sort</span><button type="button" class="ftab sort-btn active" data-v="oldest" aria-pressed="true">Oldest first</button><button type="button" class="ftab sort-btn" data-v="newest" aria-pressed="false">Newest first</button></div>
   </div>
 ${failNote}
   <div class="section-head">
@@ -426,7 +441,7 @@ ${table(issueRows("take"), "Nobody is waiting to take an issue.")}
 ${table(issueRows("reply"), "No issue is waiting for a reply.")}
   <div class="section-head">
     <h2>Pull requests</h2>
-    <p>All open PRs in the handbook and low-no-code. Docs PRs are on the dashboard.</p>
+    <p>All open PRs in the handbook and low-no-code repos. Docs PRs are on the <a href="tracker-report.html">dashboard</a>.</p>
   </div>
 ${prSections}
 ${olderSection}
@@ -463,8 +478,9 @@ ${olderSection}
   }
 
   (function(){
-    var dismissed = {}, lastVisit = null, repo = 'all';
+    var dismissed = {}, lastVisit = null, repo = 'all', sort = 'oldest';
     try {
+      if (localStorage.getItem('docsInboxSort') === 'newest') sort = 'newest';
       dismissed = JSON.parse(localStorage.getItem('docsInboxDismissed') || '{}');
       lastVisit = localStorage.getItem('docsInboxLastVisit');
       localStorage.setItem('docsInboxLastVisit', new Date().toISOString());
@@ -480,7 +496,13 @@ ${olderSection}
     }
     function render(){
       var dismissedCount = 0;
-      rows.forEach(function(row, i){
+      var order = rows.map(function(row, i){ return i; }).sort(function(a, b){
+        var diff = rows[a].getAttribute('data-since').localeCompare(rows[b].getAttribute('data-since'));
+        return sort === 'newest' ? -diff : diff;
+      });
+      // Appending in sorted order also sorts the rows inside each table.
+      order.forEach(function(i){
+        var row = rows[i];
         var gone = isDismissed(row);
         var inRepo = repo === 'all' || row.getAttribute('data-repo') === repo;
         if (gone && inRepo) dismissedCount++;
@@ -488,6 +510,13 @@ ${olderSection}
         row.hidden = !inRepo;
         var btn = row.querySelector('.dismiss-btn');
         if (btn) btn.textContent = gone ? 'Restore' : 'Dismiss';
+      });
+      // Dismissed items are not counted on the repo buttons.
+      document.querySelectorAll('.repo-btn').forEach(function(btn){
+        var v = btn.getAttribute('data-v');
+        btn.querySelector('.fc').textContent = rows.filter(function(row){
+          return !isDismissed(row) && (v === 'all' || row.getAttribute('data-repo') === v);
+        }).length;
       });
       box.hidden = dismissedCount === 0;
       document.getElementById('dismissedTitle').textContent = 'Dismissed (' + dismissedCount + ')';
@@ -519,10 +548,28 @@ ${olderSection}
         render();
       });
     });
+    var sortButtons = document.querySelectorAll('.sort-btn');
+    function showSort(){
+      sortButtons.forEach(function(b){
+        var on = b.getAttribute('data-v') === sort;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on);
+      });
+    }
+    sortButtons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        sort = btn.getAttribute('data-v');
+        try { localStorage.setItem('docsInboxSort', sort); } catch (e) {}
+        showSort();
+        render();
+      });
+    });
+    showSort();
     document.querySelectorAll('.repo-btn').forEach(function(btn){
       btn.addEventListener('click', function(){
         repo = btn.getAttribute('data-v');
         document.querySelectorAll('.repo-btn').forEach(function(b){
+          b.classList.toggle('active', b === btn);
           b.setAttribute('aria-pressed', b === btn);
         });
         render();
