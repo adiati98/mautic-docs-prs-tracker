@@ -25154,7 +25154,7 @@
   },
   "mautic/user-documentation#1349": {
     "docsUpdatedAt": "2026-12-26T18:50:03Z",
-    "codeUpdatedAt": "2026-12-30T15:14:26Z",
+    "codeUpdatedAt": "2026-12-30T16:11:49Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -25397,6 +25397,15 @@
         "state": "COMMENTED",
         "submitted_at": "2026-12-30T14:39:18Z",
         "body": "",
+        "commit_id": "54026c00cd55648d9b2f872e1cce101bdaea3e5b"
+      },
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-12-30T16:11:44Z",
+        "body": "Tested with a condition that errors for every contact, and it works as described. Failing contacts wait for their retry while the others go on, and after fixing the expression all three get their points without duplicates.",
         "commit_id": "54026c00cd55648d9b2f872e1cce101bdaea3e5b"
       }
     ],
@@ -27482,7 +27491,7 @@
   },
   "mautic/user-documentation#1329": {
     "docsUpdatedAt": "2026-12-15T19:40:51Z",
-    "codeUpdatedAt": "2026-12-30T15:58:18Z",
+    "codeUpdatedAt": "2026-12-30T16:40:55Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -27528,7 +27537,7 @@
           "login": "coderabbitai[bot]"
         },
         "created_at": "2026-12-15T19:36:09Z",
-        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18668?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> CodeRabbit paused automatic reviews on this branch to avoid overwhelming you with comments as new pushes arrive. This isn't a usage or rate limit. You can change when reviews pause with the `reviews.auto_review.auto_pause_after_reviewed_commits` setting. [Learn how reviews work on new pushes](https://docs.coderabbit.ai/pr-reviews/when-reviews-run#review-new-pushes).\n> \n> - Last reviewed commit: 93857365ef53656bb682194935ee15669020a317\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/risk-v1/2-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/risk-v1/2.svg\" width=\"300\" alt=\"Low merge risk · Level 2 of 5\"></picture>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **Low** · up to `93857365ef53656bb682194935ee15669020a317`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"93857365ef53656bb682194935ee15669020a317\",\"coveredCommitId\":\"93857365ef53656bb682194935ee15669020a317\",\"kind\":\"reviewed\"} -->\n\nContacts can now be sent segment emails from their page, and the change is mergeable with follow-up on rare link styles that can leave the plain-text part mismatched or needlessly regenerated.\n\n[View Merge Risk details in Change Stack](https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18668/overview?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n<!-- final_review_risk_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe contact email form sets the template field’s `email_type` option to `null`. Functional tests check that triggered and segment emails appear in the list and search results. They also check that sending edited values does not change the stored email, that a send statistic is recorded, and that a validation error retains the selected template and queues no email.\n\n**Suggested labels:** `enhancement`, `contacts`, `automated-tests`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"93857365ef53656bb682194935ee15669020a317\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n| Check | Explanation |\n| :- | :- |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Pr Template | The PR description (PR `#18668`, author SirLouen, base 8.x) uses the repository template (.github/PULL_REQUEST_TEMPLATE.md), and all four criteria are met. 1. Template table rows are present: \"Bug fix?\"… |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR description (PR `#18668`, author SirLouen, base 8.x) uses the repository template (.github/PULL_REQUEST_TEMPLATE.md), and all four criteria are met. 1. Template table rows are present: \"Bug fix?\", \"New feature/enhancement?\", \"Deprecations?\", \"BC breaks?\", and \"Automated tests included?\". 2. Each of the five rows has exactly one answer: Bug fix ❌, New feature ✔️, Deprecations ❌, BC breaks ❌, Automated tests ✔️. None is left as the placeholder \"✔️❌\" or empty. 3. The \"## Description\" heading is followed by a multi-paragraph explanation of the change. 4. The \"### 📋 Steps to test this PR:\" heading is followed by five steps. The template's Codespaces step is replaced by the contributor's own steps, and step 2 is not empty. The merge-up exemption does not apply. The title \"Offer segment emails when sending an email to a contact\" is not a merge of one release branch into another.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18668)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->\n\n<!-- verify_invitation_start -->\n<details>\n<summary><strong>CodeRabbit Verify</strong></summary>\n\n<!-- verify-organization-approval -->\n<!-- verify-funding-notice:start -->\nVerify needs a billing update. Ask a billing admin to review Agent access. [Open billing](<https://app.coderabbit.ai/settings/billing?orgId=0434808a-784b-48cd-bc50-cece553a9035&orgProvider=github>)\n<!-- verify-funding-notice:end -->\n\n</details>\n<!-- verify_invitation_end -->"
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18668?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> CodeRabbit paused automatic reviews on this branch to avoid overwhelming you with comments as new pushes arrive. This isn't a usage or rate limit. You can change when reviews pause with the `reviews.auto_review.auto_pause_after_reviewed_commits` setting. [Learn how reviews work on new pushes](https://docs.coderabbit.ai/pr-reviews/when-reviews-run#review-new-pushes).\n> \n> - Last reviewed commit: be06603134c05ae81da6dce6b65e884565153cdd\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/risk-v1/2-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/risk-v1/2.svg\" width=\"300\" alt=\"Low merge risk · Level 2 of 5\"></picture>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **Low** · up to `be06603134c05ae81da6dce6b65e884565153cdd`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"be06603134c05ae81da6dce6b65e884565153cdd\",\"coveredCommitId\":\"be06603134c05ae81da6dce6b65e884565153cdd\",\"kind\":\"reviewed\"} -->\n\nSegment emails become available for one-to-one contact sends, and the change is mergeable with two minor plain-text mismatches to follow up.\n\n[View Merge Risk details in Change Stack](https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18668/overview?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n<!-- final_review_risk_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe contact email form sets the template field’s `email_type` option to `null`. Functional tests check that triggered and segment emails appear in the list and search results. They also check that sending edited values does not change the stored email, that a send statistic is recorded, and that a validation error retains the selected template and queues no email.\n\n**Suggested labels:** `enhancement`, `contacts`, `automated-tests`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"be06603134c05ae81da6dce6b65e884565153cdd\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n| Check | Explanation |\n| :- | :- |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Pr Template | The PR is not a merge-up PR, so the check applies. The repository template (.github/PULL_REQUEST_TEMPLATE.md) was compared with the description: 1. Template table present. The rows \"Bug fix?\", \"New fe… |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR is not a merge-up PR, so the check applies. The repository template (.github/PULL_REQUEST_TEMPLATE.md) was compared with the description: 1. Template table present. The rows \"Bug fix?\", \"New feature/enhancement?\", \"Deprecations?\", \"BC breaks?\" and \"Automated tests included?\" all appear. 2. Each of the five rows has exactly one answer: Bug fix ❌, New feature ✔️, Deprecations ❌, BC breaks ❌, Automated tests ✔️. None is left as the placeholder \"✔️❌\" or empty. 3. The \"## Description\" heading is followed by a multi-paragraph explanation of the change. 4. The \"### 📋 Steps to test this PR:\" heading is followed by five numbered steps. The template's Codespaces step was replaced by the author's own steps, and step 2 onward is filled in. The description's \"Related user documentation PR URL\" row is not one of the five required rows, so it does not affect the result.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18668)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->\n\n<!-- verify_invitation_start -->\n<details>\n<summary><strong>CodeRabbit Verify</strong></summary>\n\n<!-- verify-organization-approval -->\n<!-- verify-funding-notice:start -->\nVerify needs a billing update. Ask a billing admin to review Agent access. [Open billing](<https://app.coderabbit.ai/settings/billing?orgId=0434808a-784b-48cd-bc50-cece553a9035&orgProvider=github>)\n<!-- verify-funding-notice:end -->\n\n</details>\n<!-- verify_invitation_end -->"
       },
       {
         "user": {
@@ -27556,6 +27565,13 @@
           "login": "SirLouen"
         },
         "created_at": "2026-12-30T15:45:04Z",
+        "body": "@coderabbitai review"
+      },
+      {
+        "user": {
+          "login": "SirLouen"
+        },
+        "created_at": "2026-12-30T16:30:03Z",
         "body": "@coderabbitai review"
       }
     ],
@@ -27820,6 +27836,69 @@
         "submitted_at": "2026-12-30T15:58:13Z",
         "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n## Review comments\n\n#### Inline Comments\n\n<dl><dd>\n\n<details>\n<summary>&nbsp;&nbsp;<sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/minor-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/minor.svg\" /><img width=\"37\" height=\"16\" alt=\"Minor\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/minor.svg\" /></picture></sub> · 3</summary>\n\n<dl><dd>\n\n<ol>\n<li><a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18668/commits/93857365ef53656bb682194935ee15669020a317/runs/1fe3d55a-8586-4c43-9308-05de9a6f5dd4/files?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment&amp;file=app%2Fbundles%2FEmailBundle%2FModel%2FEmailModel.php#finding-b77901d10d15044cec3552b7\">Quoted CSS text can hide a split word from the outdated check.</a><!-- actionable-inline:cb789964a94d13d399edd47e09dd2fb8d0e7c520be95ec810c5d1321ffc21ec0 --></li>\n<li><a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18668/commits/93857365ef53656bb682194935ee15669020a317/runs/1fe3d55a-8586-4c43-9308-05de9a6f5dd4/files?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment&amp;file=app%2Fbundles%2FEmailBundle%2FModel%2FEmailModel.php#finding-f982922f6689fdbd35fec4d9\">An invalid display value can make a block link count as inline.</a><!-- actionable-inline:2d99cafbdcee3bff4b7c4f1216cf7f4cafffe073907f5f2250a2a3c81d8db02f --></li>\n<li><a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18668/commits/93857365ef53656bb682194935ee15669020a317/runs/1fe3d55a-8586-4c43-9308-05de9a6f5dd4/files?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment&amp;file=app%2Fbundles%2FEmailBundle%2FModel%2FEmailModel.php#finding-e73284cb9db4f4430dfe6592\">Reversed display keywords are read as block.</a><!-- actionable-inline:658771df46506eec9f630ae872a6f99d586d3449414fbd9dd0a4a095cfae485a --></li>\n</ol>\n\n</dd></dl>\n\n</details>\n\n<details>\n<summary>&nbsp;&nbsp;<sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/trivial-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/trivial.svg\" /><img width=\"38\" height=\"16\" alt=\"Trivial\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/trivial.svg\" /></picture></sub> · 1</summary>\n\n<dl><dd>\n\n<ol>\n<li><a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18668/commits/93857365ef53656bb682194935ee15669020a317/runs/1fe3d55a-8586-4c43-9308-05de9a6f5dd4/files?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment&amp;file=app%2Fbundles%2FLeadBundle%2FTests%2FFunctional%2FController%2FSendSegmentEmailToContactTest.php#finding-61deed39dc8d194e4389716d\">Move this data-driven comparison test to the existing EmailModel unit test.</a><!-- actionable-inline:ba8671f04924a77dddfe005db974b7e54746f4f61e88d4db06510e0ab706e0fa --></li>\n</ol>\n\n</dd></dl>\n\n</details>\n\n</dd></dl>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=2bedb281-bc8b-4b25-8636-31e41038fc9b attempt=bdd9b30e-6c5e-4258-8a29-be74ab28ad06 batch=1/1 -->",
         "commit_id": "93857365ef53656bb682194935ee15669020a317"
+      },
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "state": "CHANGES_REQUESTED",
+        "submitted_at": "2026-12-30T16:14:29Z",
+        "body": "",
+        "commit_id": "93857365ef53656bb682194935ee15669020a317"
+      },
+      {
+        "user": {
+          "login": "SirLouen"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-30T16:29:47Z",
+        "body": "",
+        "commit_id": "be06603134c05ae81da6dce6b65e884565153cdd"
+      },
+      {
+        "user": {
+          "login": "SirLouen"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-30T16:29:48Z",
+        "body": "",
+        "commit_id": "be06603134c05ae81da6dce6b65e884565153cdd"
+      },
+      {
+        "user": {
+          "login": "SirLouen"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-30T16:29:50Z",
+        "body": "",
+        "commit_id": "be06603134c05ae81da6dce6b65e884565153cdd"
+      },
+      {
+        "user": {
+          "login": "SirLouen"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-30T16:29:52Z",
+        "body": "",
+        "commit_id": "be06603134c05ae81da6dce6b65e884565153cdd"
+      },
+      {
+        "user": {
+          "login": "SirLouen"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-30T16:29:54Z",
+        "body": "",
+        "commit_id": "be06603134c05ae81da6dce6b65e884565153cdd"
+      },
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2026-12-30T16:40:51Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n## Review comments\n\n#### Inline Comments\n\n<dl><dd>\n\n<details>\n<summary>&nbsp;&nbsp;<sub><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/minor-dark.svg\" /><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/minor.svg\" /><img width=\"37\" height=\"16\" alt=\"Minor\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/compact-v1/minor.svg\" /></picture></sub> · 2</summary>\n\n<dl><dd>\n\n<ol>\n<li><a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18668/commits/be06603134c05ae81da6dce6b65e884565153cdd/runs/872a41e9-dea6-4ba6-a454-3357768a1c0f/files?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment&amp;file=app%2Fbundles%2FEmailBundle%2FModel%2FEmailModel.php#finding-1413346d3b567a398b325e54\">Preserve whitespace when CSS makes it visible.</a><!-- actionable-inline:70a2500c876c9edad871278a396f44046565f247f6687f42c963a2ab07d003ef --></li>\n<li><a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18668/commits/be06603134c05ae81da6dce6b65e884565153cdd/runs/872a41e9-dea6-4ba6-a454-3357768a1c0f/files?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment&amp;file=app%2Fbundles%2FEmailBundle%2FModel%2FEmailModel.php#finding-7ac787049ac2f1f132927787\">Unedited templates can lose their stored plain text.</a><!-- actionable-inline:9d93b5e2359bd3aeedbfba543898e909b072f187afff06cfc9fc50e27574f1a4 --></li>\n</ol>\n\n</dd></dl>\n\n</details>\n\n</dd></dl>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=7b290cb1-673e-4513-8427-aef9afa239aa attempt=64110f7e-7fc2-423a-bae8-acc5f532a8c2 batch=1/1 -->",
+        "commit_id": "be06603134c05ae81da6dce6b65e884565153cdd"
       }
     ],
     "rawReviewRequests": [],
