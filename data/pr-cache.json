@@ -25414,7 +25414,7 @@
   },
   "mautic/user-documentation#1348": {
     "docsUpdatedAt": "2026-12-26T18:28:46Z",
-    "codeUpdatedAt": "2026-12-31T22:19:42Z",
+    "codeUpdatedAt": "2026-12-31T23:01:10Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -25570,6 +25570,15 @@
         "submitted_at": "2026-12-31T22:11:32Z",
         "body": "",
         "commit_id": "e55afad1877e7d5599d701ca9f6a45776ca85762"
+      },
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-12-31T23:01:04Z",
+        "body": "Tested the steps from the description, plus a dry run and a small batch size. Locked steps run on the next trigger, and steps due within the last hour stay locked.",
+        "commit_id": "e55afad1877e7d5599d701ca9f6a45776ca85762"
       }
     ],
     "rawReviewRequests": [],
@@ -25577,7 +25586,7 @@
   },
   "mautic/user-documentation#1347": {
     "docsUpdatedAt": "2026-12-26T18:28:44Z",
-    "codeUpdatedAt": "2026-12-31T22:19:42Z",
+    "codeUpdatedAt": "2026-12-31T23:01:10Z",
     "rawDocsReviews": [
       {
         "user": {
@@ -25732,6 +25741,15 @@
         "state": "COMMENTED",
         "submitted_at": "2026-12-31T22:11:32Z",
         "body": "",
+        "commit_id": "e55afad1877e7d5599d701ca9f6a45776ca85762"
+      },
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "state": "APPROVED",
+        "submitted_at": "2026-12-31T23:01:04Z",
+        "body": "Tested the steps from the description, plus a dry run and a small batch size. Locked steps run on the next trigger, and steps due within the last hour stay locked.",
         "commit_id": "e55afad1877e7d5599d701ca9f6a45776ca85762"
       }
     ],
@@ -54393,6 +54411,87 @@
         "submitted_at": "2026-12-31T15:00:27Z",
         "body": "Tested the batch edits with an item missing its ID first, for PATCH and PUT. The other items keep their own records, and contacts with ID 0 are no longer matched.",
         "commit_id": "63909141dc3e6dd18a435aa0b832434e9ad9d4d0"
+      }
+    ],
+    "rawReviewRequests": [],
+    "readyForReviewAt": null
+  },
+  "mautic/user-documentation#1353": {
+    "docsUpdatedAt": "2027-01-01T06:35:06Z",
+    "codeUpdatedAt": "2027-01-01T06:36:33Z",
+    "rawDocsReviews": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2027-01-01T06:35:06Z",
+        "body": "",
+        "commit_id": "a0f7632c08ebaaa6949ec156197f78917c3a8265"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2027-01-01T06:35:09Z",
+        "body": "",
+        "commit_id": "a0f7632c08ebaaa6949ec156197f78917c3a8265"
+      }
+    ],
+    "rawDocsComments": [],
+    "rawDocsReviewComments": [
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2027-01-01T06:35:06Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:ba695971-7dc7-43ca-9928-0614802d0dd3 -->\n\nFaraz SMS sources are pinned to the head of the unmerged mautic/mautic#18944 (eef875c); re-pin after it merges.\n\n- [messages.ini:160 · eef875c](<https://github.com/mautic/mautic/blob/eef875c6c689abaaeff9b1c566f740bf8f04f7f8/app/bundles/SmsBundle/Translations/en_US/messages.ini#L160>) — Faraz SMS sends Text Messages to Iranian mobile numbers.\n- [FarazSmsIntegration.php:36–42 · eef875c](<https://github.com/mautic/mautic/blob/eef875c6c689abaaeff9b1c566f740bf8f04f7f8/app/bundles/SmsBundle/Integration/FarazSmsIntegration.php#L36-L42>) — The Plugin asks for a Faraz SMS sender line and a Faraz SMS API key.\n- [messages.ini:161–162 · eef875c](<https://github.com/mautic/mautic/blob/eef875c6c689abaaeff9b1c566f740bf8f04f7f8/app/bundles/SmsBundle/Translations/en_US/messages.ini#L161-L162>) — The fields are labeled Faraz SMS sender line and Faraz SMS API key.\n- [FarazSmsTransport.php:59–61 · eef875c](<https://github.com/mautic/mautic/blob/eef875c6c689abaaeff9b1c566f740bf8f04f7f8/app/bundles/SmsBundle/Integration/FarazSms/FarazSmsTransport.php#L59-L61>) — The sender line must contain digits only, and the API key is required.\n- [YesNoButtonGroupType.php:44 · b633ac6](<https://github.com/mautic/mautic/blob/b633ac62c8a522a84ea84c583f2e0f4c1603ec7a/app/bundles/CoreBundle/Form/Type/YesNoButtonGroupType.php#L44>) — The Plugin's publish switch is labeled Active.\n- [config.php:26–35 · eef875c](<https://github.com/mautic/mautic/blob/eef875c6c689abaaeff9b1c566f740bf8f04f7f8/app/bundles/SmsBundle/Config/config.php#L26-L35>) — Channels > Text Messages appears when the Twilio or Faraz SMS Plugin is active.\n- [messages.ini:141 · b633ac6](<https://github.com/mautic/mautic/blob/b633ac62c8a522a84ea84c583f2e0f4c1603ec7a/app/bundles/SmsBundle/Translations/en_US/messages.ini#L141>) — Select default transport to use chooses the SMS transport Mautic sends with.\n- [messages.ini:159 · eef875c](<https://github.com/mautic/mautic/blob/eef875c6c689abaaeff9b1c566f740bf8f04f7f8/app/bundles/SmsBundle/Translations/en_US/messages.ini#L159>) — The transport appears as Faraz SMS in the transport list.\n- [Lead.php:1365–1368 · b633ac6](<https://github.com/mautic/mautic/blob/b633ac62c8a522a84ea84c583f2e0f4c1603ec7a/app/bundles/LeadBundle/Entity/Lead.php#L1365-L1368>) — Mautic uses the Contact's Mobile field, or Phone when Mobile is empty.\n- [FarazSmsTransport.php:36–46 · eef875c](<https://github.com/mautic/mautic/blob/eef875c6c689abaaeff9b1c566f740bf8f04f7f8/app/bundles/SmsBundle/Integration/FarazSms/FarazSmsTransport.php#L36-L46>) — Mautic strips spaces, hyphens, parentheses, converts +98/0098/98 prefixes, and rejects non-09 mobile numbers.\n- [FarazSmsTransport.php:15 · eef875c](<https://github.com/mautic/mautic/blob/eef875c6c689abaaeff9b1c566f740bf8f04f7f8/app/bundles/SmsBundle/Integration/FarazSms/FarazSmsTransport.php#L15>) — The Faraz SMS transport implements only TransportInterface, not MMSTransportInterface.\n- [services.php:37–41 · eef875c](<https://github.com/mautic/mautic/blob/eef875c6c689abaaeff9b1c566f740bf8f04f7f8/app/bundles/SmsBundle/Config/services.php#L37-L41>) — The PR registers no callback for Faraz SMS, so Mautic receives no replies from it.\n\n<!-- promptless-comment:v1:ba695971-7dc7-43ca-9928-0614802d0dd3 -->",
+        "thread": 5115091996
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2027-01-01T06:35:09Z",
+        "body": "**Sources**\n\n<!-- promptless-comment-body:v1:4c5f4c9d-115a-42b9-8ee3-1f0d48b2710b -->\n\nFaraz SMS sources are pinned to the head of the unmerged mautic/mautic#18944 (eef875c); re-pin after it merges.\n\n- [services.php:37–39 · eef875c](<https://github.com/mautic/mautic/blob/eef875c6c689abaaeff9b1c566f740bf8f04f7f8/app/bundles/SmsBundle/Config/services.php#L37-L39>) — Faraz SMS is an SMS transport for the Text Message Channel.\n\n<!-- promptless-comment:v1:4c5f4c9d-115a-42b9-8ee3-1f0d48b2710b -->",
+        "thread": 5115092152
+      }
+    ],
+    "rawCodeComments": [
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "created_at": "2027-01-01T06:29:11Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18944?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<a href=\"https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18944/commits/eef875c6c689abaaeff9b1c566f740bf8f04f7f8/runs/936d9cb3-f5ee-4d98-8f6d-4db88819524f/overview?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_focus=merge-risk\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/risk-link-v2/3-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/risk-link-v2/3.svg\" width=\"300\" alt=\"Moderate merge risk · Level 3 of 5 · Why this level? Open details in Change Stack\"></picture></a>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **Moderate** · up to `eef875c6c689abaaeff9b1c566f740bf8f04f7f8`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"eef875c6c689abaaeff9b1c566f740bf8f04f7f8\",\"coveredCommitId\":\"eef875c6c689abaaeff9b1c566f740bf8f04f7f8\",\"kind\":\"reviewed\"} -->\n\nWhen both Twilio and Faraz SMS are published, the unchanged default transport setting stops resolving and sends fail until an admin re-saves it. Faraz SMS failures are also recorded as delivered. Fix both before merging.\n\n<!-- final_review_risk_target https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18944/commits/eef875c6c689abaaeff9b1c566f740bf8f04f7f8/runs/936d9cb3-f5ee-4d98-8f6d-4db88819524f/overview?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&cs_focus=merge-risk -->\n<!-- final_review_risk_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nAdds FarazSms as an SMS transport with integration settings, Iranian mobile-number validation, API request handling, and response error reporting. Updates the SMS menu check to accept either Twilio or FarazSms. Adds transport tests and English translations.\n\n**Suggested labels:** `feature`, `sms`, `automated-tests`, `translations`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"eef875c6c689abaaeff9b1c566f740bf8f04f7f8\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n| Check | Explanation |\n| :- | :- |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Pr Template | The PR description meets all four points of the PR template check. 1. Template table: the five required rows are present: \"Bug fix?\" (❌), \"New feature/enhancement?\" (✔️), \"Deprecations?\" (❌), \"BC brea… |\n\n<details>\n<summary><strong>Full details: Pr Template</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe PR description meets all four points of the PR template check. 1. Template table: the five required rows are present: \"Bug fix?\" (❌), \"New feature/enhancement?\" (✔️), \"Deprecations?\" (❌), \"BC breaks?\" (❌), and \"Automated tests included?\" (✔️). 2. Answers: each of the five rows has exactly one of ✔️ or ❌. None is left as the placeholder \"✔️❌\" or empty. 3. Description: a \"## Description\" heading is followed by text that explains the change (Faraz SMS transport, its configuration, and the SMS menu visibility change). 4. Steps: a \"Steps to test this PR\" heading is followed by four steps. Step 1 is \"Pull down this PR and clear the Mautic cache\", not the template's GitHub Codespaces step. Step 2 is filled in with a real action. The PR is not a merge-up PR, so the exception does not apply. The template in the repo also has extra rows (documentation PR URLs, Issue(s) addressed). The check does not require them, so their absence does not cause a fail.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\n<sub>[CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=mautic/mautic&utm_content=18944) reviews open-source projects for free.</sub>\n\n<!-- tips_end -->"
+      },
+      {
+        "user": {
+          "login": "promptless-for-oss"
+        },
+        "created_at": "2027-01-01T06:36:23Z",
+        "body": "### Promptless documentation updates\n\n- [docs: Add Faraz SMS Plugin setup page](https://app.gopromptless.ai/suggestions/4b5c0393-9645-495c-bcbd-e0f2cf035071?org_id=org_3A4Y7R0duvqDFH8Goz5djcVpUK3&notification_source=github) adds a Faraz SMS Plugin page and names Faraz SMS on the SMS Channel page. [Docs PR](https://github.com/mautic/user-documentation/pull/1353)"
+      }
+    ],
+    "rawCodeReviews": [
+      {
+        "user": {
+          "login": "coderabbitai[bot]"
+        },
+        "state": "COMMENTED",
+        "submitted_at": "2027-01-01T06:33:58Z",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- actionable-findings-layout:v1 -->\n\n#### Actionable comments posted: [2](<https://app.coderabbit.ai/change-stack/mautic/mautic/pull/18944/commits/eef875c6c689abaaeff9b1c566f740bf8f04f7f8/runs/936d9cb3-f5ee-4d98-8f6d-4db88819524f/files?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&cs_source=review_comment>)\n\n<!-- actionable-inline:33f18957717d99aa43a70a24e75c777637bdaf03f38b356fa76fb98c4545e87d -->\n<!-- actionable-inline:6220d164a7abd6eab76826712c5db2a3112c9aed86d248f15060ef41322139fa -->\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=817e36e8-e621-46b7-8beb-8f597419f4d8 attempt=bf193481-8db3-407d-a239-d35a0b350ce1 batch=1/1 -->",
+        "commit_id": "eef875c6c689abaaeff9b1c566f740bf8f04f7f8"
+      },
+      {
+        "user": {
+          "login": "andersonjeccel"
+        },
+        "state": "CHANGES_REQUESTED",
+        "submitted_at": "2027-01-01T06:36:33Z",
+        "body": "",
+        "commit_id": "eef875c6c689abaaeff9b1c566f740bf8f04f7f8"
       }
     ],
     "rawReviewRequests": [],
